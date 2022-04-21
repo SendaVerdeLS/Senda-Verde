@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "385383753097",
+    "project_id": "senda-verde-e8189",
+    "storage_bucket": "senda-verde-e8189.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385383753097:android:b04139417d554605796d58",
+        "android_client_info": {
+          "package_name": "com.jalgoz.sendaverde"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "385383753097-lpsib4ogum5q8f1s87rbctpcftv8hifq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jalgoz.sendaverde",
+            "certificate_hash": "5c0457574a210edc1b6801e5511cf04fcda6d713"
+          }
+        },
+        {
+          "client_id": "385383753097-27j9usaqnqohc4a8j8c79bijomksi7i0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlrHx9L5inWzk_ctkZxoKqA8nyfPFXKGw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "385383753097-27j9usaqnqohc4a8j8c79bijomksi7i0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
