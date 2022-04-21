@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view"> <!-- Para indicar que se mostrará como un nav-drawer -->
+
+    <group
+        android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_home_admin"
+            android:title="@string/menu_home"
+            android:icon="@drawable/ic_home_24"/>
+
+        <item
+            android:id="@+id/nav_profile"
+            android:title="@string/menu_profile"
+            android:icon="@drawable/ic_profile_24"/>
+
+        <item
+            android:id="@+id/nav_add_admin"
+            android:title="@string/menu_add_admin"
+            android:icon="@drawable/ic_add_person_24"/>
+
+        <item
+            android:id="@+id/nav_list_admin"
+            android:title="@string/menu_list_admin"
+            android:icon="@drawable/ic_list_24"/>
+
+        <item
+            android:id="@+id/nav_about_admin"
+            android:title="@string/menu_about"
+            android:icon="@drawable/ic_about_24"/>
+
+        <item
+            android:id="@+id/nav_share_admin"
+            android:title="@string/menu_share"
+            android:icon="@drawable/ic_share_24"/>
+
+        <item
+            android:id="@+id/nav_logout"
+            android:title="@string/menu_logout"
+            android:icon="@drawable/ic_logout_24"/>
+    </group>
+
+</menu>

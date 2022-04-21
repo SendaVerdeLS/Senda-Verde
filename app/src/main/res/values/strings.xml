@@ -7,7 +7,7 @@
     <string name="nav_header_desc">Cabeza de navegación</string>
     <string name="action_settings">Ajustes</string>
 
-    <!-- Menú usuario -->
+    <!-- Menú usuario y administrador -->
     <string name="menu_home">Inicio</string>
     <string name="menu_gallery">Galeria</string>
     <string name="menu_information">Información</string>
@@ -18,6 +18,10 @@
     <string name="menu_login">Iniciar sesión</string>
     <string name="menu_settings">Más opciones</string>
     <string name="menu_share">Compartir</string>
+    <string name="menu_profile">Perfil</string>
+    <string name="menu_add_admin">Añadir administrador</string>
+    <string name="menu_list_admin">Listar administrador</string>
+    <string name="menu_logout">Cerrar sesión</string>
 
     <!-- Textos personalizados -->
     <string name="text_ubicacion_lsv">Carretera N. Yungas , Yolosa, Bolivia</string>
@@ -25,4 +29,6 @@
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hola desde fragmento</string>
+    <string name="name_test">Nombre completo</string>
+    <string name="email_test">\email@email.com</string>
 </resources>

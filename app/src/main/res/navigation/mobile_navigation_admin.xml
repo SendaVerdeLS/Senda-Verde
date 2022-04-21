@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation_admin"
+    app:startDestination="@id/nav_home_admin">
+
+    <fragment
+        android:id="@+id/nav_home_admin"
+        android:name="com.jalgoz.sendaverde.ui.admin.home.HomeAdminFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home_admin"/>
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.jalgoz.sendaverde.ui.admin.profile.ProfileFragment"
+        android:label="@string/menu_profile"
+        tools:layout="@layout/fragment_profile"/>
+
+    <fragment
+        android:id="@+id/nav_add_admin"
+        android:name="com.jalgoz.sendaverde.ui.admin.addadmin.AddAdminFragment"
+        android:label="@string/menu_add_admin"
+        tools:layout="@layout/fragment_add_admin"/>
+
+    <fragment
+        android:id="@+id/nav_list_admin"
+        android:name="com.jalgoz.sendaverde.ui.admin.listadmin.ListAdminFragment"
+        android:label="@string/menu_list_admin"
+        tools:layout="@layout/fragment_list_admin"/>
+
+    <fragment
+        android:id="@+id/nav_about_admin"
+        android:name="com.jalgoz.sendaverde.ui.admin.about.AboutAdminFragment"
+        android:label="@string/menu_about"
+        tools:layout="@layout/fragment_about_admin"/>
+
+</navigation>
