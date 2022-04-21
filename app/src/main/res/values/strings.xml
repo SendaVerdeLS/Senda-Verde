@@ -1,17 +1,28 @@
 <resources>
-    <string name="app_name">SendaVerde</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="app_name">Senda Verde Guía</string>
+    <string name="navigation_drawer_open">Abrir cajón de navegación</string>
+    <string name="navigation_drawer_close">Cerrar cajón de navegación</string>
     <string name="nav_header_title">Android Studio</string>
     <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Cabeza de navegación</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings">Ajustes</string>
 
-    <string name="menu_home">Home</string>
-    <string name="menu_gallery">Gallery</string>
-    <string name="menu_slideshow">Slideshow</string>
+    <!-- Menú usuario -->
+    <string name="menu_home">Inicio</string>
+    <string name="menu_gallery">Galeria</string>
+    <string name="menu_information">Información</string>
+    <string name="menu_augmented_reality">Realidad aumentada</string>
+    <string name="menu_location">Ubicación</string>
+    <string name="menu_qr">Escáner QR</string>
+    <string name="menu_about">Acerca de la aplicación</string>
+    <string name="menu_login">Iniciar sesión</string>
+    <string name="menu_settings">Más opciones</string>
+    <string name="menu_share">Compartir</string>
 
     <!-- Textos personalizados -->
     <string name="text_ubicacion_lsv">Carretera N. Yungas , Yolosa, Bolivia</string>
     <string name="text_telefono_lsv">(+591) 74722825</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hola desde fragmento</string>
 </resources>

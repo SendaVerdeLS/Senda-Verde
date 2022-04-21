@@ -3,18 +3,75 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
-    <group android:checkableBehavior="single">
-        <item
-            android:id="@+id/nav_home"
-            android:icon="@drawable/ic_menu_camera"
-            android:title="@string/menu_home" />
-        <item
-            android:id="@+id/nav_gallery"
-            android:icon="@drawable/ic_menu_gallery"
-            android:title="@string/menu_gallery" />
-        <item
-            android:id="@+id/nav_slideshow"
-            android:icon="@drawable/ic_menu_slideshow"
-            android:title="@string/menu_slideshow" />
-    </group>
+    <item
+        android:id="@+id/item_menu_qr"
+        android:title="@string/menu_qr">
+
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_qr"
+                    android:title="@string/menu_qr"
+                    android:icon="@drawable/ic_qr_code_scanner_24"/>
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/item_menu_info"
+        android:title="@string/menu_information">
+
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_home_user"
+                    android:title="@string/menu_home"
+                    android:icon="@drawable/ic_home_24"/>
+
+                <item
+                    android:id="@+id/nav_information_user"
+                    android:title="@string/menu_information"
+                    android:icon="@drawable/ic_info_24"/>
+
+                <item
+                    android:id="@+id/nav_gallery_user"
+                    android:title="@string/menu_gallery"
+                    android:icon="@drawable/ic_image_collections_24"/>
+
+                <item
+                    android:id="@+id/nav_ar_user"
+                    android:title="@string/menu_augmented_reality"
+                    android:icon="@drawable/ic_ar_24"/>
+
+                <item
+                    android:id="@+id/nav_location_user"
+                    android:title="@string/menu_location"
+                    android:icon="@drawable/ic_location_24"/>
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/item_menu_settings"
+        android:title="@string/menu_settings">
+
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_share_user"
+                    android:title="@string/menu_share"
+                    android:icon="@drawable/ic_share_24"/>
+
+                <item
+                    android:id="@+id/nav_about_user"
+                    android:title="@string/menu_about"
+                    android:icon="@drawable/ic_about_24"/>
+
+                <item
+                    android:id="@+id/nav_login"
+                    android:title="@string/menu_login"
+                    android:icon="@drawable/ic_login_24"/>
+            </group>
+        </menu>
+    </item>
 </menu>

@@ -2,24 +2,54 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_home">
+    android:id="@+id/mobile_navigation_user"
+    app:startDestination="@+id/nav_home_user">
 
     <fragment
-        android:id="@+id/nav_home"
-        android:name="com.jalgoz.sendaverde.ui.home.HomeFragment"
+        android:id="@+id/nav_home_user"
+        android:name="com.jalgoz.sendaverde.ui.user.home.HomeFragment"
         android:label="@string/menu_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home"/>
 
     <fragment
-        android:id="@+id/nav_gallery"
-        android:name="com.jalgoz.sendaverde.ui.gallery.GalleryFragment"
+        android:id="@+id/nav_information_user"
+        android:name="com.jalgoz.sendaverde.ui.user.information.InformationFragment"
+        android:label="@string/menu_information"
+        tools:layout="@layout/fragment_information"/>
+
+    <fragment
+        android:id="@+id/nav_gallery_user"
+        android:name="com.jalgoz.sendaverde.ui.user.gallery.GalleryFragment"
         android:label="@string/menu_gallery"
-        tools:layout="@layout/fragment_gallery" />
+        tools:layout="@layout/fragment_gallery"/>
 
     <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="com.jalgoz.sendaverde.ui.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
+        android:id="@+id/nav_ar_user"
+        android:name="com.jalgoz.sendaverde.ui.user.ar.ARFragment"
+        android:label="@string/menu_augmented_reality"
+        tools:layout="@layout/fragment_a_r"/>
+
+    <fragment
+        android:id="@+id/nav_location_user"
+        android:name="com.jalgoz.sendaverde.ui.user.location.LocationFragment"
+        android:label="@string/menu_location"
+        tools:layout="@layout/fragment_location"/>
+
+    <fragment
+        android:id="@+id/nav_qr"
+        android:name="com.jalgoz.sendaverde.ui.user.qr.QRFragment"
+        android:label="@string/menu_qr"
+        tools:layout="@layout/fragment_q_r"/>
+
+    <fragment
+        android:id="@+id/nav_about_user"
+        android:name="com.jalgoz.sendaverde.ui.user.about.AboutFragment"
+        android:label="@string/menu_about"
+        tools:layout="@layout/fragment_about"/>
+
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="com.jalgoz.sendaverde.ui.user.login.LoginFragment"
+        android:label="@string/menu_login"
+        tools:layout="@layout/fragment_login"/>
 </navigation>
