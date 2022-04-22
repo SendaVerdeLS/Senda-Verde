@@ -10,8 +10,19 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SendaVerde">
         <activity
+            android:name=".LoadingActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".MainActivityAdmin"
-            android:exported="false" />
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SendaVerde.NoActionBar" /> <!-- Importante al crear un navigation drawer -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

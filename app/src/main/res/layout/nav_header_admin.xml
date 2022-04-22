@@ -10,8 +10,8 @@
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <com.google.android.material.imageview.ShapeableImageView
-        android:layout_width="@dimen/size_logo"
-        android:layout_height="@dimen/size_logo"
+        android:layout_width="@dimen/size_logo_nd"
+        android:layout_height="@dimen/size_logo_nd"
         android:contentDescription="@string/nav_header_desc"
         android:layout_marginTop="@dimen/size_20"
         app:srcCompat="@drawable/logolsv"/>
@@ -21,11 +21,13 @@
         android:layout_height="wrap_content"
         android:text="@string/name_test"
         android:paddingTop="@dimen/size_10"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1"/>
+        android:textSize="@dimen/text_size_header_nd"
+        android:textColor="@color/white"/>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/email_test" />
+        android:text="@string/email_test"
+        android:textSize="@dimen/text_size_header_nd"/>
 
 </LinearLayout>

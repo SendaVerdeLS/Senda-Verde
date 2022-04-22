@@ -23,12 +23,22 @@
     <string name="menu_list_admin">Listar administrador</string>
     <string name="menu_logout">Cerrar sesión</string>
 
+    <!-- Iniciar sesión -->
+    <string name="text_email">Email</string>
+    <string name="text_password">Contraseña</string>
+    <string name="text_login">Iniciar Sesión</string>
+
+    <!-- Descripciones texto -->
+    <string name="desc_login_image">Inicio de sesión</string>
+    <string name="desc_logo">Logo Senda Verde</string>
+
     <!-- Textos personalizados -->
-    <string name="text_ubicacion_lsv">Carretera N. Yungas , Yolosa, Bolivia</string>
+    <string name="text_ubicacion_lsv">Carretera Yungas, Yolosa, Bolivia</string>
     <string name="text_telefono_lsv">(+591) 74722825</string>
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hola desde fragmento</string>
     <string name="name_test">Nombre completo</string>
     <string name="email_test">\email@email.com</string>
+    <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
 </resources>

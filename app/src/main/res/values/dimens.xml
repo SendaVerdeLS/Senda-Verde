@@ -5,8 +5,21 @@
     <dimen name="nav_header_vertical_spacing">8dp</dimen>
     <dimen name="nav_header_height">180dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
-    <dimen name="size_logo">80dp</dimen>
+    <dimen name="size_logo_nd">80dp</dimen>
     <dimen name="size_10">10dp</dimen>
     <dimen name="size_16">16dp</dimen>
     <dimen name="size_20">20dp</dimen>
+    <dimen name="size_50">50dp</dimen>
+    <dimen name="elevation_big">8dp</dimen>
+    <dimen name="size_image_login">95dp</dimen>
+    <dimen name="card_login_width">280dp</dimen>
+    <dimen name="card_login_height">400dp</dimen>
+    <dimen name="size_logo_loading">200dp</dimen>
+    <dimen name="size_animation_loading">100dp</dimen>
+
+    <!-- Text size and line height -->
+    <dimen name="text_size_toolbar">18sp</dimen>
+    <dimen name="text_size_title_loading">20sp</dimen>
+    <dimen name="text_size_header_nd">12sp</dimen>
+    <dimen name="line_height">26dp</dimen>
 </resources>

@@ -3,4 +3,29 @@
     <style name="RoundedCorners">
         <item name="cornerSize">15%</item>
     </style>
+
+    <style name="FontFamilyMonstserratRegular">
+        <item name="fontFamily">@font/montserrat_regular</item>
+    </style>
+
+    <style name="FontFamilyMonstserratThin">
+        <item name="fontFamily">@font/montserrat_thin</item>
+    </style>
+
+    <style name="FontFamilyMonstserratBold">
+        <item name="fontFamily">@font/montserrat_semibold</item>
+    </style>
+
+    <style name="FontToolbar">
+        <item name="fontFamily">@font/montserrat_regular</item>
+        <item name="android:textSize">@dimen/text_size_toolbar</item>
+    </style>
+
+    <style name="StyleTextInputLayoutWhite" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="helperTextTextColor">@color/black</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="android:layout_marginTop">@dimen/size_10</item>
+    </style>
 </resources>

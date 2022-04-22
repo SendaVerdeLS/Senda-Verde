@@ -14,8 +14,8 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imageView"
-        android:layout_width="@dimen/size_logo"
-        android:layout_height="@dimen/size_logo"
+        android:layout_width="@dimen/size_logo_nd"
+        android:layout_height="@dimen/size_logo_nd"
         android:contentDescription="@string/nav_header_desc"
         android:layout_marginTop="@dimen/size_20"
         app:srcCompat="@drawable/logolsv"/>
@@ -25,11 +25,13 @@
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/nav_header_vertical_spacing"
         android:text="@string/text_ubicacion_lsv"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+        android:textSize="@dimen/text_size_header_nd"
+        android:textColor="@color/white"/>
 
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textSize="@dimen/text_size_header_nd"
         android:text="@string/text_telefono_lsv" />
 </LinearLayout>
