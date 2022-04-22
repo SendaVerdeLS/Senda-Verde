@@ -22,4 +22,18 @@
     <dimen name="text_size_title_loading">20sp</dimen>
     <dimen name="text_size_header_nd">12sp</dimen>
     <dimen name="line_height">26dp</dimen>
+
+    <!-- Padding -->
+    <dimen name="padding_smaller">4dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_normal">16dp</dimen>
+    <dimen name="padding_big">24dp</dimen>
+    <dimen name="padding_huge">36dp</dimen>
+
+    <!-- Margin -->
+    <dimen name="margin_smaller">4dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_normal">16dp</dimen>
+    <dimen name="margin_big">24dp</dimen>
+    <dimen name="margin_huge">36dp</dimen>
 </resources>
