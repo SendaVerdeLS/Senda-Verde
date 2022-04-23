@@ -39,7 +39,7 @@
     <!-- Validaciones -->
     <string name="invalid_email">Email invalido</string>
     <string name="one_uppercase">"Debe contener al menos una mayúscula "</string>
-    <string name="required">required</string>
+    <string name="required">Campo obligatorio</string>
     <string name="one_lowercase">Debe contener al menos una minúscula</string>
     <string name="not_number">Sin números</string>
     <string name="not_especial_character">Sin caracteres especiales</string>
@@ -47,12 +47,9 @@
     <string name="character">caracteres</string>
     <string name="phone_number">Debe tener 8 dígitos (730-97-387)</string>
     <string name="min">Mínimo</string>
+    <string name="verify_form">Verificar datos</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hola desde fragmento</string>
-    <string name="name_test">Nombre completo</string>
-    <string name="email_test">\email@email.com</string>
-    <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
+    <!-- Registro administrador -->
     <string name="text_date">Fecha</string>
     <string name="text_select_image_gallery">Seleccione una imagen de galería</string>
     <string name="text_name">Nombre</string>
@@ -60,6 +57,13 @@
     <string name="text_phone">Celular</string>
     <string name="text_role">Oficio</string>
     <string name="text_add_admin">Registrar Administrador</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hola desde fragmento</string>
+    <string name="name_test">Nombre completo</string>
+    <string name="email_test">\email@email.com</string>
+    <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
+    <string name="ok">Ok</string>
 
 
 </resources>

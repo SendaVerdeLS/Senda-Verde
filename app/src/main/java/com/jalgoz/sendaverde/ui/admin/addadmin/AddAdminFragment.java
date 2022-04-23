@@ -7,6 +7,7 @@ import static com.jalgoz.sendaverde.utils.Validators.validPhone;
 
 import android.os.Bundle;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
@@ -22,8 +23,12 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
+
+import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
+
+import java.util.Objects;
 
 public class AddAdminFragment extends Fragment {
 
@@ -58,6 +63,29 @@ public class AddAdminFragment extends Fragment {
         return root;
     }
 
+    private void init () {
+        tvDate = binding.tvDate;
+
+        // Obtenemos la fecha actual
+        tvDate.setText(Methods.currentDate());
+
+        tilName = binding.tilName;
+        tilLastName = binding.tilLastName;
+        tilEmail = binding.tilEmail;
+        tilPassword = binding.tilPassword;
+        tilPhone = binding.tilPhone;
+        tilRole = binding.tilRole;
+
+        etName = binding.etName;
+        etLastName = binding.etLastName;
+        etEmail = binding.etEmail;
+        etPassword = binding.etPassword;
+        etPhone = binding.etPhone;
+        etRole = binding.etRole;
+
+        mbAddAdmin = binding.mbAddAdmin;
+    }
+
     private final View.OnClickListener mbAddAdminListener = view -> {
 
         boolean validName, validLastName, validEmail, validPassword, validPhone, validRole;
@@ -68,12 +96,32 @@ public class AddAdminFragment extends Fragment {
         validPhone = tilPhone.getHelperText() == null;
         validRole = tilRole.getHelperText() == null;
 
+        AlertDialog.Builder builder = new AlertDialog.Builder(Objects.requireNonNull(getContext()));
+
         if (validName && validLastName && validEmail && validPassword && validPhone && validRole) {
             Toast.makeText(getContext(), "Siiiii", Toast.LENGTH_SHORT).show();
         } else {
-            Toast.makeText(getContext(), "Nooooo", Toast.LENGTH_SHORT).show();
+            /*builder.setTitle(R.string.verify_form).setMessage(invalidForm()).setPositiveButton(R.string.ok, ((dialogInterface, i) -> {
+                // No se hace nada
+            }));*/
+
+            DialogInvalidFormFragment dialogoInvalidFormFragment = new DialogInvalidFormFragment(R.string.verify_form, invalidForm(), getContext());
+            dialogoInvalidFormFragment.show(getActivity().getSupportFragmentManager(), "Dialogo");
         }
     };
+
+    private String invalidForm() {
+        String message = "";
+
+        if (tilName.getHelperText() != null) message = getString(R.string.text_name) + ": " + tilName.getHelperText();
+        if (tilLastName.getHelperText() != null) message += "\n" + getString(R.string.text_last_name) + ": " + tilLastName.getHelperText();
+        if (tilEmail.getHelperText() != null) message += "\n" + getString(R.string.text_email) + ": " + tilEmail.getHelperText();
+        if (tilPassword.getHelperText() != null) message += "\n" + getString(R.string.text_password) + ": " + tilPassword.getHelperText();
+        if (tilPhone.getHelperText() != null) message += "\n" + getString(R.string.text_phone) + ": " + tilPhone.getHelperText();
+        if (tilRole.getHelperText() != null) message += "\n" + getString(R.string.text_role) + ": " + tilRole.getHelperText();
+
+        return message;
+    }
 
     private void nameFocusListener() {
         /*etName.setOnFocusChangeListener((view, focused) -> {
@@ -193,29 +241,6 @@ public class AddAdminFragment extends Fragment {
 
             }
         });
-    }
-
-    private void init () {
-        tvDate = binding.tvDate;
-
-        // Obtenemos la fecha actual
-        tvDate.setText(Methods.currentDate());
-
-        tilName = binding.tilName;
-        tilLastName = binding.tilLastName;
-        tilEmail = binding.tilEmail;
-        tilPassword = binding.tilPassword;
-        tilPhone = binding.tilPhone;
-        tilRole = binding.tilRole;
-
-        etName = binding.etName;
-        etLastName = binding.etLastName;
-        etEmail = binding.etEmail;
-        etPassword = binding.etPassword;
-        etPhone = binding.etPhone;
-        etRole = binding.etRole;
-
-        mbAddAdmin = binding.mbAddAdmin;
     }
 
     @Override
