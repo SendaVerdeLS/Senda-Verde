@@ -64,6 +64,16 @@
     <string name="email_test">\email@email.com</string>
     <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
     <string name="ok">Ok</string>
+    <string name="enrolling_admin">Registrando administrador, espere por favor</string>
+    <string name="enroll_successful">Registro exitoso !!</string>
+    <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
+    <string name="logging_in">Iniciando sesión, espero por favor</string>
+    <string name="welcome">Bienvenido</string>
+    <string name="error">Error</string>
+    <string name="wrong_email_or_password">Incorrecto email o contraseña</string>
+    <string name="dialog_tag">Diálogo</string>
+    <string name="successful_logout">Se cerró sesión exitosamente !</string>
+    <string name="fill_fields">Llené todos los campos</string>
 
 
 </resources>

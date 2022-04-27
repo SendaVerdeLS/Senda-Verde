@@ -11,6 +11,6 @@ public class Methods {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd 'de' MMMM 'del' yyyy"); // Le damos el formato a la fecha
         String stringDate = simpleDateFormat.format(date); // Convertimos a string la fecha
 
-        return  stringDate;
+        return stringDate;
     }
 }

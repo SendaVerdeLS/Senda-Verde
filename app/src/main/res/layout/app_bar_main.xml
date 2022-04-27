@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
-            app:titleTextAppearance="@style/FontFamilyMonstserratBold"
+            app:titleTextAppearance="@style/FontToolbar"
             app:popupTheme="@style/Theme.SendaVerde.PopupOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>

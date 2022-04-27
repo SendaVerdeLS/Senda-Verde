@@ -1,9 +1,12 @@
 package com.jalgoz.sendaverde.utils;
 
 import android.content.Context;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Patterns;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.jalgoz.sendaverde.R;
 
 public class Validators {
@@ -25,6 +28,31 @@ public class Validators {
         return validLenght(editText, maxLenght, minLenght, context);
     }
 
+    public static void textChangeListener(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText) {
+        /*editText.setOnFocusChangeListener((view, focused) -> {
+            if (!focused) {
+                inputLayout.setHelperText(validText(editText, 50, true));
+            }
+        });*/
+
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validText(editText, maxLenghtText, minLenghtText, true, context));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+    }
+
     public static String validEmail(TextInputEditText editText, Context context) {
         String emailText = editText.getText().toString().trim();
 
@@ -37,6 +65,25 @@ public class Validators {
         }
 
         return null;
+    }
+
+    public static void emailTextChangeListener (TextInputEditText editText, TextInputLayout inputLayout, Context context) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validEmail(editText, context));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
     }
 
     public static String validPassword(TextInputEditText editText, int maxLenght, int minLenght, Context context) {
@@ -55,6 +102,25 @@ public class Validators {
         }
 
         return validLenght(editText, maxLenght, minLenght, context);
+    }
+
+    public static void passwordTextChangeListener (TextInputEditText editText, TextInputLayout inputLayout, Context context) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validPassword(editText, Constants.MAX_PASSWORD, Constants.MIN_PASSWORD, context));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
     }
 
     public static String validPhone(TextInputEditText editText, Context context) {

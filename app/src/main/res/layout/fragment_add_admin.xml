@@ -135,7 +135,7 @@
                 android:hint="@string/text_role"
                 app:helperTextEnabled="true"
                 app:counterEnabled="true"
-                app:counterMaxLength="24"
+                app:counterMaxLength="@integer/max_text_role"
                 app:helperTextTextColor="@color/design_default_color_error">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -146,7 +146,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/mb_add_admin"
+                android:id="@+id/btn_add_admin"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"

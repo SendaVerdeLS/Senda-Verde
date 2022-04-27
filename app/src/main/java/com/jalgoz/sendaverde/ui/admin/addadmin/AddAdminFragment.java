@@ -1,14 +1,18 @@
 package com.jalgoz.sendaverde.ui.admin.addadmin;
 
+import static com.jalgoz.sendaverde.utils.Validators.emailTextChangeListener;
+import static com.jalgoz.sendaverde.utils.Validators.passwordTextChangeListener;
+import static com.jalgoz.sendaverde.utils.Validators.textChangeListener;
 import static com.jalgoz.sendaverde.utils.Validators.validEmail;
 import static com.jalgoz.sendaverde.utils.Validators.validText;
 import static com.jalgoz.sendaverde.utils.Validators.validPassword;
 import static com.jalgoz.sendaverde.utils.Validators.validPhone;
 
+import android.app.ProgressDialog;
 import android.os.Bundle;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -16,28 +20,37 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
 
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
+import com.jalgoz.sendaverde.ui.admin.listadmin.ListAdminFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 
-import java.util.Objects;
+import java.util.HashMap;
 
 public class AddAdminFragment extends Fragment {
 
     private FragmentAddAdminBinding binding;
 
+    private FirebaseAuth auth;
+    private DatabaseReference databaseReference;
+
     private TextInputLayout tilName, tilLastName, tilEmail, tilPassword, tilPhone, tilRole;
     private TextInputEditText etName, etLastName, etEmail, etPassword, etPhone, etRole;
-    private MaterialButton mbAddAdmin;
+    private MaterialButton btnAddAdmin;
     private TextView tvDate;
+    private ProgressDialog progressDialog;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -49,15 +62,15 @@ public class AddAdminFragment extends Fragment {
         init();
 
         // Validamos los datos ingresados en real-time, los validadores estan en la clase utils.Validators.java
-        nameFocusListener();
-        lastNameFocusListener();
-        emailFocusListener();
-        passwordFocusListener();
-        roleFocusListener();
-        phoneFocusListener();
+        nameTextChangeListener();
+        lastNameTextChangeListener();
+        emailTextChangeListener(etEmail, tilEmail, getContext());
+        passwordTextChangeListener(etPassword, tilPassword, getContext());
+        roleTextChangeListener();
+        phoneTextChangeListener();
 
         // Controlamos el evento del click y que los datos esten correctos
-        mbAddAdmin.setOnClickListener(mbAddAdminListener);
+        btnAddAdmin.setOnClickListener(btnAddAdminListener);
 
         // Inflate the layout for this fragment
         return root;
@@ -65,6 +78,11 @@ public class AddAdminFragment extends Fragment {
 
     private void init () {
         tvDate = binding.tvDate;
+
+        // Inicializamos y creamos las referencias necesarias para Firebase
+        auth = FirebaseAuth.getInstance();
+        // Apuntamos a la base de datos de adminstrador
+        databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
 
         // Obtenemos la fecha actual
         tvDate.setText(Methods.currentDate());
@@ -83,30 +101,51 @@ public class AddAdminFragment extends Fragment {
         etPhone = binding.etPhone;
         etRole = binding.etRole;
 
-        mbAddAdmin = binding.mbAddAdmin;
+        btnAddAdmin = binding.btnAddAdmin;
+
+        progressDialog = new ProgressDialog(getActivity());
+        progressDialog.setMessage(getString(R.string.enrolling_admin));
+        progressDialog.setCancelable(false);
     }
 
-    private final View.OnClickListener mbAddAdminListener = view -> {
+    private final View.OnClickListener btnAddAdminListener = view -> {
 
-        boolean validName, validLastName, validEmail, validPassword, validPhone, validRole;
-        validName = tilName.getHelperText() == null;
-        validLastName = tilLastName.getHelperText() == null;
-        validEmail = tilEmail.getHelperText() == null;
-        validPassword = tilPassword.getHelperText() == null;
-        validPhone = tilPhone.getHelperText() == null;
-        validRole = tilRole.getHelperText() == null;
+        boolean isValidName, isValidLastName, isValidEmail, isValidPassword, isValidPhone, isValidRole;
+        isValidName = tilName.getHelperText() == null;
+        isValidLastName = tilLastName.getHelperText() == null;
+        isValidEmail = tilEmail.getHelperText() == null;
+        isValidPassword = tilPassword.getHelperText() == null;
+        isValidPhone = tilPhone.getHelperText() == null;
+        isValidRole = tilRole.getHelperText() == null;
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(Objects.requireNonNull(getContext()));
+        String email = etEmail.getText().toString();
+        String pass = etPassword.getText().toString();
+        String name = etName.getText().toString();
+        String lastName = etLastName.getText().toString();
+        int phone;
+        String role;
 
-        if (validName && validLastName && validEmail && validPassword && validPhone && validRole) {
-            Toast.makeText(getContext(), "Siiiii", Toast.LENGTH_SHORT).show();
+        if (!etPhone.getText().toString().isEmpty()) {
+            phone = Integer.parseInt(etPhone.getText().toString());
+        } else {
+            phone = 0;
+        }
+
+        if (!etRole.getText().toString().isEmpty()) {
+            role = etRole.getText().toString();
+        } else {
+            role = "";
+        }
+
+        if (isValidName && isValidLastName && isValidEmail && isValidPassword && isValidPhone && isValidRole) {
+            enrollAdmin(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN);
         } else {
             /*builder.setTitle(R.string.verify_form).setMessage(invalidForm()).setPositiveButton(R.string.ok, ((dialogInterface, i) -> {
                 // No se hace nada
             }));*/
 
             DialogInvalidFormFragment dialogoInvalidFormFragment = new DialogInvalidFormFragment(R.string.verify_form, invalidForm(), getContext());
-            dialogoInvalidFormFragment.show(getActivity().getSupportFragmentManager(), "Dialogo");
+            dialogoInvalidFormFragment.show(getActivity().getSupportFragmentManager(), getString(R.string.dialog_tag));
         }
     };
 
@@ -123,7 +162,11 @@ public class AddAdminFragment extends Fragment {
         return message;
     }
 
-    private void nameFocusListener() {
+    private void fieldsTextChangeListener() {
+        textChangeListener(etName, tilName, getContext(), Constants.MAX_TEXT, Constants.MIN_TEXT);
+    }
+
+    private void nameTextChangeListener() {
         /*etName.setOnFocusChangeListener((view, focused) -> {
             if (!focused) {
                 tilName.setHelperText(validText(etName, 50, true));
@@ -148,7 +191,7 @@ public class AddAdminFragment extends Fragment {
         });
     }
 
-    private void lastNameFocusListener() {
+    private void lastNameTextChangeListener() {
         etLastName.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -167,45 +210,7 @@ public class AddAdminFragment extends Fragment {
         });
     }
 
-    private void emailFocusListener() {
-        etEmail.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                tilEmail.setHelperText(validEmail(etEmail, getContext()));
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-        });
-    }
-
-    private void passwordFocusListener() {
-        etPassword.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                tilPassword.setHelperText(validPassword(etPassword, Constants.MAX_PASSWORD, Constants.MIN_PASSWORD, getContext()));
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-        });
-    }
-
-    private void roleFocusListener() {
+    private void roleTextChangeListener() {
         etRole.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -214,7 +219,7 @@ public class AddAdminFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                tilRole.setHelperText(validText(etRole, 24, Constants.MIN_TEXT,false, getContext()));
+                tilRole.setHelperText(validText(etRole, getResources().getInteger(R.integer.max_text_role), 0,false, getContext()));
             }
 
             @Override
@@ -224,7 +229,7 @@ public class AddAdminFragment extends Fragment {
         });
     }
 
-    private void phoneFocusListener() {
+    private void phoneTextChangeListener() {
         etPhone.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -241,6 +246,67 @@ public class AddAdminFragment extends Fragment {
 
             }
         });
+    }
+
+    private void enrollAdmin(String email, String pass, String name, String lastName, String date, int phone, String role, int level) {
+        progressDialog.show();
+
+        // Creamos al usuario con su email y contraseña, además se creará una base de datos con los datos del administrador
+        auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener(task -> {
+            // Si el admin fue creado correctamente
+            if (task.isSuccessful()) {
+                FirebaseUser user = auth.getCurrentUser(); // Obtenemos la referencia del usuario creado
+
+                // Si el admin no es nulo
+                assert user != null;
+
+                // Obtenemos el id del admin creado
+                String UID = user.getUid();
+
+                // Mandaremos los datos del admin en un hashmap, ya que firebase puede recibir un hashmap
+                HashMap<Object, Object> admin = new HashMap<>();
+
+                admin.put("UID", UID);
+                admin.put("Email", email);
+                admin.put("Contraseña", pass);
+                admin.put("Name", name);
+                admin.put("LastName", lastName);
+                admin.put("Phone", phone);
+                admin.put("Fecha", date);
+                admin.put("Role", role);
+                admin.put("Level", level);
+
+                // Ahora si se suben los datos del administrados teniendo como clave el UID y valor lo datos
+                databaseReference.child(UID).setValue(admin);
+
+                resetForm();
+
+                snackBar(getString(R.string.enroll_successful));
+            } else {
+                snackBar(getString(R.string.something_wrong_try_again));
+            }
+
+            progressDialog.dismiss();
+        }).addOnFailureListener(e -> {
+            snackBar(e.toString());
+            progressDialog.dismiss();
+        });
+    }
+
+    private void resetForm() {
+        etName.setText(null);
+        etLastName.setText(null);
+        etEmail.setText(null);
+        etPassword.setText(null);
+        etPhone.setText(null);
+        etRole.getText().clear();
+
+        etName.requestFocus();
+    }
+
+    private void snackBar(String message) {
+        Snackbar snackbar = Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG);
+        snackbar.show();
     }
 
     @Override
