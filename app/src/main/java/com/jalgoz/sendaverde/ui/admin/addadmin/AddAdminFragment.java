@@ -2,23 +2,28 @@ package com.jalgoz.sendaverde.ui.admin.addadmin;
 
 import static com.jalgoz.sendaverde.utils.Validators.emailTextChangeListener;
 import static com.jalgoz.sendaverde.utils.Validators.passwordTextChangeListener;
-import static com.jalgoz.sendaverde.utils.Validators.textChangeListener;
-import static com.jalgoz.sendaverde.utils.Validators.validEmail;
 import static com.jalgoz.sendaverde.utils.Validators.validText;
-import static com.jalgoz.sendaverde.utils.Validators.validPassword;
 import static com.jalgoz.sendaverde.utils.Validators.validPhone;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
@@ -29,15 +34,15 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
 
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
-import com.jalgoz.sendaverde.ui.admin.listadmin.ListAdminFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
-
-import java.util.HashMap;
+import com.google.android.gms.tasks.*;
 
 public class AddAdminFragment extends Fragment {
 
@@ -45,12 +50,18 @@ public class AddAdminFragment extends Fragment {
 
     private FirebaseAuth auth;
     private DatabaseReference databaseReference;
+    private StorageReference storageReference;
+
+    private Uri pathFileUri;
 
     private TextInputLayout tilName, tilLastName, tilEmail, tilPassword, tilPhone, tilRole;
     private TextInputEditText etName, etLastName, etEmail, etPassword, etPhone, etRole;
+    private ImageView imgAdmin;
     private MaterialButton btnAddAdmin;
     private TextView tvDate;
     private ProgressDialog progressDialog;
+
+    private String stringUri;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -72,6 +83,8 @@ public class AddAdminFragment extends Fragment {
         // Controlamos el evento del click y que los datos esten correctos
         btnAddAdmin.setOnClickListener(btnAddAdminListener);
 
+        imgAdmin.setOnClickListener(imgAdminListener);
+
         // Inflate the layout for this fragment
         return root;
     }
@@ -83,6 +96,9 @@ public class AddAdminFragment extends Fragment {
         auth = FirebaseAuth.getInstance();
         // Apuntamos a la base de datos de adminstrador
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+
+        // Obtenemos la refencia del almacenamiento de firebase
+        storageReference = FirebaseStorage.getInstance().getReference();
 
         // Obtenemos la fecha actual
         tvDate.setText(Methods.currentDate());
@@ -101,12 +117,36 @@ public class AddAdminFragment extends Fragment {
         etPhone = binding.etPhone;
         etRole = binding.etRole;
 
+        imgAdmin = binding.imgAdmin;
+
         btnAddAdmin = binding.btnAddAdmin;
 
         progressDialog = new ProgressDialog(getActivity());
+        progressDialog.setTitle(getString(R.string.wait_please));
         progressDialog.setMessage(getString(R.string.enrolling_admin));
         progressDialog.setCancelable(false);
     }
+
+    private ActivityResultLauncher<Intent> getImageGallery = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        Intent data = result.getData();
+
+                        pathFileUri = data.getData();
+
+                        imgAdmin.setImageURI(pathFileUri);
+                    } else {
+                        snackBarGallery(R.string.selected_anything, R.string.try_again);
+                    }
+                }
+            });
+
+    private final View.OnClickListener imgAdminListener = view -> {
+        openGallery();
+    };
 
     private final View.OnClickListener btnAddAdminListener = view -> {
 
@@ -160,10 +200,6 @@ public class AddAdminFragment extends Fragment {
         if (tilRole.getHelperText() != null) message += "\n" + getString(R.string.text_role) + ": " + tilRole.getHelperText();
 
         return message;
-    }
-
-    private void fieldsTextChangeListener() {
-        textChangeListener(etName, tilName, getContext(), Constants.MAX_TEXT, Constants.MIN_TEXT);
     }
 
     private void nameTextChangeListener() {
@@ -248,6 +284,33 @@ public class AddAdminFragment extends Fragment {
         });
     }
 
+    private void uploadImage() {
+        if (pathFileUri != null) {
+            // Apuntamos a la dirección exacta donde se almacenara las imágenes / Ej. Administradores_imagenes/123252254523.jpg
+            StorageReference storageReference = this.storageReference.child(Constants.STORAGE_ADMIN +
+                    System.currentTimeMillis() + "." + Methods.getExtensionFile(pathFileUri, getContext()));
+
+            // Guardamos la imagen en el almacenamiento y tambien guardaremos los datos ademas de crear al administrador
+            storageReference.putFile(pathFileUri).addOnSuccessListener(taskSnapshot -> {
+                // Intentamos obtener la dirección donde se guardo la imagen
+                Task<Uri> uriTask = taskSnapshot.getStorage().getDownloadUrl();
+
+                // Iteramos hasta qu se obtenga de forma exitosa la url
+                while (!uriTask.isSuccessful());
+
+                Uri downloadUri = uriTask.getResult(); // Obtenemos la url de la imagen para subirla a la base de datos de administrador como referencia para abrirla luego
+
+                stringUri = downloadUri.toString();
+
+                imgAdmin.setImageResource(R.drawable.ic_add_image_48);
+
+                snackBar(getString(R.string.enroll_successful));
+            }).addOnFailureListener( expection -> {
+                snackBar(getString(R.string.error_upload_image));
+            });
+        }
+    }
+
     private void enrollAdmin(String email, String pass, String name, String lastName, String date, int phone, String role, int level) {
         progressDialog.show();
 
@@ -263,10 +326,12 @@ public class AddAdminFragment extends Fragment {
                 // Obtenemos el id del admin creado
                 String UID = user.getUid();
 
-                // Mandaremos los datos del admin en un hashmap, ya que firebase puede recibir un hashmap
-                HashMap<Object, Object> admin = new HashMap<>();
+                uploadImage();
 
-                admin.put("UID", UID);
+                // Instaciamos la clase admin con los datos obtenidos
+                Admin admin = new Admin(UID, email, pass, name, lastName, phone, date, role, level, stringUri);
+
+                /*admin.put("UID", UID);
                 admin.put("Email", email);
                 admin.put("Contraseña", pass);
                 admin.put("Name", name);
@@ -274,14 +339,12 @@ public class AddAdminFragment extends Fragment {
                 admin.put("Phone", phone);
                 admin.put("Fecha", date);
                 admin.put("Role", role);
-                admin.put("Level", level);
+                admin.put("Level", level);*/
 
                 // Ahora si se suben los datos del administrados teniendo como clave el UID y valor lo datos
                 databaseReference.child(UID).setValue(admin);
 
                 resetForm();
-
-                snackBar(getString(R.string.enroll_successful));
             } else {
                 snackBar(getString(R.string.something_wrong_try_again));
             }
@@ -307,6 +370,21 @@ public class AddAdminFragment extends Fragment {
     private void snackBar(String message) {
         Snackbar snackbar = Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG);
         snackbar.show();
+    }
+
+    private void snackBarGallery(int message, int action) {
+        Snackbar snackbar = Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG);
+        snackbar.setAction(action, view -> {
+            openGallery();
+        });
+        snackbar.show();
+    }
+
+    private void openGallery() {
+        Intent data = new Intent(Intent.ACTION_GET_CONTENT);
+        data.setType("image/*");
+
+        getImageGallery.launch(data);
     }
 
     @Override

@@ -19,7 +19,7 @@ public class LoadingActivity extends AppCompatActivity {
             @Override
             public void run() {
                 // Codigo que se ejecutará
-                Intent intent = new Intent(LoadingActivity.this, MainActivity.class);
+                Intent intent = new Intent(LoadingActivity.this, MainActivityAdmin.class);
                 startActivity(intent);
                 finish();
             }

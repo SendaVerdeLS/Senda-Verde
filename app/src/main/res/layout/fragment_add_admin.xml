@@ -22,14 +22,18 @@
             android:textAlignment="center"
             android:text="@string/text_date"/>
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/img_admin"
             android:layout_width="150dp"
             android:layout_height="150dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_person_pin_24"
+            app:shapeAppearanceOverlay="@style/Circular"
+            android:src="@drawable/ic_add_image_48"
+            android:scaleType="centerCrop"
             android:layout_marginTop="@dimen/margin_small"/>
 
         <TextView
+            android:layout_marginTop="@dimen/margin_small"
             android:id="@+id/tv_select_image"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

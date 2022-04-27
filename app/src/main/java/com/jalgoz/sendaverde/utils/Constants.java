@@ -7,6 +7,7 @@ public class Constants {
 
     // Las referencias a las Bases de Datos de Firebase
     public static final String DATABASE_ADMIN = "ADMINISTRADORES";
+    public static final String STORAGE_ADMIN = "Administradores_imagenes/";
 
     // Variables para controlar el máximo o mínimo de un texto
     public static final int MAX_PASSWORD = 48;

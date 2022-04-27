@@ -64,7 +64,7 @@
     <string name="email_test">\email@email.com</string>
     <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
     <string name="ok">Ok</string>
-    <string name="enrolling_admin">Registrando administrador, espere por favor</string>
+    <string name="enrolling_admin">Registrando administrador</string>
     <string name="enroll_successful">Registro exitoso !!</string>
     <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
     <string name="logging_in">Iniciando sesión, espero por favor</string>
@@ -74,6 +74,12 @@
     <string name="dialog_tag">Diálogo</string>
     <string name="successful_logout">Se cerró sesión exitosamente !</string>
     <string name="fill_fields">Llené todos los campos</string>
+    <string name="choose_image">Elige una imagen</string>
+    <string name="open_gallery">Abrir galeria</string>
+    <string name="try_again">Volver a intentar</string>
+    <string name="selected_anything">No selecciono nada</string>
+    <string name="wait_please">Espere por favor</string>
+    <string name="error_upload_image">No se pudo subir la imagen</string>
 
 
 </resources>

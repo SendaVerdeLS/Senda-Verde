@@ -1,5 +1,10 @@
 package com.jalgoz.sendaverde.utils;
 
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.webkit.MimeTypeMap;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -12,5 +17,13 @@ public class Methods {
         String stringDate = simpleDateFormat.format(date); // Convertimos a string la fecha
 
         return stringDate;
+    }
+
+    public static String getExtensionFile (Uri uri, Context context) {
+        ContentResolver contentResolver = context.getContentResolver();
+        MimeTypeMap mimeTypeMap = MimeTypeMap.getSingleton();
+
+        // Obtemos el extension el archivo de tipo uri
+        return mimeTypeMap.getExtensionFromMimeType(context.getContentResolver().getType(uri));
     }
 }
