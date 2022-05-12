@@ -1,21 +1,269 @@
 package com.jalgoz.sendaverde.ui.admin.profile;
 
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
+import com.google.android.material.imageview.ShapeableImageView;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 import com.jalgoz.sendaverde.R;
+import com.jalgoz.sendaverde.databinding.FragmentProfileBinding;
+import com.jalgoz.sendaverde.utils.Constants;
+import com.squareup.picasso.Picasso;
+import com.google.android.gms.tasks.*;
+
+import java.util.HashMap;
+import java.util.Objects;
 
 public class ProfileFragment extends Fragment {
+
+    private FragmentProfileBinding binding;
+    private TextInputEditText etName, etLastName, etRole, etPhone;
+    private FirebaseAuth auth;
+    private FirebaseUser user;
+    private DatabaseReference databaseReference;
+
+    private Uri pathUriImage;
+    private ProgressDialog progressDialog;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_profile, container, false);
+        binding = FragmentProfileBinding.inflate(inflater, container, false);
+        View view = binding.getRoot();
+
+        init();
+
+        // Inflate the layout for this fragment
+        return view;
+    }
+
+    private void init () {
+        databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+        TextInputEditText etEmail, etDate;
+        ShapeableImageView ivAdmin;
+
+        auth = FirebaseAuth.getInstance();
+        user = auth.getCurrentUser();
+
+        etName = binding.etName;
+        etLastName = binding.etLastName;
+        etRole = binding.etRole;
+        etPhone = binding.etPhone;
+        etEmail = binding.etEmail;
+        etDate = binding.etDate;
+        ivAdmin = binding.ivAdmin;
+
+        assert user != null;
+        databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    String image = snapshot.child("photo").getValue().toString();
+                    String name = snapshot.child("name").getValue().toString();
+                    String lastName = snapshot.child("lastName").getValue().toString();
+                    String role = snapshot.child("role").getValue().toString();
+                    String phone = snapshot.child("phone").getValue().toString();
+                    String email = snapshot.child("email").getValue().toString();
+                    String date = snapshot.child("date").getValue().toString();
+
+                    etName.setText(name);
+                    etLastName.setText(lastName);
+                    etEmail.setText(email);
+                    etPhone.setText(phone);
+                    etDate.setText(date);
+                    etRole.setText(role);
+
+
+                    try {
+                        Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(ivAdmin);
+                    } catch (Exception e) {
+                        Picasso.get().load(R.drawable.user).centerCrop().fit().into(ivAdmin);
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+
+        progressDialog = new ProgressDialog(getActivity());
+        progressDialog.setCancelable(false);
+
+        ivAdmin.setOnClickListener(ivAdminListener);
+    }
+
+    // Obtenemos los permisos para usar la cámara
+    private final ActivityResultLauncher<String> requestPermissionCamera =
+            registerForActivityResult( new ActivityResultContracts.RequestPermission(), isGrated-> {
+                if (isGrated) {
+                    chooseImageCamera();
+                } else {
+                    Toast.makeText(getActivity(), getString(R.string.permission_denied), Toast.LENGTH_SHORT).show();
+                }
+            });
+
+    // Obtenemos los permisos para usar la galeria
+    private final ActivityResultLauncher<String> requestPermissionGallery =
+            registerForActivityResult( new ActivityResultContracts.RequestPermission(), isGrated-> {
+                if (isGrated) {
+                    chooseImageGallery();
+                } else {
+                    Toast.makeText(getActivity(), getString(R.string.permission_denied), Toast.LENGTH_SHORT).show();
+                }
+            });
+
+    // Obtenemos el resultado al tomar foto de la cámara
+    private final ActivityResultLauncher<Intent> getImageCamera = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                        @Override
+                        public void onActivityResult(ActivityResult result) {
+                                if (result.getResultCode() == Activity.RESULT_OK) {
+                                    updateImage(pathUriImage);
+                                    progressDialog.setTitle(getString(R.string.text_updating));
+                                    progressDialog.setMessage(getString(R.string.wait_please));
+                                    progressDialog.show();
+                                } else {
+                                    Toast.makeText(getActivity(), getString(R.string.cancel_user), Toast.LENGTH_SHORT).show();
+                                }
+                        }
+                    }
+            );
+
+    // Obtenemos la foto de la galeria
+    private final ActivityResultLauncher<Intent> getImageGallery = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        Intent data = result.getData();
+                        pathUriImage = data.getData();
+                        updateImage(pathUriImage);
+                        progressDialog.setTitle(R.string.text_updating);
+                        progressDialog.setMessage(getString(R.string.wait_please));
+                        progressDialog.show();
+                    } else {
+                        Toast.makeText(getActivity(), getString(R.string.cancel_user), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+    // Subimos la foto por la galeria o la cámara
+    private final View.OnClickListener ivAdminListener = view -> {
+        String[] options = {getString(R.string.text_camera), getString(R.string.text_gallery)};
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setTitle(R.string.choose_image);
+        builder.setItems(options, (dialogInterface, i) -> {
+            if (i == 0) {
+                // Preguntamos si tenemos permisos para usar la cámara
+                if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ) {
+                    requestPermissionCamera.launch(Manifest.permission.CAMERA);
+                } else if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissionGallery.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                } else {
+                    chooseImageCamera();
+                }
+            } else if (i == 1) {
+                if (ContextCompat.checkSelfPermission(getActivity(), Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                    chooseImageGallery();
+                } else {
+                    requestPermissionGallery.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                }
+            }
+        });
+
+        builder.create().show();
+    };
+
+    // Subimos la foto por la cámara
+    private void chooseImageCamera() {
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(MediaStore.Images.Media.TITLE, getString(R.string.temporal_image));
+        contentValues.put(MediaStore.Images.Media.DESCRIPTION, getString(R.string.temporal_description));
+        pathUriImage = (Objects.requireNonNull(getActivity())).getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues);
+
+        // Actividad para abrir la cámara
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+
+        // La foto que tomemos se asignara a pathUriImage
+        cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, pathUriImage);
+        getImageCamera.launch(cameraIntent);
+    }
+
+    // Subimos la foto por la galeria
+    private void chooseImageGallery() {
+        Intent intent = new Intent(Intent.ACTION_PICK);
+        intent.setType("image/*");
+
+        getImageGallery.launch(intent);
+    }
+
+    private void updateImage(Uri pathUriImage) {
+        String pathFileStorage = Constants.STORAGE_ADMIN + user.getUid();
+        StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(pathFileStorage);
+
+        storageReference.putFile(pathUriImage).addOnSuccessListener(taskSnapshot -> {
+            // Tratamos de obtener la ruta donde se guardo la imagen
+            Task<Uri> uriTask = taskSnapshot.getStorage().getDownloadUrl();
+
+            while (!uriTask.isSuccessful());
+
+            // Obtemos la ruta donde se guardo la imagen
+            Uri savedImagePath = uriTask.getResult();
+
+            HashMap<String, Object> result = new HashMap<>();
+            result.put("photo", savedImagePath.toString());
+
+            databaseReference.child(user.getUid()).updateChildren(result).addOnSuccessListener(avoid -> {
+                progressDialog.dismiss();
+                snackbar(getString(R.string.image_updated));
+            }).addOnFailureListener(error -> {
+                progressDialog.dismiss();
+            });
+        }).addOnFailureListener(error -> {
+            progressDialog.dismiss();
+            Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void snackbar(String message) {
+        Snackbar snackbar = Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG);
+        snackbar.show();
     }
 }

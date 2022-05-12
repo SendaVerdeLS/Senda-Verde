@@ -10,13 +10,16 @@
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/iv_user_photo"
         android:layout_width="@dimen/size_logo_nd"
         android:layout_height="@dimen/size_logo_nd"
         android:contentDescription="@string/nav_header_desc"
         android:layout_marginTop="@dimen/size_20"
+        app:shapeAppearanceOverlay="@style/Circular"
         app:srcCompat="@drawable/logolsv"/>
 
     <TextView
+        android:id="@+id/tv_user_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/name_test"
@@ -25,6 +28,7 @@
         android:textColor="@color/white"/>
 
     <TextView
+        android:id="@+id/tv_user_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/email_test"

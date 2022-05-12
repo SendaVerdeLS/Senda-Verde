@@ -158,21 +158,21 @@ public class AddAdminFragment extends Fragment {
         isValidPhone = tilPhone.getHelperText() == null;
         isValidRole = tilRole.getHelperText() == null;
 
-        String email = etEmail.getText().toString();
-        String pass = etPassword.getText().toString();
-        String name = etName.getText().toString();
-        String lastName = etLastName.getText().toString();
+        String email = etEmail.getText().toString().trim();
+        String pass = etPassword.getText().toString().trim();
+        String name = etName.getText().toString().trim();
+        String lastName = etLastName.getText().toString().trim();
         int phone;
         String role;
 
         if (!etPhone.getText().toString().isEmpty()) {
-            phone = Integer.parseInt(etPhone.getText().toString());
+            phone = Integer.parseInt(etPhone.getText().toString().trim());
         } else {
             phone = 0;
         }
 
         if (!etRole.getText().toString().isEmpty()) {
-            role = etRole.getText().toString();
+            role = etRole.getText().toString().trim();
         } else {
             role = "";
         }
@@ -334,19 +334,6 @@ public class AddAdminFragment extends Fragment {
 
                 // Instaciamos la clase admin con los datos obtenidos
                 Admin admin = new Admin(date, email, lastName, level, name, pass, phone, stringUri, role, UID);
-
-                /*HashMap<Object, Object> admin = new HashMap<>();
-
-                admin.put("UID", UID);
-                admin.put("Email", email);
-                admin.put("Contraseña", pass);
-                admin.put("Name", name);
-                admin.put("LastName", lastName);
-                admin.put("Phone", phone);
-                admin.put("Fecha", date);
-                admin.put("Role", role);
-                admin.put("Level", level);
-                admin.put("Photo", stringUri);*/
 
                 // Ahora si se suben los datos del administrados teniendo como clave el UID y valor lo datos
                 databaseReference.child(UID).setValue(admin);

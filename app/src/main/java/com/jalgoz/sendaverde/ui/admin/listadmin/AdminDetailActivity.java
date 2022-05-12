@@ -91,7 +91,7 @@ public class AdminDetailActivity extends AppCompatActivity {
             tvDate.setText(date);
 
             try {
-                Picasso.get().load(image).placeholder(R.drawable.user).into(ivAdmin);
+                Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(ivAdmin);
             } catch (Exception e) {
                 Picasso.get().load(R.drawable.user).into(ivAdmin);
             }

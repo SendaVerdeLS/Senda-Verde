@@ -15,12 +15,21 @@ import android.os.Bundle;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.jalgoz.sendaverde.databinding.ActivityMainAdminBinding;
+import com.jalgoz.sendaverde.utils.Constants;
+import com.squareup.picasso.Picasso;
 
 public class MainActivityAdmin extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
 
@@ -73,6 +82,45 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });
+
+        init();
+    }
+
+    private void init () {
+        View headerLayout = binding.navViewAdmin.getHeaderView(0);
+        TextView tvUserName, tvUserEmail;
+        ShapeableImageView ivUserPhoto;
+
+        tvUserName = headerLayout.findViewById(R.id.tv_user_name);
+        tvUserEmail = headerLayout.findViewById(R.id.tv_user_email);
+        ivUserPhoto = headerLayout.findViewById(R.id.iv_user_photo);
+
+        if (user != null) {
+            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+            databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    String name = snapshot.child("name").getValue().toString() + " " + snapshot.child("lastName").getValue().toString();
+                    String email = snapshot.child("email").getValue().toString();
+                    String image = snapshot.child("photo").getValue().toString();
+
+                    tvUserName.setText(name);
+                    tvUserEmail.setText(email);
+
+                    try {
+                        Picasso.get().load(image).placeholder(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
+                    } catch (Exception e) {
+                        Picasso.get().load(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {
+
+                }
+            });
+
+        }
     }
 
     @SuppressLint("NonConstantResourceId")

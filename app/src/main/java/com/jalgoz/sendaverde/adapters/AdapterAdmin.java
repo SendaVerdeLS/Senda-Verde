@@ -69,7 +69,8 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
         }
 
         try {
-            Picasso.get().load(image).placeholder(R.drawable.user).into(holder.ivItemAdmin);
+            // Si se borra el fit() y se mantiene el centerCrop no aparecen las imagenes
+            Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(holder.ivItemAdmin);
         } catch (Exception e) {
             Picasso.get().load(R.drawable.user).into(holder.ivItemAdmin);
         }

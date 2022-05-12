@@ -57,36 +57,49 @@
     <string name="text_phone">Celular</string>
     <string name="text_role">Oficio</string>
     <string name="text_add_admin">Registrar Administrador</string>
+    <string name="text_create">Creado</string>
+    <string name="wrong_email_or_password">Incorrecto email o contraseña</string>
+    <string name="enrolling_admin">Registrando administrador</string>
+    <string name="enroll_successful">Registro exitoso !!</string>
+    <string name="choose_image">Elige una imagen</string>
+    <string name="open_gallery">Abrir galeria</string>
+    <string name="try_again">Volver a intentar</string>
+    <string name="error_upload_image">No se pudo subir la imagen</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
+    <!-- General -->
     <string name="hello_blank_fragment">Hola desde fragmento</string>
     <string name="name_test">Nombre completo</string>
     <string name="email_test">\email@email.com</string>
     <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
     <string name="ok">Ok</string>
-    <string name="enrolling_admin">Registrando administrador</string>
-    <string name="enroll_successful">Registro exitoso !!</string>
     <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
     <string name="logging_in">Iniciando sesión, espero por favor</string>
     <string name="welcome">Bienvenido</string>
     <string name="error">Error</string>
-    <string name="wrong_email_or_password">Incorrecto email o contraseña</string>
     <string name="dialog_tag">Diálogo</string>
     <string name="successful_logout">Se cerró sesión exitosamente !</string>
     <string name="fill_fields">Llené todos los campos</string>
-    <string name="choose_image">Elige una imagen</string>
-    <string name="open_gallery">Abrir galeria</string>
-    <string name="try_again">Volver a intentar</string>
     <string name="selected_anything">No selecciono nada</string>
     <string name="wait_please">Espere por favor</string>
-    <string name="error_upload_image">No se pudo subir la imagen</string>
     <string name="without_phone">Sin telefono</string>
-    <string name="delete">Eliminar</string>
-    <string name="update">Actualizar</string>
-    <string name="search">Buscar</string>
     <string name="info_admin">Info del administrador</string>
-    <string name="text_create">Creado</string>
     <string name="dont_have">No tiene</string>
 
+    <!-- Actualizar perfil -->
+    <string name="change_image">Si desea cambie de imagen</string>
+    <string name="text_update">Actualizar</string>
+    <string name="text_update_password">Actualizar contraseña</string>
+    <string name="text_camera">Cámara</string>
+    <string name="text_gallery">Galeria</string>
+    <string name="delete">Eliminar</string>
+    <string name="update">Actualizar</string>
 
+    <!-- Buscar -->
+    <string name="search">Buscar</string>
+    <string name="permission_denied">Permiso denegado</string>
+    <string name="temporal_image">Imagen temporal</string>
+    <string name="temporal_description">Descripción temporal</string>
+    <string name="cancel_user">Cancelado por el usuario</string>
+    <string name="text_updating">Actualizando</string>
+    <string name="image_updated">Imagen actualizada correctamente</string>
 </resources>

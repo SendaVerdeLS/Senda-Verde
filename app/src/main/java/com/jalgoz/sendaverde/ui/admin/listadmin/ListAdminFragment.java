@@ -16,6 +16,8 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -38,6 +40,8 @@ public class ListAdminFragment extends Fragment {
     private List<Admin> adminList;
     private DatabaseReference databaseReference;
     private GridLayoutManager gridLayoutManager;
+    private FirebaseAuth auth;
+    private FirebaseUser user;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -70,11 +74,15 @@ public class ListAdminFragment extends Fragment {
 
         // Referenciamos al usuario
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+        auth = FirebaseAuth.getInstance();
+        user = auth.getCurrentUser();
 
         listAdmins();
     }
 
     private void listAdmins() {
+
+
         databaseReference.orderByChild("lastName").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -83,8 +91,11 @@ public class ListAdminFragment extends Fragment {
                     // Obtenemos los datos de firebase
                     Admin admin = ds.getValue(Admin.class); // Importante la clase Admin y la DB en firebase deben ser iguales
 
-                    // Añadimos un administrador a la lista
-                    adminList.add(admin);
+                    assert admin != null;
+                    if (!admin.getUID().equals(user.getUid())) {
+                        // Añadimos un administrador a la lista
+                        adminList.add(admin);
+                    }
 
                     // Creamos un adaptador para cada elemento de la lista
                     adapterAdmin = new AdapterAdmin(getActivity(), adminList);
@@ -111,15 +122,17 @@ public class ListAdminFragment extends Fragment {
                     // Obtenemos los datos de firebase
                     Admin admin = ds.getValue(Admin.class); // Importante la clase Admin y la DB en firebase deben ser iguales
                     assert admin != null;
-                    String fullName = admin.getName() + admin.getLastName();
+                    String fullName = admin.getName() + " " +admin.getLastName();
 
-                    // Comprobamos que sea lo que estamos buscando
-                    if (admin.getName().toLowerCase().contains(query.toLowerCase()) ||
-                        admin.getLastName().toLowerCase().contains(query.toLowerCase()) ||
-                        admin.getEmail().toLowerCase().contains(query.toLowerCase()) ||
-                        fullName.toLowerCase().contains(query.toLowerCase())) {
-                        // Añadimos un administrador a la lista
-                        adminList.add(admin);
+                    if (!admin.getUID().equals(user.getUid())) {
+                        // Comprobamos que sea lo que estamos buscando
+                        if (admin.getName().toLowerCase().contains(query.toLowerCase()) ||
+                                admin.getLastName().toLowerCase().contains(query.toLowerCase()) ||
+                                admin.getEmail().toLowerCase().contains(query.toLowerCase()) ||
+                                fullName.toLowerCase().contains(query.toLowerCase())) {
+                            // Añadimos un administrador a la lista
+                            adminList.add(admin);
+                        }
                     }
 
                     // Creamos un adaptador para cada elemento de la lista
