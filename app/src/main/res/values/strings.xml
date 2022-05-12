@@ -83,6 +83,7 @@
     <string name="without_phone">Sin telefono</string>
     <string name="delete">Eliminar</string>
     <string name="update">Actualizar</string>
+    <string name="search">Buscar</string>
 
 
 </resources>
