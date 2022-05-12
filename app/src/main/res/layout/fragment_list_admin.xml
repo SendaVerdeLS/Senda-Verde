@@ -5,10 +5,10 @@
     android:layout_height="match_parent"
     tools:context=".ui.admin.listadmin.ListAdminFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_admins"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/menu_list_admin" />
+        android:layout_marginTop="@dimen/margin_small"/>
 
 </FrameLayout>

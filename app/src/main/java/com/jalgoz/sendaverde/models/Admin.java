@@ -1,32 +1,31 @@
-package com.jalgoz.sendaverde.ui.admin.addadmin;
+package com.jalgoz.sendaverde.models;
 
 public class Admin {
-    private String UID;
-    private String email;
-    private String pass;
-    private String name;
-    private String lastName;
-    private int phone;
     private String date;
-    private String role;
+    private String email;
+    private String lastName;
     private int level;
-    private String image;
+    private String name;
+    private String pass;
+    private int phone;
+    private String photo;
+    private String role;
+    private String UID;
 
     public Admin() {
     }
 
-    public Admin(String UID, String email, String pass, String name, String lastName,
-                 int phone, String date, String role, int level, String image) {
-        this.UID = UID;
-        this.email = email;
-        this.pass = pass;
-        this.name = name;
-        this.lastName = lastName;
-        this.phone = phone;
+    public Admin(String date, String email, String lastName, int level, String name, String pass, int phone, String photo, String role, String UID) {
         this.date = date;
-        this.role = role;
+        this.email = email;
+        this.lastName = lastName;
         this.level = level;
-        this.image = image;
+        this.name = name;
+        this.pass = pass;
+        this.phone = phone;
+        this.photo = photo;
+        this.role = role;
+        this.UID = UID;
     }
 
     public String getUID() {
@@ -101,11 +100,11 @@ public class Admin {
         this.level = level;
     }
 
-    public String getImage() {
-        return image;
+    public String getPhoto() {
+        return photo;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

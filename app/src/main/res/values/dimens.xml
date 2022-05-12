@@ -36,4 +36,7 @@
     <dimen name="margin_normal">16dp</dimen>
     <dimen name="margin_big">24dp</dimen>
     <dimen name="margin_huge">36dp</dimen>
+    <dimen name="image_size_item">100dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="stroke_width_small">1dp</dimen>
 </resources>

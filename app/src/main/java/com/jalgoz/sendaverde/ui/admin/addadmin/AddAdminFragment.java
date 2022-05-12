@@ -6,7 +6,6 @@ import static com.jalgoz.sendaverde.utils.Validators.validText;
 import static com.jalgoz.sendaverde.utils.Validators.validPhone;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -40,6 +39,7 @@ import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
 
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
+import com.jalgoz.sendaverde.models.Admin;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 import com.google.android.gms.tasks.*;
@@ -178,7 +178,7 @@ public class AddAdminFragment extends Fragment {
         }
 
         if (isValidName && isValidLastName && isValidEmail && isValidPassword && isValidPhone && isValidRole) {
-            enrollAdmin(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN);
+            uploadImage(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN);
         } else {
             /*builder.setTitle(R.string.verify_form).setMessage(invalidForm()).setPositiveButton(R.string.ok, ((dialogInterface, i) -> {
                 // No se hace nada
@@ -284,8 +284,9 @@ public class AddAdminFragment extends Fragment {
         });
     }
 
-    private void uploadImage() {
+    private void uploadImage(String email, String pass, String name, String lastName, String date, int phone, String role, int level) {
         if (pathFileUri != null) {
+            progressDialog.show();
             // Apuntamos a la dirección exacta donde se almacenara las imágenes / Ej. Administradores_imagenes/123252254523.jpg
             StorageReference storageReference = this.storageReference.child(Constants.STORAGE_ADMIN +
                     System.currentTimeMillis() + "." + Methods.getExtensionFile(pathFileUri, getContext()));
@@ -302,18 +303,23 @@ public class AddAdminFragment extends Fragment {
 
                 stringUri = downloadUri.toString();
 
-                imgAdmin.setImageResource(R.drawable.ic_add_image_48);
+                enrollAdmin(email, pass, name, lastName, date, phone, role, level, stringUri);
 
                 snackBar(getString(R.string.enroll_successful));
+                progressDialog.dismiss();
             }).addOnFailureListener( expection -> {
                 snackBar(getString(R.string.error_upload_image));
+                progressDialog.dismiss();
             });
+        } else {
+            progressDialog.show();
+            enrollAdmin(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN, "");
+            snackBar(getString(R.string.enroll_successful));
+            progressDialog.dismiss();
         }
     }
 
-    private void enrollAdmin(String email, String pass, String name, String lastName, String date, int phone, String role, int level) {
-        progressDialog.show();
-
+    private void enrollAdmin(String email, String pass, String name, String lastName, String date, int phone, String role, int level, String stringUri) {
         // Creamos al usuario con su email y contraseña, además se creará una base de datos con los datos del administrador
         auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener(task -> {
             // Si el admin fue creado correctamente
@@ -326,12 +332,12 @@ public class AddAdminFragment extends Fragment {
                 // Obtenemos el id del admin creado
                 String UID = user.getUid();
 
-                uploadImage();
-
                 // Instaciamos la clase admin con los datos obtenidos
-                Admin admin = new Admin(UID, email, pass, name, lastName, phone, date, role, level, stringUri);
+                Admin admin = new Admin(date, email, lastName, level, name, pass, phone, stringUri, role, UID);
 
-                /*admin.put("UID", UID);
+                /*HashMap<Object, Object> admin = new HashMap<>();
+
+                admin.put("UID", UID);
                 admin.put("Email", email);
                 admin.put("Contraseña", pass);
                 admin.put("Name", name);
@@ -339,7 +345,8 @@ public class AddAdminFragment extends Fragment {
                 admin.put("Phone", phone);
                 admin.put("Fecha", date);
                 admin.put("Role", role);
-                admin.put("Level", level);*/
+                admin.put("Level", level);
+                admin.put("Photo", stringUri);*/
 
                 // Ahora si se suben los datos del administrados teniendo como clave el UID y valor lo datos
                 databaseReference.child(UID).setValue(admin);
@@ -348,15 +355,14 @@ public class AddAdminFragment extends Fragment {
             } else {
                 snackBar(getString(R.string.something_wrong_try_again));
             }
-
-            progressDialog.dismiss();
         }).addOnFailureListener(e -> {
             snackBar(e.toString());
-            progressDialog.dismiss();
         });
     }
 
     private void resetForm() {
+        imgAdmin.setImageResource(R.drawable.ic_add_image_48);
+
         etName.setText(null);
         etLastName.setText(null);
         etEmail.setText(null);
