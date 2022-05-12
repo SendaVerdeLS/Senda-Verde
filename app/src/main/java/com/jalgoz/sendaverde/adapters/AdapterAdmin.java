@@ -1,6 +1,7 @@
 package com.jalgoz.sendaverde.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,8 +15,11 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.models.Admin;
+import com.jalgoz.sendaverde.ui.admin.listadmin.AdminDetailActivity;
+import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
 
+import java.io.Console;
 import java.util.List;
 
 public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
@@ -42,21 +46,27 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
     // Obtenemos los datso del modelo y los setteamos
     @Override
     public void onBindViewHolder(@NonNull MyHolder holder, int position) {
+
         String image = adminList.get(position).getPhoto();
         String email = adminList.get(position).getEmail();
-        String password = adminList.get(position).getPass();
         String name = adminList.get(position).getName();
         String lastName = adminList.get(position).getLastName();
         String phone = String.valueOf(adminList.get(position).getPhone());
         String role = adminList.get(position).getRole();
         String date = adminList.get(position).getDate();
+        int level = adminList.get(position).getLevel();
 
         String fullName = name + " " + lastName;
 
         // Llenamos los datos en el recyclerView
         holder.tvItemFullName.setText(fullName);
         holder.tvItemEmail.setText(email);
-        holder.tvItemPhone.setText(phone);
+
+        if (!phone.equals("0")) {
+            holder.tvItemPhone.setText(phone);
+        } else {
+            holder.tvItemPhone.setText(R.string.dont_have);
+        }
 
         try {
             Picasso.get().load(image).placeholder(R.drawable.user).into(holder.ivItemAdmin);
@@ -65,7 +75,25 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
         }
         
         holder.itemView.setOnClickListener(view -> {
-            Toast.makeText(context, "Click", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(context, AdminDetailActivity.class);
+
+            // Pasamos los datos del admin seleccinados a la actividad detalleAdmin
+            intent.putExtra("image", image);
+            intent.putExtra("email", email);
+            intent.putExtra("name", name);
+            intent.putExtra("lastName", lastName);
+            intent.putExtra("phone", phone);
+            intent.putExtra("role", role);
+            intent.putExtra("date", date);
+            intent.putExtra("level", level);
+
+            // Solo los super admin podran ver el UID
+            if (level == Constants.SUPER_ADMIN) {
+                String UID = adminList.get(position).getUID();
+                intent.putExtra("UID", UID);
+            }
+
+            context.startActivity(intent);
         });
     }
 

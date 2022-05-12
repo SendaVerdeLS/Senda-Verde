@@ -10,6 +10,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SendaVerde">
         <activity
+            android:name=".ui.admin.listadmin.AdminDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".LoadingActivity"
             android:exported="true">
             <intent-filter>
@@ -27,8 +30,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.SendaVerde.NoActionBar">
-        </activity>
+            android:theme="@style/Theme.SendaVerde.NoActionBar"></activity>
     </application>
 
 </manifest>

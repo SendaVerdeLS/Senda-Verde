@@ -84,6 +84,9 @@
     <string name="delete">Eliminar</string>
     <string name="update">Actualizar</string>
     <string name="search">Buscar</string>
+    <string name="info_admin">Info del administrador</string>
+    <string name="text_create">Creado</string>
+    <string name="dont_have">No tiene</string>
 
 
 </resources>

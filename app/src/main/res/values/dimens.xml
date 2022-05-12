@@ -20,6 +20,12 @@
     <!-- Text size and line height -->
     <dimen name="text_size_toolbar">18sp</dimen>
     <dimen name="text_size_title_loading">20sp</dimen>
+    <dimen name="size_text_title_1">24sp</dimen>
+    <dimen name="size_text_title_2">20sp</dimen>
+    <dimen name="size_text_subtitle">18sp</dimen>
+    <dimen name="size_text_body_1">16sp</dimen>
+    <dimen name="size_text_body_2">14sp</dimen>
+    <dimen name="size_text_body_3">12sp</dimen>
     <dimen name="text_size_header_nd">12sp</dimen>
     <dimen name="line_height">26dp</dimen>
 
@@ -39,4 +45,5 @@
     <dimen name="image_size_item">100dp</dimen>
     <dimen name="card_elevation">4dp</dimen>
     <dimen name="stroke_width_small">1dp</dimen>
+    <dimen name="max_width_tv_detail_admin">260dp</dimen>
 </resources>

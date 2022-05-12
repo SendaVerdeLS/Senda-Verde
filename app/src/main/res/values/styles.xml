@@ -20,6 +20,23 @@
         <item name="fontFamily">@font/montserrat_semibold</item>
     </style>
 
+    <style name="title">
+        <item name="fontFamily">@font/montserrat_regular</item>
+        <item name="android:textSize">@dimen/size_text_title_2</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="titleBold">
+        <item name="fontFamily">@font/montserrat_semibold</item>
+        <item name="android:textSize">@dimen/size_text_title_2</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="subtitle">
+        <item name="fontFamily">@font/montserrat_regular</item>
+        <item name="android:textSize">@dimen/size_text_subtitle</item>
+    </style>
+
     <style name="FontToolbar">
         <item name="fontFamily">@font/montserrat_regular</item>
         <item name="android:textSize">@dimen/text_size_toolbar</item>
