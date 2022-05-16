@@ -12,12 +12,15 @@ import androidx.navigation.ui.NavigationUI;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -27,6 +30,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.jalgoz.sendaverde.databinding.ActivityMainAdminBinding;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
@@ -96,27 +100,40 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
         ivUserPhoto = headerLayout.findViewById(R.id.iv_user_photo);
 
         if (user != null) {
+
             DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+
+            /*databaseReference.child(user.getUid()).get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+               @Override
+               public void onComplete(@NonNull Task<DataSnapshot> task) {
+                   if (task.isSuccessful()) {
+                       Log.d("Firebase2", String.valueOf(task.getResult().getValue()));
+                   }
+               }
+            });*/
+
             databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    String name = snapshot.child("name").getValue().toString() + " " + snapshot.child("lastName").getValue().toString();
-                    String email = snapshot.child("email").getValue().toString();
-                    String image = snapshot.child("photo").getValue().toString();
+                  if (snapshot.exists()) {
+                      String name = snapshot.child("name").getValue().toString() + " " + snapshot.child("lastName").getValue().toString();
+                      String email = snapshot.child("email").getValue().toString();
+                      String image = snapshot.child("photo").getValue().toString();
 
-                    tvUserName.setText(name);
-                    tvUserEmail.setText(email);
+                      tvUserName.setText(name);
+                      tvUserEmail.setText(email);
 
-                    try {
-                        Picasso.get().load(image).placeholder(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
-                    } catch (Exception e) {
-                        Picasso.get().load(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
-                    }
+                      try {
+                          Picasso.get().load(image).placeholder(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
+                      } catch (Exception e) {
+                          Picasso.get().load(R.drawable.logolsv).centerCrop().fit().into(ivUserPhoto);
+                      }
+                  }
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
-
+                    Toast.makeText(MainActivityAdmin.this, error.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });
         }

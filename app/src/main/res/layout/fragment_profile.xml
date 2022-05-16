@@ -26,8 +26,8 @@
             android:layout_marginTop="@dimen/margin_small"/>
 
         <TextView
-            android:layout_marginTop="@dimen/margin_small"
             android:id="@+id/tv_select_image"
+            android:layout_marginTop="@dimen/margin_small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAlignment="center"
@@ -44,7 +44,7 @@
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
                 android:hint="@string/text_name"
-                android:enabled="false">
+                android:focusable="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_name"
@@ -58,8 +58,7 @@
                 android:id="@+id/til_last_name"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
-                android:hint="@string/text_last_name"
-                android:enabled="false">
+                android:hint="@string/text_last_name">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_last_name"
@@ -89,8 +88,7 @@
                 android:id="@+id/til_phone"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
-                android:hint="@string/text_phone"
-                android:enabled="false">
+                android:hint="@string/text_phone">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_phone"
@@ -104,8 +102,7 @@
                 android:id="@+id/til_role"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
-                android:hint="@string/text_role"
-                android:enabled="false">
+                android:hint="@string/text_role">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_role"
@@ -136,7 +133,6 @@
                 android:layout_marginTop="@dimen/margin_big"
                 android:backgroundTint="@color/secondary"
                 style="@style/Widget.MaterialComponents.Button"
-                app:icon="@drawable/ic_edit_24"
                 android:text="@string/text_update" />
 
             <com.google.android.material.button.MaterialButton

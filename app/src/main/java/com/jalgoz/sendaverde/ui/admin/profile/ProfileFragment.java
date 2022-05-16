@@ -28,6 +28,10 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -37,6 +41,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
+import com.jalgoz.sendaverde.MainActivity;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentProfileBinding;
 import com.jalgoz.sendaverde.utils.Constants;
@@ -49,13 +54,14 @@ import java.util.Objects;
 public class ProfileFragment extends Fragment {
 
     private FragmentProfileBinding binding;
-    private TextInputEditText etName, etLastName, etRole, etPhone;
-    private FirebaseAuth auth;
+    private TextInputLayout tilName, tilLastName, tilPhone, tilRole;
+    private TextInputEditText etName, etLastName, etRole, etPhone, etEmail;
     private FirebaseUser user;
     private DatabaseReference databaseReference;
 
     private Uri pathUriImage;
     private ProgressDialog progressDialog;
+    private String pass;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -72,11 +78,11 @@ public class ProfileFragment extends Fragment {
 
     private void init () {
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
-        TextInputEditText etEmail, etDate;
+        TextInputEditText etDate;
         ShapeableImageView ivAdmin;
         MaterialButton btnUpdate, btnUpdatePassword, btnDelete;
 
-        auth = FirebaseAuth.getInstance();
+        FirebaseAuth auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
         etName = binding.etName;
@@ -86,6 +92,10 @@ public class ProfileFragment extends Fragment {
         etEmail = binding.etEmail;
         etDate = binding.etDate;
         ivAdmin = binding.ivAdmin;
+        tilName = binding.tilName;
+        tilLastName = binding.tilLastName;
+        tilPhone = binding.tilPhone;
+        tilRole = binding.tilRole;
 
         btnUpdate = binding.btnUpdate;
         btnUpdatePassword = binding.btnUpdatePassword;
@@ -103,6 +113,7 @@ public class ProfileFragment extends Fragment {
                     String phone = snapshot.child("phone").getValue().toString();
                     String email = snapshot.child("email").getValue().toString();
                     String date = snapshot.child("date").getValue().toString();
+                    pass = snapshot.child("pass").getValue().toString();
 
                     etName.setText(name);
                     etLastName.setText(lastName);
@@ -110,7 +121,6 @@ public class ProfileFragment extends Fragment {
                     etPhone.setText(phone);
                     etDate.setText(date);
                     etRole.setText(role);
-
 
                     try {
                         Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(ivAdmin);
@@ -230,11 +240,33 @@ public class ProfileFragment extends Fragment {
     private final View.OnClickListener btnUpdatePasswordListener = view -> {
         Intent intent = new Intent(getActivity(), UpdatePasswordActivity.class);
         startActivity(intent);
+        /*Objects.requireNonNull(getActivity()).overridePendingTransition(R.anim.fui_slide_in_right, R.anim.fui_slide_out_left);*/
     };
 
     // Eliminamos la cuenta
     private final View.OnClickListener btnDeleteListener = view -> {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setTitle(R.string.question_delete).setMessage(R.string.message_delete);
 
+        builder.setPositiveButton(R.string.si, (dialogInterface, i) -> {
+            AuthCredential credential = EmailAuthProvider.getCredential(etEmail.getText().toString().trim(), pass);
+
+            user.reauthenticate(credential).addOnCompleteListener(task -> {
+                user.delete().addOnCompleteListener(task1 -> {
+                    if (task1.isSuccessful()) {
+                        databaseReference.child(user.getUid()).removeValue();
+                        Toast.makeText(getActivity(), user.getUid(), Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(getActivity(), MainActivity.class));
+                        Toast.makeText(getActivity(), getString(R.string.successful_deleted), Toast.LENGTH_SHORT).show();
+                    }
+                }).addOnFailureListener(e -> {
+                    Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+            });
+        });
+        builder.setNegativeButton(R.string.no, (dialogInterface, i) -> {});
+
+        builder.show().create();
     };
 
     // Subimos la foto por la cámara

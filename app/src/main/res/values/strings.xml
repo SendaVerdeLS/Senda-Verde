@@ -102,4 +102,14 @@
     <string name="cancel_user">Cancelado por el usuario</string>
     <string name="text_updating">Actualizando</string>
     <string name="image_updated">Imagen actualizada correctamente</string>
+    <string name="current_password">Contraseña actual</string>
+    <string name="new_password">Nueva contraseña</string>
+    <string name="current_password_wrong">No coincide con la actual contraseña</string>
+    <string name="new_password_equal_old_one">La nueva contraseña no debe ser igual a la actual</string>
+    <string name="successful_updated">Actualización exitosa</string>
+    <string name="no">No</string>
+    <string name="si">Si</string>
+    <string name="message_delete">Si elimina su cuenta y se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
+    <string name="question_delete">Desea eliminar su cuenta?</string>
+    <string name="successful_deleted">Usuario eliminado exitosamente</string>
 </resources>

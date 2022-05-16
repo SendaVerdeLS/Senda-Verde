@@ -61,7 +61,6 @@ public class AddAdminFragment extends Fragment {
     private TextInputEditText etName, etLastName, etEmail, etPassword, etPhone, etRole;
     private ImageView imgAdmin;
     private MaterialButton btnAddAdmin;
-    private TextView tvDate;
     private ProgressDialog progressDialog;
 
     private String stringUri;
@@ -93,7 +92,7 @@ public class AddAdminFragment extends Fragment {
     }
 
     private void init () {
-        tvDate = binding.tvDate;
+        TextView tvDate = binding.tvDate;
 
         // Inicializamos y creamos las referencias necesarias para Firebase
         auth = FirebaseAuth.getInstance();

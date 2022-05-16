@@ -22,12 +22,8 @@ import com.jalgoz.sendaverde.databinding.FragmentDialogInvalidFormBinding;
 
 public class DialogInvalidFormFragment extends DialogFragment {
 
-    private Activity activity;
-    private TextView titleDialogInvalidForm, messageDialogInvalidForm;
-    private MaterialButton mdPossitiveButtonInvalidForm;
-    private String message, title;
-
-    private FragmentDialogInvalidFormBinding binding;
+    private final String message;
+    private final String title;
 
     public DialogInvalidFormFragment (int titleId, String message, Context context) {
         this.title = context.getString(titleId);
@@ -45,7 +41,7 @@ public class DialogInvalidFormFragment extends DialogFragment {
         super.onAttach(context);
 
         if (context instanceof  Activity) {
-            this.activity = (Activity) context;
+            Activity activity = (Activity) context;
         } else {
             throw  new RuntimeException(context.toString());
         }
@@ -55,7 +51,7 @@ public class DialogInvalidFormFragment extends DialogFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        binding = FragmentDialogInvalidFormBinding.inflate(inflater, container, false);
+        FragmentDialogInvalidFormBinding binding = FragmentDialogInvalidFormBinding.inflate(inflater, container, false);
         View view = binding.getRoot();
 
         return view;
@@ -68,9 +64,9 @@ public class DialogInvalidFormFragment extends DialogFragment {
         View v = inflater.inflate(R.layout.fragment_dialog_invalid_form, null);
         builder.setView(v);
 
-        titleDialogInvalidForm = v.findViewById(R.id.title_dialog_invalid_form);
-        messageDialogInvalidForm = v.findViewById(R.id.message_dialog_invalid_form);
-        mdPossitiveButtonInvalidForm = v.findViewById(R.id.mb_possitive_button_invalid_form);
+        TextView titleDialogInvalidForm = v.findViewById(R.id.title_dialog_invalid_form);
+        TextView messageDialogInvalidForm = v.findViewById(R.id.message_dialog_invalid_form);
+        MaterialButton mdPossitiveButtonInvalidForm = v.findViewById(R.id.mb_possitive_button_invalid_form);
 
         titleDialogInvalidForm.setText(title);
         messageDialogInvalidForm.setText(message);

@@ -27,7 +27,7 @@
     <dimen name="size_text_body_2">14sp</dimen>
     <dimen name="size_text_body_3">12sp</dimen>
     <dimen name="text_size_header_nd">12sp</dimen>
-    <dimen name="line_height">26dp</dimen>
+    <dimen name="line_height">32dp</dimen>
 
     <!-- Padding -->
     <dimen name="padding_smaller">4dp</dimen>

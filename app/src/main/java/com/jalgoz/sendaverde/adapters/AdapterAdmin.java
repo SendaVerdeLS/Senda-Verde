@@ -1,25 +1,22 @@
 package com.jalgoz.sendaverde.adapters;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.models.Admin;
 import com.jalgoz.sendaverde.ui.admin.listadmin.AdminDetailActivity;
-import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
 
-import java.io.Console;
 import java.util.List;
 
 public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
@@ -54,6 +51,7 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
         String phone = String.valueOf(adminList.get(position).getPhone());
         String role = adminList.get(position).getRole();
         String date = adminList.get(position).getDate();
+        String pass = adminList.get(position).getPass();
         int level = adminList.get(position).getLevel();
 
         String fullName = name + " " + lastName;
@@ -76,7 +74,8 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
         }
         
         holder.itemView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, AdminDetailActivity.class);
+            Intent intent = new Intent(context.getApplicationContext(), AdminDetailActivity.class);
+            Activity activity = (Activity) context;
 
             // Pasamos los datos del admin seleccinados a la actividad detalleAdmin
             intent.putExtra("image", image);
@@ -92,6 +91,7 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
             intent.putExtra("UID", UID);
 
             context.startActivity(intent);
+            activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
     }
 
