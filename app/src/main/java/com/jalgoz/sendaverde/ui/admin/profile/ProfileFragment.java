@@ -24,6 +24,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
@@ -73,6 +74,7 @@ public class ProfileFragment extends Fragment {
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
         TextInputEditText etEmail, etDate;
         ShapeableImageView ivAdmin;
+        MaterialButton btnUpdate, btnUpdatePassword, btnDelete;
 
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
@@ -84,6 +86,10 @@ public class ProfileFragment extends Fragment {
         etEmail = binding.etEmail;
         etDate = binding.etDate;
         ivAdmin = binding.ivAdmin;
+
+        btnUpdate = binding.btnUpdate;
+        btnUpdatePassword = binding.btnUpdatePassword;
+        btnDelete = binding.btnDelete;
 
         assert user != null;
         databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
@@ -124,6 +130,10 @@ public class ProfileFragment extends Fragment {
         progressDialog.setCancelable(false);
 
         ivAdmin.setOnClickListener(ivAdminListener);
+
+        btnUpdate.setOnClickListener(btnUpdateListener);
+        btnUpdatePassword.setOnClickListener(btnUpdatePasswordListener);
+        btnDelete.setOnClickListener(btnDeleteListener);
     }
 
     // Obtenemos los permisos para usar la cámara
@@ -209,6 +219,22 @@ public class ProfileFragment extends Fragment {
         });
 
         builder.create().show();
+    };
+
+    // Actualizamos los campos
+    private final View.OnClickListener btnUpdateListener = view -> {
+
+    };
+
+    // Actualizamos la contraseña
+    private final View.OnClickListener btnUpdatePasswordListener = view -> {
+        Intent intent = new Intent(getActivity(), UpdatePasswordActivity.class);
+        startActivity(intent);
+    };
+
+    // Eliminamos la cuenta
+    private final View.OnClickListener btnDeleteListener = view -> {
+
     };
 
     // Subimos la foto por la cámara

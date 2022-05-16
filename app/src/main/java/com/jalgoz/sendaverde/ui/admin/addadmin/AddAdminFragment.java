@@ -24,6 +24,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -35,6 +36,8 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
+import com.jalgoz.sendaverde.MainActivity;
+import com.jalgoz.sendaverde.MainActivityAdmin;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
 
@@ -178,7 +181,7 @@ public class AddAdminFragment extends Fragment {
         }
 
         if (isValidName && isValidLastName && isValidEmail && isValidPassword && isValidPhone && isValidRole) {
-            uploadImage(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN);
+            uploadImage(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.ADMIN);
         } else {
             /*builder.setTitle(R.string.verify_form).setMessage(invalidForm()).setPositiveButton(R.string.ok, ((dialogInterface, i) -> {
                 // No se hace nada
@@ -305,15 +308,13 @@ public class AddAdminFragment extends Fragment {
 
                 enrollAdmin(email, pass, name, lastName, date, phone, role, level, stringUri);
 
-                snackBar(getString(R.string.enroll_successful));
                 progressDialog.dismiss();
             }).addOnFailureListener( expection -> {
-                snackBar(getString(R.string.error_upload_image));
                 progressDialog.dismiss();
             });
         } else {
             progressDialog.show();
-            enrollAdmin(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.SUPER_ADMIN, "");
+            enrollAdmin(email, pass, name, lastName, Methods.currentDate(), phone, role, Constants.ADMIN, "");
             snackBar(getString(R.string.enroll_successful));
             progressDialog.dismiss();
         }
@@ -358,6 +359,16 @@ public class AddAdminFragment extends Fragment {
         etRole.getText().clear();
 
         etName.requestFocus();
+
+        auth.signOut();
+        sendActivityMain();
+    }
+
+    private void sendActivityMain() {
+        Toast.makeText(getActivity(), getString(R.string.enroll_successful), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(getActivity(), MainActivity.class);
+        startActivity(intent);
+        getActivity().finish();
     }
 
     private void snackBar(String message) {

@@ -119,7 +119,6 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
 
                 }
             });
-
         }
     }
 
@@ -169,5 +168,11 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
     protected void onStart() {
         authLogin();
         super.onStart();
+    }
+
+    @Override
+    protected void onResume() {
+        init();
+        super.onResume();
     }
 }

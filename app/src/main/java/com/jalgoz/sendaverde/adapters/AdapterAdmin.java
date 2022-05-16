@@ -88,11 +88,8 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
             intent.putExtra("date", date);
             intent.putExtra("level", level);
 
-            // Solo los super admin podran ver el UID
-            if (level == Constants.SUPER_ADMIN) {
-                String UID = adminList.get(position).getUID();
-                intent.putExtra("UID", UID);
-            }
+            String UID = adminList.get(position).getUID();
+            intent.putExtra("UID", UID);
 
             context.startActivity(intent);
         });
