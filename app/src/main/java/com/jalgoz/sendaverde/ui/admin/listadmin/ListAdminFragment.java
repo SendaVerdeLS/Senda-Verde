@@ -40,7 +40,6 @@ public class ListAdminFragment extends Fragment {
     private List<Admin> adminList;
     private DatabaseReference databaseReference;
     private GridLayoutManager gridLayoutManager;
-    private FirebaseAuth auth;
     private FirebaseUser user;
 
     @Override
@@ -74,16 +73,14 @@ public class ListAdminFragment extends Fragment {
 
         // Referenciamos al usuario
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
-        auth = FirebaseAuth.getInstance();
+        FirebaseAuth auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
         listAdmins();
     }
 
     private void listAdmins() {
-
-
-        databaseReference.orderByChild("lastName").addValueEventListener(new ValueEventListener() {
+        databaseReference.orderByChild(Constants.ADMIN_LAST_NAME).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 adminList.clear();
@@ -111,7 +108,7 @@ public class ListAdminFragment extends Fragment {
     }
 
     private void searchAdmin(String query) {
-        databaseReference.orderByChild("lastName").addValueEventListener(new ValueEventListener() {
+        databaseReference.orderByChild(Constants.ADMIN_LAST_NAME).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 // Limpiamos la lista para que no nos liste un millon de veces a los administradores
@@ -122,12 +119,12 @@ public class ListAdminFragment extends Fragment {
                     // Obtenemos los datos de firebase
                     Admin admin = ds.getValue(Admin.class); // Importante la clase Admin y la DB en firebase deben ser iguales
                     assert admin != null;
-                    String fullName = admin.getName() + " " +admin.getLastName();
+                    String fullName = admin.getNombre() + " " +admin.getApellido();
 
                     if (!admin.getUID().equals(user.getUid())) {
                         // Comprobamos que sea lo que estamos buscando
-                        if (admin.getName().toLowerCase().contains(query.toLowerCase()) ||
-                                admin.getLastName().toLowerCase().contains(query.toLowerCase()) ||
+                        if (admin.getNombre().toLowerCase().contains(query.toLowerCase()) ||
+                                admin.getApellido().toLowerCase().contains(query.toLowerCase()) ||
                                 admin.getEmail().toLowerCase().contains(query.toLowerCase()) ||
                                 fullName.toLowerCase().contains(query.toLowerCase())) {
                             // Añadimos un administrador a la lista

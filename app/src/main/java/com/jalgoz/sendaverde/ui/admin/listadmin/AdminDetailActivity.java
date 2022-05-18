@@ -67,18 +67,16 @@ public class AdminDetailActivity extends AppCompatActivity {
         Intent intent = getIntent();
 
         String image, email, name, lastName, role, phone, date;
-        int level;
 
         if (intent != null) {
-            image = intent.getStringExtra("image");
-            email = intent.getStringExtra("email");
-            name = intent.getStringExtra("name");
-            lastName = intent.getStringExtra("lastName");
-            role = intent.getStringExtra("role");
-            phone = intent.getStringExtra("phone");
-            date = intent.getStringExtra("date");
-            level = intent.getIntExtra("level", Constants.ADMIN);
-            UID = intent.getStringExtra("UID");
+            image = intent.getStringExtra(Constants.ADMIN_PHOTO);
+            email = intent.getStringExtra(Constants.ADMIN_EMAIL);
+            name = intent.getStringExtra(Constants.ADMIN_NAME);
+            lastName = intent.getStringExtra(Constants.ADMIN_LAST_NAME);
+            role = intent.getStringExtra(Constants.ADMIN_ROLE);
+            phone = intent.getStringExtra(Constants.ADMIN_PHONE);
+            date = intent.getStringExtra(Constants.ADMIN_DATE_CREATION);
+            UID = intent.getStringExtra(Constants.ADMIN_UID);
 
             authorization();
 
@@ -114,13 +112,15 @@ public class AdminDetailActivity extends AppCompatActivity {
         databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                int level = Integer.parseInt(snapshot.child("level").getValue().toString());
+                if (snapshot.exists()) {
+                    int level = Integer.parseInt(snapshot.child(Constants.ADMIN_LEVEL).getValue().toString());
 
-                if (level == Constants.SUPER_ADMIN) {
-                    tvUID.setVisibility(View.VISIBLE);
-                    tvUID.setText(UID);
-                } else {
-                    tvUID.setVisibility(View.GONE);
+                    if (level == Constants.SUPER_ADMIN) {
+                        tvUID.setVisibility(View.VISIBLE);
+                        tvUID.setText(UID);
+                    } else {
+                        tvUID.setVisibility(View.GONE);
+                    }
                 }
             }
 

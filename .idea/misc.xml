@@ -5,6 +5,7 @@
       <map>
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/drop_shadow.xml" value="0.37864583333333335" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/form_rounded_corners.xml" value="0.37864583333333335" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/ic_add_24.xml" value="0.37864583333333335" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/ic_add_image_48.xml" value="0.37864583333333335" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/ic_add_person_24.xml" value="0.37864583333333335" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/ic_error_40.xml" value="0.37864583333333335" />
@@ -14,6 +15,7 @@
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/side_nav_bar.xml" value="0.3728205128205128" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/font/montserrat.xml" value="0.23333333333333334" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout-v28/activity_loading.xml" value="0.3625" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_add_especies.xml" value="0.33" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_admin_detail.xml" value="0.33" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_loading.xml" value="0.33" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_main.xml" value="0.3625" />
@@ -22,7 +24,9 @@
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/app_bar_admin.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/app_bar_main.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/content_admin.xml" value="0.3625" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/content_admin_home.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/content_main.xml" value="0.3578125" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/dropdown_menu.xml" value="0.5" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_a_r.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_about.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_about_admin.xml" value="0.3625" />

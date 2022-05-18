@@ -44,6 +44,7 @@
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
                 android:hint="@string/text_name"
+                app:helperTextTextColor="@color/design_default_color_error"
                 android:focusable="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -58,6 +59,7 @@
                 android:id="@+id/til_last_name"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
+                app:helperTextTextColor="@color/design_default_color_error"
                 android:hint="@string/text_last_name">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -87,6 +89,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_phone"
                 style="@style/StyleTextInputLayoutWhite"
+                app:helperTextTextColor="@color/design_default_color_error"
                 app:hintEnabled="true"
                 android:hint="@string/text_phone">
 
@@ -102,18 +105,21 @@
                 android:id="@+id/til_role"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
-                android:hint="@string/text_role">
+                android:hint="@string/text_role"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/max_text">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_role"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lines="1" />
+                    android:inputType="textMultiLine"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_date"
                 style="@style/StyleTextInputLayoutWhite"
+                app:helperTextTextColor="@color/design_default_color_error"
                 app:hintEnabled="true"
                 android:hint="@string/text_create"
                 android:enabled="false">

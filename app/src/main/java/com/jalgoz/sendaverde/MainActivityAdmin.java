@@ -116,9 +116,9 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                   if (snapshot.exists()) {
-                      String name = snapshot.child("name").getValue().toString() + " " + snapshot.child("lastName").getValue().toString();
-                      String email = snapshot.child("email").getValue().toString();
-                      String image = snapshot.child("photo").getValue().toString();
+                      String name = snapshot.child(Constants.ADMIN_NAME).getValue().toString() + " " + snapshot.child(Constants.ADMIN_LAST_NAME).getValue().toString();
+                      String email = snapshot.child(Constants.ADMIN_EMAIL).getValue().toString();
+                      String image = snapshot.child(Constants.ADMIN_PHOTO).getValue().toString();
 
                       tvUserName.setText(name);
                       tvUserEmail.setText(email);

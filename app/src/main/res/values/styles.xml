@@ -5,7 +5,7 @@
     </style>
 
     <style name="RoundedCorners">
-        <item name="cornerSize">15%</item>
+        <item name="cornerSize">10%</item>
     </style>
 
     <style name="FontFamilyMonstserratRegular">

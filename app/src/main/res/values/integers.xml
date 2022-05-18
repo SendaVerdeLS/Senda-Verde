@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <integer name="max_text_role">36</integer>
+    <integer name="min_lines_multiline">3</integer>
+    <integer name="min_password">8</integer>
+    <integer name="max_password">@integer/max_text</integer>
+    <integer name="max_multiline">250</integer>
+    <integer name="min_multiline">10</integer>
+    <integer name="min_text">2</integer>
+    <integer name="max_text">48</integer>
+    <integer name="max_text_short">26</integer>
 </resources>

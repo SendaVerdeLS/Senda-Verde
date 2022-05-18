@@ -46,4 +46,7 @@
     <dimen name="card_elevation">4dp</dimen>
     <dimen name="stroke_width_small">1dp</dimen>
     <dimen name="max_width_tv_detail_admin">260dp</dimen>
+    <dimen name="width_image_specie">250dp</dimen>
+    <dimen name="height_image_specie">300dp</dimen>
+    <dimen name="height_view">2dp</dimen>
 </resources>

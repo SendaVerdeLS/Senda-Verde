@@ -1,5 +1,10 @@
 package com.jalgoz.sendaverde.ui.admin.profile;
 
+import static com.jalgoz.sendaverde.utils.Validators.phoneTextChangeListener;
+import static com.jalgoz.sendaverde.utils.Validators.textChangeListener;
+import static com.jalgoz.sendaverde.utils.Validators.validPhone;
+import static com.jalgoz.sendaverde.utils.Validators.validText;
+
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -19,6 +24,8 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,7 +51,11 @@ import com.google.firebase.storage.StorageReference;
 import com.jalgoz.sendaverde.MainActivity;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentProfileBinding;
+import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
+import com.jalgoz.sendaverde.models.Admin;
 import com.jalgoz.sendaverde.utils.Constants;
+import com.jalgoz.sendaverde.utils.Methods;
+import com.jalgoz.sendaverde.utils.Validators;
 import com.squareup.picasso.Picasso;
 import com.google.android.gms.tasks.*;
 
@@ -61,7 +72,7 @@ public class ProfileFragment extends Fragment {
 
     private Uri pathUriImage;
     private ProgressDialog progressDialog;
-    private String pass;
+    private String password;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -97,6 +108,13 @@ public class ProfileFragment extends Fragment {
         tilPhone = binding.tilPhone;
         tilRole = binding.tilRole;
 
+        textChangeListener(etName, tilName, getActivity(), getResources().getInteger(R.integer.max_text_short),
+                getResources().getInteger(R.integer.min_text), true);
+        textChangeListener(etLastName, tilLastName, getActivity(), getResources().getInteger(R.integer.max_text_short),
+                getResources().getInteger(R.integer.min_text), true);
+        textChangeListener(etRole, tilRole, getActivity(), getResources().getInteger(R.integer.max_text), Constants.ZERO, false);
+        phoneTextChangeListener(etPhone, tilPhone, getActivity());
+
         btnUpdate = binding.btnUpdate;
         btnUpdatePassword = binding.btnUpdatePassword;
         btnDelete = binding.btnDelete;
@@ -106,24 +124,24 @@ public class ProfileFragment extends Fragment {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    String image = snapshot.child("photo").getValue().toString();
-                    String name = snapshot.child("name").getValue().toString();
-                    String lastName = snapshot.child("lastName").getValue().toString();
-                    String role = snapshot.child("role").getValue().toString();
-                    String phone = snapshot.child("phone").getValue().toString();
-                    String email = snapshot.child("email").getValue().toString();
-                    String date = snapshot.child("date").getValue().toString();
-                    pass = snapshot.child("pass").getValue().toString();
+                    String photo = snapshot.child(Constants.ADMIN_PHOTO).getValue().toString();
+                    String name = snapshot.child(Constants.ADMIN_NAME).getValue().toString();
+                    String lastName = snapshot.child(Constants.ADMIN_LAST_NAME).getValue().toString();
+                    String role = snapshot.child(Constants.ADMIN_ROLE).getValue().toString();
+                    String phone = snapshot.child(Constants.ADMIN_PHONE).getValue().toString();
+                    String email = snapshot.child(Constants.ADMIN_EMAIL).getValue().toString();
+                    String dateCreation = snapshot.child(Constants.ADMIN_DATE_CREATION).getValue().toString();
+                    password = snapshot.child(Constants.ADMIN_PASSWORD).getValue().toString();
 
                     etName.setText(name);
                     etLastName.setText(lastName);
                     etEmail.setText(email);
                     etPhone.setText(phone);
-                    etDate.setText(date);
+                    etDate.setText(dateCreation);
                     etRole.setText(role);
 
                     try {
-                        Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(ivAdmin);
+                        Picasso.get().load(photo).placeholder(R.drawable.user).centerCrop().fit().into(ivAdmin);
                     } catch (Exception e) {
                         Picasso.get().load(R.drawable.user).centerCrop().fit().into(ivAdmin);
                     }
@@ -233,8 +251,48 @@ public class ProfileFragment extends Fragment {
 
     // Actualizamos los campos
     private final View.OnClickListener btnUpdateListener = view -> {
+        boolean isValidName, isValidLastName, isValidPhone, isValidRole;
+        isValidName = tilName.getHelperText() == null;
+        isValidLastName = tilLastName.getHelperText() == null;
+        isValidPhone = tilPhone.getHelperText() == null;
+        isValidRole = tilRole.getHelperText() == null;
 
+        int phone;
+        String role;
+        String name = etName.getText().toString().trim();
+        String lastName = etLastName.getText().toString().trim();
+
+        if (!etPhone.getText().toString().isEmpty()) {
+            phone = Integer.parseInt(etPhone.getText().toString().trim());
+        } else {
+            phone = 0;
+        }
+
+        if (!etRole.getText().toString().isEmpty()) {
+            role = etRole.getText().toString().trim();
+        } else {
+            role = "";
+        }
+
+        if (isValidName && isValidLastName && isValidPhone && isValidRole) {
+            updateAdmin(name, lastName, phone, role);
+        } else {
+            DialogInvalidFormFragment dialogoInvalidFormFragment = new DialogInvalidFormFragment(R.string.verify_form, invalidForm(), getContext());
+            dialogoInvalidFormFragment.show(getActivity().getSupportFragmentManager(), getString(R.string.dialog_tag));
+        }
     };
+
+    private void updateAdmin(String name, String lastName, int phone, String role) {
+        HashMap<String, Object> update = new HashMap<>();
+        update.put(Constants.ADMIN_NAME, name);
+        update.put(Constants.ADMIN_LAST_NAME, lastName);
+        update.put(Constants.ADMIN_PHONE, phone);
+        update.put(Constants.ADMIN_ROLE, role);
+
+        databaseReference.child(user.getUid()).updateChildren(update).addOnSuccessListener(unused -> {
+            snackbar(getString(R.string.admin_updated));
+        }).addOnFailureListener(e -> Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show());
+    }
 
     // Actualizamos la contraseña
     private final View.OnClickListener btnUpdatePasswordListener = view -> {
@@ -249,13 +307,12 @@ public class ProfileFragment extends Fragment {
         builder.setTitle(R.string.question_delete).setMessage(R.string.message_delete);
 
         builder.setPositiveButton(R.string.si, (dialogInterface, i) -> {
-            AuthCredential credential = EmailAuthProvider.getCredential(etEmail.getText().toString().trim(), pass);
+            AuthCredential credential = EmailAuthProvider.getCredential(etEmail.getText().toString().trim(), password);
 
             user.reauthenticate(credential).addOnCompleteListener(task -> {
                 user.delete().addOnCompleteListener(task1 -> {
                     if (task1.isSuccessful()) {
                         databaseReference.child(user.getUid()).removeValue();
-                        Toast.makeText(getActivity(), user.getUid(), Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(getActivity(), MainActivity.class));
                         Toast.makeText(getActivity(), getString(R.string.successful_deleted), Toast.LENGTH_SHORT).show();
                     }
@@ -306,7 +363,7 @@ public class ProfileFragment extends Fragment {
             Uri savedImagePath = uriTask.getResult();
 
             HashMap<String, Object> result = new HashMap<>();
-            result.put("photo", savedImagePath.toString());
+            result.put(Constants.ADMIN_PHOTO, savedImagePath.toString());
 
             databaseReference.child(user.getUid()).updateChildren(result).addOnSuccessListener(avoid -> {
                 progressDialog.dismiss();
@@ -323,5 +380,16 @@ public class ProfileFragment extends Fragment {
     private void snackbar(String message) {
         Snackbar snackbar = Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG);
         snackbar.show();
+    }
+
+    private String invalidForm() {
+        String message = "";
+
+        if (tilName.getHelperText() != null) message = getString(R.string.text_name) + ": " + tilName.getHelperText();
+        if (tilLastName.getHelperText() != null) message += "\n" + getString(R.string.text_last_name) + ": " + tilLastName.getHelperText();
+        if (tilPhone.getHelperText() != null) message += "\n" + getString(R.string.text_phone) + ": " + tilPhone.getHelperText();
+        if (tilRole.getHelperText() != null) message += "\n" + getString(R.string.text_role) + ": " + tilRole.getHelperText();
+
+        return message;
     }
 }

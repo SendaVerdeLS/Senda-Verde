@@ -15,6 +15,7 @@ import com.google.android.material.imageview.ShapeableImageView;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.models.Admin;
 import com.jalgoz.sendaverde.ui.admin.listadmin.AdminDetailActivity;
+import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
 
 import java.util.List;
@@ -44,15 +45,14 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
     @Override
     public void onBindViewHolder(@NonNull MyHolder holder, int position) {
 
-        String image = adminList.get(position).getPhoto();
+        String photo = adminList.get(position).getFoto();
         String email = adminList.get(position).getEmail();
-        String name = adminList.get(position).getName();
-        String lastName = adminList.get(position).getLastName();
-        String phone = String.valueOf(adminList.get(position).getPhone());
-        String role = adminList.get(position).getRole();
-        String date = adminList.get(position).getDate();
-        String pass = adminList.get(position).getPass();
-        int level = adminList.get(position).getLevel();
+        String name = adminList.get(position).getNombre();
+        String lastName = adminList.get(position).getApellido();
+        String phone = String.valueOf(adminList.get(position).getCelular());
+        String role = adminList.get(position).getRol();
+        String date = adminList.get(position).getFechaCreacion();
+        int level = adminList.get(position).getNivel();
 
         String fullName = name + " " + lastName;
 
@@ -68,30 +68,28 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
 
         try {
             // Si se borra el fit() y se mantiene el centerCrop no aparecen las imagenes
-            Picasso.get().load(image).placeholder(R.drawable.user).centerCrop().fit().into(holder.ivItemAdmin);
+            Picasso.get().load(photo).placeholder(R.drawable.user).centerCrop().fit().into(holder.ivItemAdmin);
         } catch (Exception e) {
             Picasso.get().load(R.drawable.user).into(holder.ivItemAdmin);
         }
         
         holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context.getApplicationContext(), AdminDetailActivity.class);
-            Activity activity = (Activity) context;
 
             // Pasamos los datos del admin seleccinados a la actividad detalleAdmin
-            intent.putExtra("image", image);
-            intent.putExtra("email", email);
-            intent.putExtra("name", name);
-            intent.putExtra("lastName", lastName);
-            intent.putExtra("phone", phone);
-            intent.putExtra("role", role);
-            intent.putExtra("date", date);
-            intent.putExtra("level", level);
+            intent.putExtra(Constants.ADMIN_PHOTO, photo);
+            intent.putExtra(Constants.ADMIN_EMAIL, email);
+            intent.putExtra(Constants.ADMIN_NAME, name);
+            intent.putExtra(Constants.ADMIN_LAST_NAME, lastName);
+            intent.putExtra(Constants.ADMIN_PHONE, phone);
+            intent.putExtra(Constants.ADMIN_ROLE, role);
+            intent.putExtra(Constants.ADMIN_DATE_CREATION, date);
+            intent.putExtra(Constants.ADMIN_LEVEL, level);
 
             String UID = adminList.get(position).getUID();
-            intent.putExtra("UID", UID);
+            intent.putExtra(Constants.ADMIN_UID, UID);
 
             context.startActivity(intent);
-            activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
     }
 

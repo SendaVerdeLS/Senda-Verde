@@ -28,13 +28,7 @@ public class Validators {
         return validLenght(editText, maxLenght, minLenght, context);
     }
 
-    public static void textChangeListener(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText) {
-        /*editText.setOnFocusChangeListener((view, focused) -> {
-            if (!focused) {
-                inputLayout.setHelperText(validText(editText, 50, true));
-            }
-        });*/
-
+    public static void textChangeListener(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText, boolean isRequired) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -43,7 +37,45 @@ public class Validators {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                inputLayout.setHelperText(validText(editText, maxLenghtText, minLenghtText, true, context));
+                inputLayout.setHelperText(validText(editText, maxLenghtText, minLenghtText, isRequired, context));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+    }
+
+    public static String validTextCustom(TextInputEditText editText, int maxLenght, int minLenght, boolean isRequired, Context context, boolean haveNumber, boolean haveSpecialC) {
+        String text = editText.getText().toString().trim();
+
+        if (text.isEmpty() && isRequired) {
+            return context.getString(R.string.required);
+        }
+
+        if (text.matches(".*[0-9].*") && !haveNumber) {
+            return context.getString(R.string.not_number);
+        }
+
+        if (text.matches(".*[@#$_&+()/*\"\':;!?~`|={}><]") && !haveSpecialC) {
+            return context.getString(R.string.not_especial_character);
+        }
+
+        return validLenght(editText, maxLenght, minLenght, context);
+    }
+
+    public static void textChangeListener2(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText, boolean isRequired,
+                                           boolean haveNumber, boolean haveSpecialC) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validTextCustom(editText, maxLenghtText, minLenghtText, isRequired, context, haveNumber, haveSpecialC));
             }
 
             @Override
@@ -113,7 +145,8 @@ public class Validators {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                inputLayout.setHelperText(validPassword(editText, Constants.MAX_PASSWORD, Constants.MIN_PASSWORD, context));
+                inputLayout.setHelperText(validPassword(editText, context.getResources().getInteger(R.integer.max_password),
+                        context.getResources().getInteger(R.integer.min_password), context));
             }
 
             @Override
@@ -131,6 +164,60 @@ public class Validators {
         }
 
         return null;
+    }
+
+    public static void phoneTextChangeListener(TextInputEditText editText, TextInputLayout inputLayout,Context context) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validPhone(editText, context));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+    }
+
+    public static String validNumber(TextInputEditText editText, Context context, int max, int min) {
+        String text = editText.getText().toString().trim();
+
+        if (!text.isEmpty()) {
+            int value = Integer.parseInt(editText.getText().toString().trim());
+
+            if (value < min)
+                return context.getString(R.string.value_min) + " " + min;
+
+            if (value > max)
+                return context.getString(R.string.value_max) + " " + max;
+        }
+
+        return null;
+    }
+
+    public static void numberTextChangeListener(TextInputLayout inputLayout, TextInputEditText editText, Context context, int max, int min) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                inputLayout.setHelperText(validNumber(editText, context, max, min));
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
     }
 
     public static String validLenght(TextInputEditText editText, int maxLenght, int minLenght, Context context) {

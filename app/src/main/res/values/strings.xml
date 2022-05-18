@@ -96,6 +96,7 @@
 
     <!-- Buscar -->
     <string name="search">Buscar</string>
+
     <string name="permission_denied">Permiso denegado</string>
     <string name="temporal_image">Imagen temporal</string>
     <string name="temporal_description">Descripción temporal</string>
@@ -112,4 +113,34 @@
     <string name="message_delete">Si elimina su cuenta y se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
     <string name="question_delete">Desea eliminar su cuenta?</string>
     <string name="successful_deleted">Usuario eliminado exitosamente</string>
+    <string name="admin_updated">Administrador actualizado</string>
+
+    <!-- Agregar especio o animal -->
+    <string name="add_species">Agregar especie</string>
+    <string name="text_code">Código QR</string>
+    <string name="text_name_sci">Nombre Científico</string>
+    <string name="text_animal">Animal</string>
+    <string name="text_specie">Especie</string>
+    <string name="text_select_type">Seleccione si es un solo animal o una especie</string>
+    <string name="text_size">Tamaño</string>
+    <string name="text_feeding">Alimentación</string>
+    <string name="text_gestation_period">Periodo de gestación</string>
+    <string name="text_threat">Amenaza</string>
+    <string name="text_state_conservation">Estado de conservación</string>
+    <string name="text_history">Historia</string>
+    <string name="text_fun_facts">Datos curiosos</string>
+    <string name="text_age">Edad (Años)</string>
+    <string name="text_life_expectancy">Expectatica de vida (Años)</string>
+    <string name="text_add_animal">Registrar animal</string>
+    <string name="text_add_specie">Registrar especie</string>
+    <string name="image_selectable">Imagen seleccionable</string>
+    <string name="enabled_to_way">Habilitado para el recorrido? (No/Si)</string>
+    <string name="value_min">El valor no debe ser menor a</string>
+    <string name="value_max">El valor no debe ser mayor a</string>
+    <string name="please_check_out_data">Por favor, verifique que todos los datos sean correctos</string>
+    <string name="please_upload_image">Por favor, eliga una imagen</string>
+    <string name="text_select_image_gallery_or_camera">Seleccione una imagen de galería o cámara</string>
+    <string name="level_admin">Nivel de administrador</string>
+    <string name="admin">Administrador</string>
+    <string name="super_admin">Super Administrador</string>
 </resources>

@@ -77,13 +77,13 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         tilNewPassword = binding.tilNewPassword;
         tilCurrentPassword = binding.tilCurrentPassword;
 
-        Query query = databaseReference.orderByChild("uid").equalTo(user.getUid());
+        Query query = databaseReference.orderByChild(Constants.ADMIN_UID).equalTo(user.getUid());
 
         query.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 for (DataSnapshot ds: snapshot.getChildren()) {
-                    currentPassword = ds.child("pass").getValue().toString();
+                    currentPassword = ds.child(Constants.ADMIN_PASSWORD).getValue().toString();
                 }
             }
 
@@ -143,7 +143,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         user.reauthenticate(authCredential).addOnSuccessListener(unused -> {
             user.updatePassword(newPassword).addOnSuccessListener(unused1 -> {
                 HashMap<String, Object> password = new HashMap<>();
-                password.put("pass", newPassword);
+                password.put(Constants.ADMIN_PASSWORD, newPassword);
 
                 databaseReference.child(user.getUid()).updateChildren(password).addOnSuccessListener(unused2 -> {
                     Toast.makeText(UpdatePasswordActivity.this, getString(R.string.successful_updated), Toast.LENGTH_SHORT).show();

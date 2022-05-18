@@ -9,9 +9,9 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:paddingVertical="@dimen/padding_big"
-        android:paddingHorizontal="@dimen/padding_huge"
+        android:paddingHorizontal="@dimen/padding_normal"
         android:orientation="vertical"
         tools:ignore="UselessParent">
 
@@ -33,10 +33,10 @@
             android:layout_marginTop="@dimen/margin_small"/>
 
         <TextView
-            android:layout_marginTop="@dimen/margin_small"
             android:id="@+id/tv_select_image"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
             android:textAlignment="center"
             android:text="@string/text_select_image_gallery"/>
 
@@ -45,6 +45,23 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_big"
             android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:orientation="horizontal"
+                android:hint="@string/level_admin">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_level"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/admin"
+                    android:paddingStart="@dimen/padding_normal"
+                    android:inputType="none"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_name"
@@ -139,14 +156,14 @@
                 android:hint="@string/text_role"
                 app:helperTextEnabled="true"
                 app:counterEnabled="true"
-                app:counterMaxLength="@integer/max_text_role"
+                app:counterMaxLength="@integer/max_text"
                 app:helperTextTextColor="@color/design_default_color_error">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_role"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:lines="1" />
+                    android:inputType="textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton

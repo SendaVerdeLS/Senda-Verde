@@ -16,6 +16,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SendaVerde">
         <activity
+            android:name=".ui.admin.home.AddSpeciesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.admin.profile.UpdatePasswordActivity"
             android:exported="false" />
         <activity
