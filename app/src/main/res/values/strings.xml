@@ -143,4 +143,7 @@
     <string name="level_admin">Nivel de administrador</string>
     <string name="admin">Administrador</string>
     <string name="super_admin">Super Administrador</string>
+    <string name="uploading_info">Subiendo información a la base de datos!</string>
+    <string name="text_info">Información</string>
+    <string name="info_upload_successful">Información subidad exitosamente!</string>
 </resources>

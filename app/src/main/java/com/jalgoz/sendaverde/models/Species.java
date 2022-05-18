@@ -17,15 +17,15 @@ public class Species {
     private String imagen;
     private int edad;
     private int expectativaVida;
-    private int habilitado;
-    private int tipoDato;
+    private boolean habilitado;
+    private String tipoDato;
 
     public Species() {
     }
 
     public Species(String idEspecie, String codigoQR, String nombre, String especie, String nombreCientifico, String tamanio, String comida, String periodoGestacion,
                    String amezana, String estadoConservacion, String historia, String datosCuriosos, String fechaCreacion, String imagen,
-                   int edad, int expectativaVida, int habilitado, int tipoDato) {
+                   int edad, int expectativaVida, boolean habilitado, String tipoDato) {
         this.idEspecie = idEspecie;
         this.codigoQR = codigoQR;
         this.nombre = nombre;
@@ -174,19 +174,19 @@ public class Species {
         this.expectativaVida = expectativaVida;
     }
 
-    public int getHabilitado() {
+    public boolean getHabilitado() {
         return habilitado;
     }
 
-    public void setHabilitado(int habilitado) {
+    public void setHabilitado(boolean habilitado) {
         this.habilitado = habilitado;
     }
 
-    public int getTipoDato() {
+    public String getTipoDato() {
         return tipoDato;
     }
 
-    public void setTipoDato(int tipoDato) {
+    public void setTipoDato(String tipoDato) {
         this.tipoDato = tipoDato;
     }
 }

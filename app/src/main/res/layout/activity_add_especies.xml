@@ -99,6 +99,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_name"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_name"
                 app:helperTextEnabled="true"
@@ -116,6 +117,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_specie"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_specie"
                 app:helperTextEnabled="true"
@@ -126,13 +128,15 @@
                     android:id="@+id/et_specie"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="textCapWords|textPersonName"
                     android:lines="1"
-                    android:inputType="textCapWords|textPersonName"/>
+                    tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_name_sci"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_name_sci"
                 app:helperTextEnabled="true"
@@ -151,63 +155,76 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_size"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_size"
-                app:helperTextTextColor="@color/design_default_color_error">
+                app:helperTextTextColor="@color/design_default_color_error"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/max_text_long">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_size"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine|textNoSuggestions" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_feeding"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_feeding"
                 app:helperTextEnabled="true"
                 app:helperText="@string/required"
-                app:helperTextTextColor="@color/design_default_color_error">
+                app:helperTextTextColor="@color/design_default_color_error"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/max_text_extra_long">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_feeding"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="2"
                     tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_gestation_period"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_gestation_period"
                 app:helperTextEnabled="true"
-                app:helperTextTextColor="@color/design_default_color_error">
+                app:helperTextTextColor="@color/design_default_color_error"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/max_text_long">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_gestation_period"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine|textNoSuggestions"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_threat"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_threat"
                 app:helperTextEnabled="true"
                 app:helperText="@string/required"
-                app:helperTextTextColor="@color/design_default_color_error">
+                app:helperTextTextColor="@color/design_default_color_error"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/max_text_long">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_threat"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine|textNoSuggestions"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -223,7 +240,7 @@
                     android:id="@+id/et_state_conservation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine|textNoSuggestions"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -253,45 +270,47 @@
                     android:id="@+id/et_life_expectancy"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine" />
+                    android:inputType="textMultiLine|textNoSuggestions" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_history"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 android:hint="@string/text_history"
                 app:helperText="@string/required"
                 app:helperTextEnabled="true"
                 app:helperTextTextColor="@color/design_default_color_error"
                 app:hintEnabled="true"
                 app:counterEnabled="true"
-                app:counterMaxLength="250">
+                app:counterMaxLength="@integer/max_multiline">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_history"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"
+                    android:inputType="textMultiLine|textNoSuggestions"
                     android:minLines="@integer/min_lines_multiline" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_fun_facts"
                 style="@style/StyleTextInputLayoutWhite"
+                app:endIconMode="clear_text"
                 app:hintEnabled="true"
                 android:hint="@string/text_fun_facts"
                 app:helperTextEnabled="true"
                 app:helperText="@string/required"
                 app:helperTextTextColor="@color/design_default_color_error"
                 app:counterEnabled="true"
-                app:counterMaxLength="250">
+                app:counterMaxLength="@integer/max_multiline">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_fun_facts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minLines="@integer/min_lines_multiline"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine|textNoSuggestions"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.switchmaterial.SwitchMaterial

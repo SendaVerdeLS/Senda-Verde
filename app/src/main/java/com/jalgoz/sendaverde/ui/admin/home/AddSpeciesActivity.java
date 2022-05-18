@@ -4,6 +4,7 @@ import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -30,12 +31,22 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.jalgoz.sendaverde.MainActivityAdmin;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.ActivityAddEspeciesBinding;
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
+import com.jalgoz.sendaverde.models.Species;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 import com.jalgoz.sendaverde.utils.Validators;
+import com.google.android.gms.tasks.*;
 
 import java.util.Objects;
 
@@ -48,13 +59,17 @@ public class AddSpeciesActivity extends AppCompatActivity {
     private TextInputEditText etCode, etName, etSpecie, etNameSci, etSize, etFeeding, etGestationPeriod,
             etThreat, etStateConservation, etHistory, etFunFacts, etAge, etLifeExpectancy;
 
-    private ShapeableImageView ivSpecie;
-
-    private MaterialButton btnAddSpecie;
-    private ProgressDialog progressDialog;
-    private Uri pathUriImage;
+    private TextView tvDate;
     private SwitchMaterial switchEnabled;
+    private ShapeableImageView ivSpecie;
+    private ProgressDialog progressDialog;
+    private MaterialButton btnAddSpecie;
+
+    private Uri pathUriImage;
     private boolean isSpecie;
+    private int codeNro;
+
+    private DatabaseReference databaseReference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,14 +83,11 @@ public class AddSpeciesActivity extends AppCompatActivity {
     }
 
     private void init() {
-        switchEnabled = binding.switchEnabled;
-        isSpecie = false;
+        // Inicialiamos la databaseReference
+        databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
 
-        TextView tvDate = binding.tvDate;
-        tvDate.setText(Methods.currentDate());
-
+        // Enlazamos los items de la vista
         btnAddSpecie = binding.btnAddSpecie;
-
         tilName = binding.tilName;
         tilSpecie = binding.tilSpecie;
         tilNameSci = binding.tilNameSci;
@@ -89,6 +101,12 @@ public class AddSpeciesActivity extends AppCompatActivity {
         tilAge = binding.tilAge;
         tilLifeExpectancy = binding.tilLifeExpectancy;
         ivSpecie = binding.ivSpecie;
+
+        switchEnabled = binding.switchEnabled;
+        isSpecie = false;
+
+        tvDate = binding.tvDate;
+        tvDate.setText(Methods.currentDate());
 
         etCode = binding.etCode;
         etName = binding.etName;
@@ -104,34 +122,59 @@ public class AddSpeciesActivity extends AppCompatActivity {
         etAge = binding.etAge;
         etLifeExpectancy = binding.etLifeExpectancy;
 
-        ActionBar actionBar = getSupportActionBar();
+        // Obtemos el nro de especies creados
+        databaseReference.orderByChild(Constants.SPECIE_CODE_QR).addValueEventListener(new ValueEventListener() {
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    codeNro = (int) snapshot.getChildrenCount();
+                    codeNro++;
+                    etCode.setText(getString(R.string.text_animal).toLowerCase() + codeNro);
+                } else {
+                    codeNro = 1;
+                    etCode.setText(getString(R.string.text_animal).toLowerCase() + codeNro);
+                }
+            }
 
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(AddSpeciesActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+
+        // Creamos el actionBar
+        ActionBar actionBar = getSupportActionBar();
         assert actionBar != null;
         actionBar.setTitle(R.string.add_species);
         actionBar.setDisplayShowHomeEnabled(true);
         actionBar.setDisplayHomeAsUpEnabled(true);
 
+        // Inicializamos el progressDialog
         progressDialog = new ProgressDialog(AddSpeciesActivity.this);
 
+        // Damos evento al click del boton y la imagen
         btnAddSpecie.setOnClickListener(btnAddSpecieListener);
         ivSpecie.setOnClickListener(ivSpecieListener);
 
+        // Declaramos los validadores de los campos
         Validators.textChangeListener(etName, tilName, this, getResources().getInteger(R.integer.max_text_short),
                 getResources().getInteger(R.integer.min_text), true);
         Validators.textChangeListener(etSpecie, tilSpecie, this, getResources().getInteger(R.integer.max_text_short),
                 getResources().getInteger(R.integer.min_text), true);
         Validators.textChangeListener2(etNameSci, tilNameSci, this, getResources().getInteger(R.integer.max_text),
                 getResources().getInteger(R.integer.min_text), true, true, true);
-        Validators.textChangeListener2(etSize, tilSize, this, getResources().getInteger(R.integer.max_text),
+        Validators.textChangeListener2(etSize, tilSize, this, getResources().getInteger(R.integer.max_text_long),
                 Constants.ZERO, false, true , false);
-        Validators.textChangeListener2(etFeeding, tilFeeding, this, getResources().getInteger(R.integer.max_text),
+        Validators.textChangeListener2(etFeeding, tilFeeding, this, getResources().getInteger(R.integer.max_text_extra_long),
                 getResources().getInteger(R.integer.min_text), true, true, false);
         Validators.textChangeListener2(etGestationPeriod, tilGestationPeriod, this,
-                getResources().getInteger(R.integer.max_text), Constants.ZERO, false, true , false);
+                getResources().getInteger(R.integer.max_text_long), Constants.ZERO, false, true , false);
         Validators.textChangeListener(etThreat, tilThreat, this, getResources().getInteger(R.integer.max_text),
                 getResources().getInteger(R.integer.min_text), true);
-        Validators.textChangeListener(etStateConservation, tilStateConservation, this, getResources().getInteger(R.integer.max_text),
-                getResources().getInteger(R.integer.min_text), true);
+        Validators.textChangeListener2(etStateConservation, tilStateConservation, this, getResources().getInteger(R.integer.max_text),
+                getResources().getInteger(R.integer.min_text), true, false, true);
         Validators.numberTextChangeListener(tilAge, etAge, this, Constants.MAX_AGE, Constants.ZERO);
         Validators.numberTextChangeListener(tilLifeExpectancy, etLifeExpectancy, this, Constants.MAX_AGE, Constants.ZERO);
         Validators.textChangeListener2(etHistory, tilHistory, this, getResources().getInteger(R.integer.max_multiline),
@@ -230,7 +273,82 @@ public class AddSpeciesActivity extends AppCompatActivity {
     private void createSpecie() {
         if (pathUriImage != null) {
             progressDialog.show();
+            progressDialog.setTitle(R.string.wait_please);
+            progressDialog.setMessage(getString(R.string.uploading_info));
+            progressDialog.setCancelable(false);
 
+            // Se obtiene los datos ingresados para crear un clase de tipo species con todos los datos necesarios
+            String name, history, size, gestationPeriod;
+            int age, lifeExpectancy;
+
+            if (!isSpecie) {
+                name = etName.getText().toString().trim();
+
+                if (etAge.getText().toString().trim().isEmpty()) age = Constants.NULL;
+                else age = Integer.parseInt(etAge.getText().toString().trim());
+
+                history = etHistory.getText().toString().trim();
+            } else {
+                name = "";
+                age = Constants.NULL;
+                history = "";
+            }
+
+            String specie = etSpecie.getText().toString().trim();
+            String nameSci = etNameSci.getText().toString().trim();
+
+            if (etSize.getText().toString().trim().isEmpty()) size = "";
+            else size = etSize.getText().toString().trim();
+
+            String feeding = etFeeding.getText().toString().trim();
+
+            if (etGestationPeriod.getText().toString().trim().isEmpty()) gestationPeriod = "";
+            else gestationPeriod = etGestationPeriod.getText().toString().trim();
+
+            String threat = etThreat.getText().toString().trim();
+            String stateConservation = etStateConservation.getText().toString().trim();
+
+            if (etLifeExpectancy.getText().toString().trim().isEmpty()) lifeExpectancy = Constants.NULL;
+            else lifeExpectancy = Integer.parseInt(etLifeExpectancy.getText().toString().trim());
+
+            String funFacts = etFunFacts.getText().toString().trim();
+            boolean isEnabled = switchEnabled.isChecked();
+            String type = isSpecie ? getString(R.string.text_specie) : getString(R.string.text_animal);
+            String dateCreation = tvDate.getText().toString().trim();
+
+            String ID = getString(R.string.text_info) + " " +codeNro;
+            String codeQR = etCode.getText().toString().trim();
+
+            Species species = new Species(ID, codeQR, name, specie, nameSci, size, feeding, gestationPeriod,
+                    threat, stateConservation, history, funFacts, dateCreation, " ", age, lifeExpectancy, isEnabled, type);
+
+            // Referenciamos el almacenamiento de firebase
+            StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(Constants.STORAGE_SPECIE +
+                    System.currentTimeMillis() + "." + Methods.getExtensionFile(pathUriImage, this));
+
+            // Subimos la imagen y de paso los datos
+            storageReference.putFile(pathUriImage).addOnSuccessListener(taskSnapshot -> {
+                // Tratamos de obtener la direccion donde se guardo la imagen
+                Task<Uri> uriTask = taskSnapshot.getStorage().getDownloadUrl();
+
+                // Esperamos hasta que se obtenga la dirección
+                while (!uriTask.isSuccessful());
+
+                // Se obtine la dirección de la imagen para luego guardarla en la db
+                Uri pathImage = uriTask.getResult();
+
+                species.setImagen(pathImage.toString());
+
+                databaseReference.child(ID).setValue(species);
+                progressDialog.dismiss();
+
+                startActivity(new Intent(AddSpeciesActivity.this, MainActivityAdmin.class));
+                Toast.makeText(AddSpeciesActivity.this, getString(R.string.info_upload_successful), Toast.LENGTH_SHORT).show();
+                finish();
+            }).addOnFailureListener(e -> {
+                Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                progressDialog.dismiss();
+            });
         } else {
             DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_upload_image), this);
             dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));

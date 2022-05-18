@@ -30,7 +30,27 @@ public class Constants {
     public static final String DATABASE_SPECIE = "ESPECIES";
     public static final String STORAGE_SPECIE = "Especies_imagenes/imagen_";
 
+    public static final String SPECIE_ID = "idEspecie";
+    public static final String SPECIE_CODE_QR = "codigoQR";
+    public static final String SPECIE_NAME = "nombre";
+    public static final String SPECIE = "especie";
+    public static final String SPECIE_NAME_SCI = "nombreCientifico";
+    public static final String SPECIE_SIZE = "tamanio";
+    public static final String SPECIE_FEEDING = "comida";
+    public static final String SPECIE_GESTATION_PERIOD = "periodoGestacion";
+    public static final String SPECIE_THREAT = "amezana";
+    public static final String SPECIE_STATE_CONSERVATION = "estadoConservacion";
+    public static final String SPECIE_HISTORY = "historia";
+    public static final String SPECIE_FUN_FACTS = "datosCuriosos";
+    public static final String SPECIE_CREATION_DATE = "fechaCreacion";
+    public static final String SPECIE_IMAGE = "imagen";
+    public static final String SPECIE_AGE = "edad";
+    public static final String SPECIE_LIFE_EXPECTANCY = "expectativaVida";
+    public static final String SPECIE_ENABLED = "habilitado";
+    public static final String SPECIE_TYPE_DATA = "tipoDato";
+
     // Variables para controlar el máximo o mínimo de un texto
     public static final int MAX_AGE = 99;
     public static final int ZERO = 0;
+    public static final int NULL = -1;
 }
