@@ -1,6 +1,5 @@
 package com.jalgoz.sendaverde.adapters;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
@@ -22,8 +21,8 @@ import java.util.List;
 
 public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
 
-    private Context context;
-    private List<Admin> adminList;
+    private final Context context;
+    private final List<Admin> adminList;
 
     public AdapterAdmin(Context context, List<Admin> adminList) {
         this.context = context;
@@ -44,7 +43,7 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
     // Obtenemos los datso del modelo y los setteamos
     @Override
     public void onBindViewHolder(@NonNull MyHolder holder, int position) {
-
+        // Obtenemos la datos del item especifico
         String photo = adminList.get(position).getFoto();
         String email = adminList.get(position).getEmail();
         String name = adminList.get(position).getNombre();
@@ -99,8 +98,7 @@ public class AdapterAdmin extends RecyclerView.Adapter<AdapterAdmin.MyHolder> {
     }
 
     // Conexión a los item
-    public class MyHolder extends RecyclerView.ViewHolder {
-
+    public static class MyHolder extends RecyclerView.ViewHolder {
         // Declaramos las vistas
         ShapeableImageView ivItemAdmin;
         TextView tvItemFullName, tvItemEmail, tvItemPhone;

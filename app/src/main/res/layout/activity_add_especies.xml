@@ -186,7 +186,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textMultiLine|textNoSuggestions"
-                    android:minLines="2"
+                    android:minLines="@integer/min_lines_multiline"
                     tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -290,7 +290,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textMultiLine|textNoSuggestions"
-                    android:minLines="@integer/min_lines_multiline" />
+                    android:minLines="@integer/lines_multiline" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -309,7 +309,7 @@
                     android:id="@+id/et_fun_facts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minLines="@integer/min_lines_multiline"
+                    android:minLines="@integer/lines_multiline"
                     android:inputType="textMultiLine|textNoSuggestions"/>
             </com.google.android.material.textfield.TextInputLayout>
 

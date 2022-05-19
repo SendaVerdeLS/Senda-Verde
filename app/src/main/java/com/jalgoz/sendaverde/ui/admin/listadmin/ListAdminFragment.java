@@ -15,6 +15,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -45,13 +46,13 @@ public class ListAdminFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         // Indica al sistema que el fragmento desea recibir devoluciones de llamada relacionadas con el menú
-        setHasOptionsMenu(true);
+        setHasOptionsMenu(true); // Importante para buscar a los admins
 
         super.onCreate(savedInstanceState);
 
         // Importante declararlos en el onCreate para que no salte error
         adminList = new ArrayList<>();
-        gridLayoutManager = new GridLayoutManager(getActivity(), 1);
+        gridLayoutManager = new GridLayoutManager(getActivity(), Constants.ONE_COLUMN);
     }
 
     @Override
@@ -67,12 +68,13 @@ public class ListAdminFragment extends Fragment {
     }
 
     private void init() {
-        adapterAdmin = new AdapterAdmin(getActivity(), adminList);
         rvAdmins = binding.rvAdmins;
         rvAdmins.setLayoutManager(gridLayoutManager);
 
-        // Referenciamos al usuario
+        // Referenciamos a la base de datos del admin
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
+
+        // Referencia al usuario
         FirebaseAuth auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
@@ -83,7 +85,8 @@ public class ListAdminFragment extends Fragment {
         databaseReference.orderByChild(Constants.ADMIN_LAST_NAME).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                adminList.clear();
+                adminList.clear(); // Limpiamos la lista sino el recyclerView mostrará ítems infinitos
+                // Cuando acabe el for se obtendra todos los elementos de la DB
                 for (DataSnapshot ds: snapshot.getChildren()) {
                     // Obtenemos los datos de firebase
                     Admin admin = ds.getValue(Admin.class); // Importante la clase Admin y la DB en firebase deben ser iguales
@@ -102,7 +105,7 @@ public class ListAdminFragment extends Fragment {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-
+                Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }

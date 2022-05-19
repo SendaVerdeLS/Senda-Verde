@@ -320,7 +320,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
             String codeQR = etCode.getText().toString().trim();
 
             Species species = new Species(ID, codeQR, name, specie, nameSci, size, feeding, gestationPeriod,
-                    threat, stateConservation, history, funFacts, dateCreation, " ", age, lifeExpectancy, isEnabled, type);
+                    threat, stateConservation, history, funFacts, dateCreation, " ", age, Constants.ZERO, lifeExpectancy, isEnabled, type);
 
             // Referenciamos el almacenamiento de firebase
             StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(Constants.STORAGE_SPECIE +

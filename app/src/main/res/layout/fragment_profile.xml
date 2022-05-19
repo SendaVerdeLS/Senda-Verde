@@ -20,10 +20,11 @@
             android:layout_width="150dp"
             android:layout_height="150dp"
             android:layout_gravity="center"
-            app:shapeAppearanceOverlay="@style/Circular"
-            android:src="@drawable/ic_add_image_48"
+            android:layout_marginTop="@dimen/margin_small"
             android:scaleType="centerCrop"
-            android:layout_marginTop="@dimen/margin_small"/>
+            android:src="@drawable/ic_add_image_48"
+            app:shapeAppearanceOverlay="@style/Circular"
+            tools:ignore="ImageContrastCheck" />
 
         <TextView
             android:id="@+id/tv_select_image"
@@ -51,8 +52,9 @@
                     android:id="@+id/et_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="textCapWords|textPersonName"
                     android:lines="1"
-                    android:inputType="textCapWords|textPersonName"/>
+                    tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -66,8 +68,9 @@
                     android:id="@+id/et_last_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="textCapWords|textPersonName"
                     android:lines="1"
-                    android:inputType="textCapWords|textPersonName"/>
+                    tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -97,8 +100,9 @@
                     android:id="@+id/et_phone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:inputType="number"
                     android:lines="1"
-                    android:inputType="number"/>
+                    tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -113,7 +117,8 @@
                     android:id="@+id/et_role"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"/>
+                    android:inputType="textMultiLine"
+                    tools:ignore="TextContrastCheck" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout

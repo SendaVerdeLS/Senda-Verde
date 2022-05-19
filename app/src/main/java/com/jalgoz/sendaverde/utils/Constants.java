@@ -45,6 +45,7 @@ public class Constants {
     public static final String SPECIE_CREATION_DATE = "fechaCreacion";
     public static final String SPECIE_IMAGE = "imagen";
     public static final String SPECIE_AGE = "edad";
+    public static final String SPECIE_VIEWS = "vistas";
     public static final String SPECIE_LIFE_EXPECTANCY = "expectativaVida";
     public static final String SPECIE_ENABLED = "habilitado";
     public static final String SPECIE_TYPE_DATA = "tipoDato";
@@ -53,4 +54,7 @@ public class Constants {
     public static final int MAX_AGE = 99;
     public static final int ZERO = 0;
     public static final int NULL = -1;
+    public static final int ONE_COLUMN = 1;
+    public static final int TWO_COLUMNS = 2;
+
 }

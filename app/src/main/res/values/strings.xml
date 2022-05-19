@@ -71,7 +71,7 @@
     <string name="name_test">Nombre completo</string>
     <string name="email_test">\email@email.com</string>
     <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
-    <string name="ok">Ok</string>
+    <string name="ok">OK</string>
     <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
     <string name="logging_in">Iniciando sesión, espero por favor</string>
     <string name="welcome">Bienvenido</string>
@@ -84,6 +84,7 @@
     <string name="without_phone">Sin telefono</string>
     <string name="info_admin">Info del administrador</string>
     <string name="dont_have">No tiene</string>
+    <string name="dots">:</string>
 
     <!-- Actualizar perfil -->
     <string name="change_image">Si desea cambie de imagen</string>
@@ -146,4 +147,7 @@
     <string name="uploading_info">Subiendo información a la base de datos!</string>
     <string name="text_info">Información</string>
     <string name="info_upload_successful">Información subidad exitosamente!</string>
+    <string name="text_views">Vistas</string>
+    <string name="scan_qr">Escanear código QR</string>
+    <string name="text_empty">Vacio</string>
 </resources>

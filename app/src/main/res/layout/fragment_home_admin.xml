@@ -12,8 +12,10 @@
         android:layout_marginTop="@dimen/margin_small">
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_species"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_specie"/>
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -25,6 +27,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginBottom="@dimen/margin_normal"
-        app:srcCompat="@drawable/ic_add_32" />
+        app:srcCompat="@drawable/ic_add_32"
+        android:contentDescription="@string/add_species" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

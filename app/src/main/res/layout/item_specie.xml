@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardUseCompatPadding="true"
+
+    android:foreground="?android:attr/selectableItemBackground"
+    app:cardElevation="@dimen/card_elevation"
+    app:cardBackgroundColor="@color/item_on_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+
+          <com.google.android.material.imageview.ShapeableImageView
+              android:id="@+id/iv_item_image"
+              android:layout_width="match_parent"
+              android:layout_height="@dimen/height_image_card_specie"
+              android:src="@drawable/ic_image"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tv_item_specie"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:background="@color/item_on_background"
+              android:paddingHorizontal="@dimen/padding_small"
+              android:text="@string/text_specie"
+              android:textAlignment="center"
+              android:textSize="@dimen/size_text_body_2"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_smaller"
+            android:textAlignment="center"
+            android:text="@string/text_code"/>
+
+        <TextView
+            android:id="@+id/tv_item_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_smaller"
+            android:text="@string/text_code"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="@dimen/size_text_body_1"/>
+
+       <TextView
+           android:id="@+id/tv_item_view"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:layout_marginVertical="@dimen/margin_smaller"
+           android:text="@string/text_views"
+           android:textAlignment="center" />
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

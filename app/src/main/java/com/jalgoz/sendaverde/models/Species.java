@@ -16,6 +16,7 @@ public class Species {
     private String fechaCreacion;
     private String imagen;
     private int edad;
+    private int vistas;
     private int expectativaVida;
     private boolean habilitado;
     private String tipoDato;
@@ -23,9 +24,9 @@ public class Species {
     public Species() {
     }
 
-    public Species(String idEspecie, String codigoQR, String nombre, String especie, String nombreCientifico, String tamanio, String comida, String periodoGestacion,
-                   String amezana, String estadoConservacion, String historia, String datosCuriosos, String fechaCreacion, String imagen,
-                   int edad, int expectativaVida, boolean habilitado, String tipoDato) {
+    public Species(String idEspecie, String codigoQR, String nombre, String especie, String nombreCientifico, String tamanio, String comida,
+                   String periodoGestacion, String amezana, String estadoConservacion, String historia, String datosCuriosos, String fechaCreacion,
+                   String imagen, int edad, int vistas, int expectativaVida, boolean habilitado, String tipoDato) {
         this.idEspecie = idEspecie;
         this.codigoQR = codigoQR;
         this.nombre = nombre;
@@ -41,6 +42,7 @@ public class Species {
         this.fechaCreacion = fechaCreacion;
         this.imagen = imagen;
         this.edad = edad;
+        this.vistas = vistas;
         this.expectativaVida = expectativaVida;
         this.habilitado = habilitado;
         this.tipoDato = tipoDato;
@@ -166,6 +168,14 @@ public class Species {
         this.edad = edad;
     }
 
+    public int getVistas() {
+        return vistas;
+    }
+
+    public void setVistas(int vistas) {
+        this.vistas = vistas;
+    }
+
     public int getExpectativaVida() {
         return expectativaVida;
     }
@@ -174,7 +184,7 @@ public class Species {
         this.expectativaVida = expectativaVida;
     }
 
-    public boolean getHabilitado() {
+    public boolean isHabilitado() {
         return habilitado;
     }
 
