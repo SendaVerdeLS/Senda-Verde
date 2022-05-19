@@ -55,6 +55,8 @@ public class HomeAdminFragment extends Fragment {
         binding = FragmentHomeAdminBinding.inflate(inflater, container, false);
         View view = binding.getRoot();
 
+        gridLayoutManager = new GridLayoutManager(getActivity(), Constants.TWO_COLUMNS);
+
         init();
 
         return view;

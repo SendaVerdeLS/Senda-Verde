@@ -301,6 +301,7 @@ public class ProfileFragment extends Fragment {
         /*Objects.requireNonNull(getActivity()).overridePendingTransition(R.anim.fui_slide_in_right, R.anim.fui_slide_out_left);*/
     };
 
+    // Todo: No eliminar al usuario solo desactivarlo
     // Eliminamos la cuenta
     private final View.OnClickListener btnDeleteListener = view -> {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());

@@ -1,15 +1,9 @@
 package com.jalgoz.sendaverde.ui.user.qr;
 
-import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.result.ActivityResult;
-import androidx.activity.result.ActivityResultCallback;
-import androidx.activity.result.ActivityResultCallerLauncher;
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -19,18 +13,29 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.zxing.integration.android.IntentIntegrator;
-import com.google.zxing.integration.android.IntentResult;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentQRBinding;
-import com.jalgoz.sendaverde.qr.CaptureActivityPortrait;
+import com.jalgoz.sendaverde.models.SingletonSpecies;
+import com.jalgoz.sendaverde.models.Species;
+import com.jalgoz.sendaverde.utils.Constants;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class QRFragment extends Fragment {
 
     private FragmentQRBinding binding;
     private TextView tvInfoQr;
+    private SingletonSpecies singletonSpecies;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -54,13 +59,15 @@ public class QRFragment extends Fragment {
     }
 
     // Nuevo forma para obtener el código escaneado
-    private final ActivityResultLauncher<ScanOptions> barcodeLaucher = registerForActivityResult(
+    private final ActivityResultLauncher<ScanOptions> barcodeLauncher = registerForActivityResult(
             new ScanContract(), result -> {
                 if (result.getContents() == null) {
-                    Toast.makeText(getActivity(), "Cancelado por el usuario", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), getString(R.string.cancel_user), Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(getActivity(), result.getContents(), Toast.LENGTH_SHORT).show();
-                    tvInfoQr.setText(result.getContents());
+                    singletonSpecies = SingletonSpecies.getInstance();
+                    singletonSpecies.setCodeQR(result.getContents());
+                    setData(result.getContents());
+                    tvInfoQr.setText(singletonSpecies.getCodeQR());
                 }
             });
 
@@ -72,6 +79,63 @@ public class QRFragment extends Fragment {
         options.setBarcodeImageEnabled(true);
         options.setOrientationLocked(false);
 
-        barcodeLaucher.launch(new ScanOptions());
+        barcodeLauncher.launch(new ScanOptions());
     };
+
+    private void setData(String codeQR) {
+        // Creamos un objeto especie
+        Species species = new Species();
+
+        // Hacemos la consulta según el contenido del código QR
+        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
+        Query query = databaseReference.orderByChild(Constants.SPECIE_CODE_QR).equalTo(codeQR);
+
+        query.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Species> speciesList = new ArrayList<>();
+
+                // Recorre el elemento consultado
+                for (DataSnapshot ds: snapshot.getChildren()) {
+                    // Llenamos el objeto especio con los datos obtenidos de la consulta
+                    species.setImagen(ds.child(Constants.SPECIE_IMAGE).getValue().toString());
+                    species.setAmezana(ds.child(Constants.SPECIE_THREAT).getValue().toString());
+                    species.setComida(ds.child(Constants.SPECIE_FEEDING).getValue().toString());
+                    species.setDatosCuriosos(ds.child(Constants.SPECIE_FUN_FACTS).getValue().toString());
+                    species.setEdad(Integer.parseInt(ds.child(Constants.SPECIE_AGE).getValue().toString()));
+                    species.setEspecie(ds.child(Constants.SPECIE).getValue().toString());
+                    species.setEstadoConservacion(ds.child(Constants.SPECIE_STATE_CONSERVATION).getValue().toString());
+                    species.setExpectativaVida(Integer.parseInt(ds.child(Constants.SPECIE_LIFE_EXPECTANCY).getValue().toString()));
+                    species.setHabilitado(Boolean.getBoolean(ds.child(Constants.SPECIE_ENABLED).getValue().toString()));
+                    species.setHistoria(ds.child(Constants.SPECIE_HISTORY).getValue().toString());
+                    species.setNombre(ds.child(Constants.SPECIE_NAME).getValue().toString());
+                    species.setNombreCientifico(ds.child(Constants.SPECIE_NAME_SCI).getValue().toString());
+                    species.setPeriodoGestacion(ds.child(Constants.SPECIE_GESTATION_PERIOD).getValue().toString());
+                    species.setTamanio(ds.child(Constants.SPECIE_SIZE).getValue().toString());
+                    species.setTipoDato(ds.child(Constants.SPECIE_TYPE_DATA).getValue().toString());
+                    species.setVistas(Integer.parseInt(ds.child(Constants.SPECIE_VIEWS).getValue().toString()));
+                    species.setIdEspecie(ds.child(Constants.SPECIE_ID).getValue().toString());
+
+                    // Agregos un objeto especie a nuestra lista de tipo especie
+                    speciesList.add(species);
+
+                    // Seteamos en el singleton un Lis<Species> para que se pueda ver en todas las demas pantallas
+                    singletonSpecies.setSpeciesList(speciesList);
+                    singletonSpecies.setEnabled(true);
+                }
+                
+                if (speciesList.size() == Constants.ZERO) {
+                    Snackbar snackbar = Snackbar.make(binding.getRoot(), getString(R.string.code_qr_wrong).toUpperCase(), Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                    singletonSpecies.setEnabled(false);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+    }
 }

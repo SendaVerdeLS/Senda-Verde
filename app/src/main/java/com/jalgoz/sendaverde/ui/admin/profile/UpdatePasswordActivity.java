@@ -2,7 +2,6 @@ package com.jalgoz.sendaverde.ui.admin.profile;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.ProgressDialog;
@@ -11,12 +10,10 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.AuthCredential;
-import com.google.firebase.auth.EmailAuthCredential;
 import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -106,7 +103,6 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         if (!currentPassword.isEmpty() && !newPassword.isEmpty() && currentPassword.equals(this.currentPassword) && !newPassword.equals(currentPassword)) {
             updatePassword(currentPassword, newPassword);
         } else {
-            Toast.makeText(UpdatePasswordActivity.this, this.currentPassword, Toast.LENGTH_SHORT).show();
             DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, invalidForm(), this);
             dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
         }

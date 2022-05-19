@@ -56,5 +56,5 @@ public class Constants {
     public static final int NULL = -1;
     public static final int ONE_COLUMN = 1;
     public static final int TWO_COLUMNS = 2;
-
+    public static final String EMPTY = "Vacio";
 }

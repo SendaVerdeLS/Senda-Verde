@@ -6,6 +6,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.jalgoz.sendaverde.utils.Constants;
+
 public class LoadingActivity extends AppCompatActivity {
 
     @Override
@@ -14,6 +18,11 @@ public class LoadingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_loading);
 
         final int DURATION = 2000;
+
+        // Para mantener los datos aun cuando la aplicación este sin conexión
+        FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
+        databaseReference.keepSynced(true);
 
         new Handler().postDelayed(new Runnable() {
             @Override

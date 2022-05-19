@@ -150,4 +150,5 @@
     <string name="text_views">Vistas</string>
     <string name="scan_qr">Escanear código QR</string>
     <string name="text_empty">Vacio</string>
+    <string name="code_qr_wrong">Código QR erróneo !</string>
 </resources>

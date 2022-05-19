@@ -211,6 +211,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
                 public void onActivityResult(ActivityResult result) {
                     if (result.getResultCode() != Activity.RESULT_OK) {
                         Toast.makeText(AddSpeciesActivity.this, getString(R.string.cancel_user), Toast.LENGTH_SHORT).show();
+                        pathUriImage = null;
                     } else {
                         ivSpecie.setImageURI(pathUriImage);
                     }
@@ -376,6 +377,8 @@ public class AddSpeciesActivity extends AppCompatActivity {
                 } else {
                     requestPermissionGallery.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
                 }
+            } else {
+                pathUriImage = null;
             }
         });
 
