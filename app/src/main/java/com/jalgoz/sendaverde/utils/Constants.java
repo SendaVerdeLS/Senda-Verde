@@ -43,6 +43,9 @@ public class Constants {
     public static final String SPECIE_HISTORY = "historia";
     public static final String SPECIE_FUN_FACTS = "datosCuriosos";
     public static final String SPECIE_CREATION_DATE = "fechaCreacion";
+    public static final String SPECIE_SEX = "sexo";
+    public static final String SPECIE_ORDER = "ordenAlimenticio";
+    public static final String SPECIE_LOCATION = "ubicacion";
     public static final String SPECIE_IMAGE = "imagen";
     public static final String SPECIE_AGE = "edad";
     public static final String SPECIE_VIEWS = "vistas";

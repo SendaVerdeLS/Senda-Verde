@@ -51,6 +51,14 @@ public class AdapterSpecie extends RecyclerView.Adapter<AdapterSpecie.MyHolder> 
         holder.tvItemSpecie.setText(specie);
         holder.tvItemView.setText(views + " " + context.getString(R.string.text_views));
 
+        String type = speciesList.get(position).getTipoDato();
+        if (type.equals(context.getString(R.string.text_animal))) {
+            String name = speciesList.get(position).getNombre();
+            holder.tvItemName.setText(name);
+        } else {
+            holder.tvItemName.setVisibility(View.GONE);
+        }
+
         try {
             Picasso.get().load(image).placeholder(R.drawable.ic_image).centerCrop().fit().into(holder.ivItemImage);
         } catch (Exception e){
@@ -69,7 +77,7 @@ public class AdapterSpecie extends RecyclerView.Adapter<AdapterSpecie.MyHolder> 
 
     public static class MyHolder extends RecyclerView.ViewHolder {
         ShapeableImageView ivItemImage;
-        TextView tvItemSpecie, tvItemCode, tvItemView;
+        TextView tvItemSpecie, tvItemCode, tvItemView, tvItemName;
 
         public MyHolder(@NonNull View itemView) {
             super(itemView);
@@ -78,6 +86,7 @@ public class AdapterSpecie extends RecyclerView.Adapter<AdapterSpecie.MyHolder> 
             ivItemImage = itemView.findViewById(R.id.iv_item_image);
             tvItemCode = itemView.findViewById(R.id.tv_item_code);
             tvItemSpecie = itemView.findViewById(R.id.tv_item_specie);
+            tvItemName = itemView.findViewById(R.id.tv_item_name);
             tvItemView = itemView.findViewById(R.id.tv_item_view);
         }
     }

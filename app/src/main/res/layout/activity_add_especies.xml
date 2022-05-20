@@ -160,13 +160,32 @@
                 android:hint="@string/text_size"
                 app:helperTextTextColor="@color/design_default_color_error"
                 app:counterEnabled="true"
-                app:counterMaxLength="@integer/max_text_long">
+                app:counterMaxLength="@integer/max_text_extra_long">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_size"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minLines="@integer/min_lines_multiline"
                     android:inputType="textMultiLine|textNoSuggestions" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_order"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_marginTop="@dimen/margin_small"
+                android:orientation="horizontal"
+                android:hint="@string/text_order">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_order"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/text_carnivorous"
+                    android:paddingStart="@dimen/padding_normal"
+                    android:inputType="none"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -244,6 +263,24 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_sex"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_marginTop="@dimen/margin_small"
+                android:orientation="horizontal"
+                android:hint="@string/text_sex">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_sex"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/text_male"
+                    android:paddingStart="@dimen/padding_normal"
+                    android:inputType="none"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_age"
                 style="@style/StyleTextInputLayoutWhite"
                 app:hintEnabled="true"
@@ -270,7 +307,23 @@
                     android:id="@+id/et_life_expectancy"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine|textNoSuggestions" />
+                    android:inputType="textNoSuggestions|textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_location"
+                style="@style/StyleTextInputLayoutWhite"
+                android:hint="@string/text_location"
+                app:helperTextEnabled="true"
+                app:helperText="@string/required"
+                app:helperTextTextColor="@color/design_default_color_error"
+                app:hintEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_location"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout

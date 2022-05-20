@@ -151,4 +151,13 @@
     <string name="scan_qr">Escanear código QR</string>
     <string name="text_empty">Vacio</string>
     <string name="code_qr_wrong">Código QR erróneo !</string>
+    <string name="text_sex">Sexo</string>
+    <string name="text_order">Orden alimenticio</string>
+    <string name="text_location">Ubicación</string>
+    <string name="text_male">Macho</string>
+    <string name="text_female">Hembra</string>
+    <string name="text_carnivorous">Carnívoro</string>
+    <string name="text_herbivorous">Herbívoro</string>
+    <string name="text_omnivore">Omnívoro</string>
+    <string name="text_folivores">Folívoros</string>
 </resources>

@@ -143,6 +143,7 @@ public class ListAdminFragment extends Fragment {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -155,8 +156,9 @@ public class ListAdminFragment extends Fragment {
         MenuItem search = menu.findItem(R.id.menu_search);
 
         // Para que tenga la acción de buscar
-        SearchView searchView = (SearchView) search.getActionView();
+        SearchView searchView = (SearchView) search.getActionView(); // importante el paquete que si importa debe ser androidx no otro (import androidx.appcompat.widget.SearchView;)
 
+        // Para que escuche mientras se escriba algo en el buscador
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {

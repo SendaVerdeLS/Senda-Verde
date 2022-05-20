@@ -105,13 +105,16 @@ public class QRFragment extends Fragment {
                     species.setEdad(Integer.parseInt(ds.child(Constants.SPECIE_AGE).getValue().toString()));
                     species.setEspecie(ds.child(Constants.SPECIE).getValue().toString());
                     species.setEstadoConservacion(ds.child(Constants.SPECIE_STATE_CONSERVATION).getValue().toString());
-                    species.setExpectativaVida(Integer.parseInt(ds.child(Constants.SPECIE_LIFE_EXPECTANCY).getValue().toString()));
+                    species.setExpectativaVida(ds.child(Constants.SPECIE_LIFE_EXPECTANCY).getValue().toString());
                     species.setHabilitado(Boolean.getBoolean(ds.child(Constants.SPECIE_ENABLED).getValue().toString()));
                     species.setHistoria(ds.child(Constants.SPECIE_HISTORY).getValue().toString());
                     species.setNombre(ds.child(Constants.SPECIE_NAME).getValue().toString());
                     species.setNombreCientifico(ds.child(Constants.SPECIE_NAME_SCI).getValue().toString());
                     species.setPeriodoGestacion(ds.child(Constants.SPECIE_GESTATION_PERIOD).getValue().toString());
                     species.setTamanio(ds.child(Constants.SPECIE_SIZE).getValue().toString());
+                    species.setOrdenAlimenticio(ds.child(Constants.SPECIE_ORDER).getValue().toString());
+                    species.setSexo(ds.child(Constants.SPECIE_SEX).getValue().toString());
+                    species.setUbicacion(Integer.parseInt(ds.child(Constants.SPECIE_LOCATION).getValue().toString()));
                     species.setTipoDato(ds.child(Constants.SPECIE_TYPE_DATA).getValue().toString());
                     species.setVistas(Integer.parseInt(ds.child(Constants.SPECIE_VIEWS).getValue().toString()));
                     species.setIdEspecie(ds.child(Constants.SPECIE_ID).getValue().toString());

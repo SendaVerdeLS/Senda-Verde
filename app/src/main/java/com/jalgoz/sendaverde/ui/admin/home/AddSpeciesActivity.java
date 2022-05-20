@@ -21,6 +21,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -48,16 +50,19 @@ import com.jalgoz.sendaverde.utils.Methods;
 import com.jalgoz.sendaverde.utils.Validators;
 import com.google.android.gms.tasks.*;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class AddSpeciesActivity extends AppCompatActivity {
 
     private ActivityAddEspeciesBinding binding;
-    private TextInputLayout tilName, tilSpecie, tilNameSci, tilSize, tilFeeding, tilGestationPeriod,
-            tilThreat, tilStateConservation, tilHistory, tilFunFacts, tilAge, tilLifeExpectancy;
+    private TextInputLayout tilName, tilSpecie, tilNameSci, tilSize, tilOrder, tilFeeding, tilGestationPeriod,
+            tilThreat, tilStateConservation, tilHistory, tilFunFacts, tilSex, tilAge, tilLifeExpectancy, tilLocation;
 
     private TextInputEditText etCode, etName, etSpecie, etNameSci, etSize, etFeeding, etGestationPeriod,
-            etThreat, etStateConservation, etHistory, etFunFacts, etAge, etLifeExpectancy;
+            etThreat, etStateConservation, etHistory, etFunFacts, etAge, etLifeExpectancy, etLocation;
+
+    private AutoCompleteTextView actvOrder, actvSex;
 
     private TextView tvDate;
     private SwitchMaterial switchEnabled;
@@ -100,7 +105,21 @@ public class AddSpeciesActivity extends AppCompatActivity {
         tilFunFacts = binding.tilFunFacts;
         tilAge = binding.tilAge;
         tilLifeExpectancy = binding.tilLifeExpectancy;
+        tilOrder = binding.tilOrder;
+        tilSex = binding.tilSex;
+        tilLocation = binding.tilLocation;
         ivSpecie = binding.ivSpecie;
+        actvOrder = binding.actvOrder;
+        actvSex = binding.actvSex;
+
+        String[] typeOrder = new String[] {getString(R.string.text_carnivorous), getString(R.string.text_herbivorous),
+                getString(R.string.text_omnivore), getString(R.string.text_folivores)};
+        ArrayAdapter<String> arrayAdapterOrder = new ArrayAdapter<>(AddSpeciesActivity.this, R.layout.dropdown_menu, typeOrder);
+        actvOrder.setAdapter(arrayAdapterOrder);
+
+        String[] typeSex = new String[] {getString(R.string.text_male), getString(R.string.text_female)};
+        ArrayAdapter<String> arrayAdapterSex = new ArrayAdapter<>(AddSpeciesActivity.this, R.layout.dropdown_menu, typeSex);
+        actvSex.setAdapter(arrayAdapterSex);
 
         switchEnabled = binding.switchEnabled;
         isSpecie = false;
@@ -120,6 +139,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
         etHistory = binding.etHistory;
         etFunFacts = binding.etFunFacts;
         etAge = binding.etAge;
+        etLocation = binding.etLocation;
         etLifeExpectancy = binding.etLifeExpectancy;
 
         // Obtemos el nro de especies creados
@@ -161,24 +181,35 @@ public class AddSpeciesActivity extends AppCompatActivity {
         // Declaramos los validadores de los campos
         Validators.textChangeListener(etName, tilName, this, getResources().getInteger(R.integer.max_text_short),
                 getResources().getInteger(R.integer.min_text), true);
+
         Validators.textChangeListener(etSpecie, tilSpecie, this, getResources().getInteger(R.integer.max_text_short),
                 getResources().getInteger(R.integer.min_text), true);
+
         Validators.textChangeListener2(etNameSci, tilNameSci, this, getResources().getInteger(R.integer.max_text),
                 getResources().getInteger(R.integer.min_text), true, true, true);
-        Validators.textChangeListener2(etSize, tilSize, this, getResources().getInteger(R.integer.max_text_long),
+
+        Validators.textChangeListener2(etSize, tilSize, this, getResources().getInteger(R.integer.max_text_extra_long),
                 Constants.ZERO, false, true , false);
+
         Validators.textChangeListener2(etFeeding, tilFeeding, this, getResources().getInteger(R.integer.max_text_extra_long),
                 getResources().getInteger(R.integer.min_text), true, true, false);
+
         Validators.textChangeListener2(etGestationPeriod, tilGestationPeriod, this,
                 getResources().getInteger(R.integer.max_text_long), Constants.ZERO, false, true , false);
+
         Validators.textChangeListener(etThreat, tilThreat, this, getResources().getInteger(R.integer.max_text),
                 getResources().getInteger(R.integer.min_text), true);
+
         Validators.textChangeListener2(etStateConservation, tilStateConservation, this, getResources().getInteger(R.integer.max_text),
                 getResources().getInteger(R.integer.min_text), true, false, true);
-        Validators.numberTextChangeListener(tilAge, etAge, this, Constants.MAX_AGE, Constants.ZERO);
-        Validators.numberTextChangeListener(tilLifeExpectancy, etLifeExpectancy, this, Constants.MAX_AGE, Constants.ZERO);
+
+        Validators.numberTextChangeListener(tilAge, etAge, this, Constants.MAX_AGE, Constants.ZERO, false);
+        Validators.textChangeListener2(etLifeExpectancy, tilLifeExpectancy, this, getResources().getInteger(R.integer.max_text),
+                getResources().getInteger(R.integer.min_text), false, true, true);
+        Validators.numberTextChangeListener(tilLocation, etLocation, this, Constants.MAX_AGE, Constants.ZERO, true);
         Validators.textChangeListener2(etHistory, tilHistory, this, getResources().getInteger(R.integer.max_multiline),
                 getResources().getInteger(R.integer.min_multiline), true, true , true);
+
         Validators.textChangeListener2(etFunFacts, tilFunFacts, this, getResources().getInteger(R.integer.max_multiline),
                 getResources().getInteger(R.integer.min_multiline), true, true , true);
     }
@@ -236,7 +267,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
             });
 
     private final View.OnClickListener btnAddSpecieListener = view -> {
-        boolean isValidName, isValidSpecie, isValidNameSci, isValidSize, isValidFeeding, isValidGestationPeriod,
+        boolean isValidName, isValidSpecie, isValidNameSci, isValidSize, isValidFeeding, isValidGestationPeriod, isValidLocation,
                 isValidThreat, isValidStateConservation, isValidHistory, isValidFunFacts, isValidAge, isValidLifeExpectancy;
 
         isValidName = tilName.getHelperText() == null;
@@ -251,17 +282,18 @@ public class AddSpeciesActivity extends AppCompatActivity {
         isValidFunFacts = tilFunFacts.getHelperText() == null;
         isValidAge = tilAge.getHelperText() == null;
         isValidLifeExpectancy = tilLifeExpectancy.getHelperText() == null;
-        
+        isValidLocation = tilLocation.getHelperText() == null;
+
         if (isSpecie) {
             if (isValidSpecie && isValidNameSci && isValidSize && isValidFeeding && isValidGestationPeriod &&
-                    isValidThreat && isValidStateConservation && isValidFunFacts && isValidLifeExpectancy) {
+                    isValidThreat && isValidStateConservation && isValidFunFacts && isValidLifeExpectancy && isValidLocation) {
                 createSpecie();
             } else {
                 DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_check_out_data), this);
                 dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
             }
         } else {
-            if (isValidName && isValidSpecie && isValidNameSci && isValidSize && isValidFeeding && isValidGestationPeriod &&
+            if (isValidName && isValidSpecie && isValidNameSci && isValidSize && isValidFeeding && isValidGestationPeriod && isValidLocation &&
                     isValidThreat && isValidStateConservation && isValidHistory && isValidFunFacts && isValidAge && isValidLifeExpectancy) {
                 createSpecie();
             } else {
@@ -279,8 +311,8 @@ public class AddSpeciesActivity extends AppCompatActivity {
             progressDialog.setCancelable(false);
 
             // Se obtiene los datos ingresados para crear un clase de tipo species con todos los datos necesarios
-            String name, history, size, gestationPeriod;
-            int age, lifeExpectancy;
+            String name, history, size, gestationPeriod, sex, lifeExpectancy;
+            int age;
 
             if (!isSpecie) {
                 name = etName.getText().toString().trim();
@@ -289,10 +321,12 @@ public class AddSpeciesActivity extends AppCompatActivity {
                 else age = Integer.parseInt(etAge.getText().toString().trim());
 
                 history = etHistory.getText().toString().trim();
+                sex = actvSex.getText().toString().trim();
             } else {
                 name = "";
                 age = Constants.NULL;
                 history = "";
+                sex = "";
             }
 
             String specie = etSpecie.getText().toString().trim();
@@ -301,6 +335,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
             if (etSize.getText().toString().trim().isEmpty()) size = "";
             else size = etSize.getText().toString().trim();
 
+            String order = actvOrder.getText().toString().trim();
             String feeding = etFeeding.getText().toString().trim();
 
             if (etGestationPeriod.getText().toString().trim().isEmpty()) gestationPeriod = "";
@@ -308,9 +343,10 @@ public class AddSpeciesActivity extends AppCompatActivity {
 
             String threat = etThreat.getText().toString().trim();
             String stateConservation = etStateConservation.getText().toString().trim();
+            int location = Integer.parseInt(etLocation.getText().toString().trim());
 
-            if (etLifeExpectancy.getText().toString().trim().isEmpty()) lifeExpectancy = Constants.NULL;
-            else lifeExpectancy = Integer.parseInt(etLifeExpectancy.getText().toString().trim());
+            if (etLifeExpectancy.getText().toString().trim().isEmpty()) lifeExpectancy = "";
+            else lifeExpectancy = etLifeExpectancy.getText().toString().trim();
 
             String funFacts = etFunFacts.getText().toString().trim();
             boolean isEnabled = switchEnabled.isChecked();
@@ -320,8 +356,8 @@ public class AddSpeciesActivity extends AppCompatActivity {
             String ID = getString(R.string.text_info) + " " +codeNro;
             String codeQR = etCode.getText().toString().trim();
 
-            Species species = new Species(ID, codeQR, name, specie, nameSci, size, feeding, gestationPeriod,
-                    threat, stateConservation, history, funFacts, dateCreation, " ", age, Constants.ZERO, lifeExpectancy, isEnabled, type);
+            Species species = new Species(ID, codeQR, name, specie, nameSci, size, feeding, gestationPeriod, threat, stateConservation,
+                    history, funFacts, dateCreation, order, sex," ", age, Constants.ZERO, lifeExpectancy, location,isEnabled, type);
 
             // Referenciamos el almacenamiento de firebase
             StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(Constants.STORAGE_SPECIE +
@@ -419,6 +455,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
                     tilName.setVisibility(View.VISIBLE);
                     tilAge.setVisibility(View.VISIBLE);
                     tilHistory.setVisibility(View.VISIBLE);
+                    tilSex.setVisibility(View.VISIBLE);
 
                     isSpecie = false;
                 }
@@ -430,6 +467,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
                     tilName.setVisibility(View.GONE);
                     tilAge.setVisibility(View.GONE);
                     tilHistory.setVisibility(View.GONE);
+                    tilSex.setVisibility(View.GONE);
 
                     isSpecie = true;
                 }

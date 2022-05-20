@@ -185,7 +185,7 @@ public class Validators {
         });
     }
 
-    public static String validNumber(TextInputEditText editText, Context context, int max, int min) {
+    public static String validNumber(TextInputEditText editText, Context context, int max, int min, boolean isRequired) {
         String text = editText.getText().toString().trim();
 
         if (!text.isEmpty()) {
@@ -198,10 +198,14 @@ public class Validators {
                 return context.getString(R.string.value_max) + " " + max;
         }
 
+        if (text.isEmpty() && isRequired) {
+            return context.getString(R.string.required);
+        }
+
         return null;
     }
 
-    public static void numberTextChangeListener(TextInputLayout inputLayout, TextInputEditText editText, Context context, int max, int min) {
+    public static void numberTextChangeListener(TextInputLayout inputLayout, TextInputEditText editText, Context context, int max, int min, boolean isRequired) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -210,7 +214,7 @@ public class Validators {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                inputLayout.setHelperText(validNumber(editText, context, max, min));
+                inputLayout.setHelperText(validNumber(editText, context, max, min, isRequired));
             }
 
             @Override

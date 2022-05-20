@@ -35,13 +35,29 @@
               android:id="@+id/tv_item_specie"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
-              android:background="@color/item_on_background"
+              android:background="#79000000"
               android:paddingHorizontal="@dimen/padding_small"
+              android:paddingVertical="@dimen/padding_smaller"
               android:text="@string/text_specie"
               android:textAlignment="center"
+              android:textColor="@color/white"
               android:textSize="@dimen/size_text_body_2"
               app:layout_constraintStart_toStartOf="parent"
               app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tv_item_name"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:paddingBottom="@dimen/padding_smaller"
+              android:background="#79000000"
+              android:paddingHorizontal="@dimen/padding_small"
+              android:text="@string/text_name"
+              android:textAlignment="center"
+              android:textColor="@color/white"
+              android:textSize="@dimen/size_text_body_2"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@id/tv_item_specie" />
       </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView

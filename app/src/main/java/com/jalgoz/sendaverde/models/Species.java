@@ -14,10 +14,13 @@ public class Species {
     private String historia;
     private String datosCuriosos;
     private String fechaCreacion;
+    private String ordenAlimenticio;
+    private String sexo;
     private String imagen;
     private int edad;
     private int vistas;
-    private int expectativaVida;
+    private String expectativaVida;
+    private int ubicacion;
     private boolean habilitado;
     private String tipoDato;
 
@@ -26,7 +29,8 @@ public class Species {
 
     public Species(String idEspecie, String codigoQR, String nombre, String especie, String nombreCientifico, String tamanio, String comida,
                    String periodoGestacion, String amezana, String estadoConservacion, String historia, String datosCuriosos, String fechaCreacion,
-                   String imagen, int edad, int vistas, int expectativaVida, boolean habilitado, String tipoDato) {
+                   String ordenAlimenticio, String sexo, String imagen, int edad, int vistas, String expectativaVida, int ubicacion, boolean habilitado,
+                   String tipoDato) {
         this.idEspecie = idEspecie;
         this.codigoQR = codigoQR;
         this.nombre = nombre;
@@ -40,10 +44,13 @@ public class Species {
         this.historia = historia;
         this.datosCuriosos = datosCuriosos;
         this.fechaCreacion = fechaCreacion;
+        this.ordenAlimenticio = ordenAlimenticio;
+        this.sexo = sexo;
         this.imagen = imagen;
         this.edad = edad;
         this.vistas = vistas;
         this.expectativaVida = expectativaVida;
+        this.ubicacion = ubicacion;
         this.habilitado = habilitado;
         this.tipoDato = tipoDato;
     }
@@ -152,6 +159,22 @@ public class Species {
         this.fechaCreacion = fechaCreacion;
     }
 
+    public String getOrdenAlimenticio() {
+        return ordenAlimenticio;
+    }
+
+    public void setOrdenAlimenticio(String ordenAlimenticio) {
+        this.ordenAlimenticio = ordenAlimenticio;
+    }
+
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
     public String getImagen() {
         return imagen;
     }
@@ -176,12 +199,20 @@ public class Species {
         this.vistas = vistas;
     }
 
-    public int getExpectativaVida() {
+    public String getExpectativaVida() {
         return expectativaVida;
     }
 
-    public void setExpectativaVida(int expectativaVida) {
+    public void setExpectativaVida(String expectativaVida) {
         this.expectativaVida = expectativaVida;
+    }
+
+    public int getUbicacion() {
+        return ubicacion;
+    }
+
+    public void setUbicacion(int ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
     public boolean isHabilitado() {

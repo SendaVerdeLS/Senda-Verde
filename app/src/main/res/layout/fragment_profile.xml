@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingVertical="@dimen/padding_big"
-        android:paddingHorizontal="@dimen/padding_huge"
+        android:paddingHorizontal="@dimen/padding_normal"
         android:orientation="vertical"
         tools:ignore="UselessParent">
 
