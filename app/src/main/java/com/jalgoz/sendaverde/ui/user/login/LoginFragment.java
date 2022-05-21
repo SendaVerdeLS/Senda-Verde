@@ -98,4 +98,10 @@ public class LoginFragment extends Fragment {
             dialogInvalidFormFragment.show(getActivity().getSupportFragmentManager(), getString(R.string.dialog_tag));
         });
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

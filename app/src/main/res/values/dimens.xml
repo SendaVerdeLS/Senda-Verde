@@ -50,4 +50,5 @@
     <dimen name="height_image_specie">300dp</dimen>
     <dimen name="height_view">2dp</dimen>
     <dimen name="height_image_card_specie">210dp</dimen>
+    <dimen name="height_bottom_navigation_view">56dp</dimen>
 </resources>

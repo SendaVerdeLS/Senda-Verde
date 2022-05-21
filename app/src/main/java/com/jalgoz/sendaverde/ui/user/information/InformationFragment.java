@@ -26,6 +26,7 @@ public class InformationFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         binding = FragmentInformationBinding.inflate(inflater, container, false);
+        View view = binding.getRoot();
 
         TextView test = binding.test;
 
@@ -38,6 +39,12 @@ public class InformationFragment extends Fragment {
         }
 
         // Inflate the layout for this fragment
-        return binding.getRoot();
+        return view;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        onDestroyView();
     }
 }

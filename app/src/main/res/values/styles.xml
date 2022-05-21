@@ -8,6 +8,10 @@
         <item name="cornerSize">10%</item>
     </style>
 
+    <style name="RoundedCornersSmall">
+        <item name="cornerSize">5%</item>
+    </style>
+
     <style name="FontFamilyMonstserratRegular">
         <item name="fontFamily">@font/montserrat_regular</item>
     </style>

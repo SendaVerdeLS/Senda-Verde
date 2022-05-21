@@ -4,19 +4,21 @@
     package="com.jalgoz.sendaverde">
 
     <uses-permission android:name="android.permission.CAMERA" />
-
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
 
     <application
         android:allowBackup="true"
+        android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:hardwareAccelerated="true"
         android:theme="@style/Theme.SendaVerde">
+        <activity
+            android:name=".DetailSpecieActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.admin.home.AddSpeciesActivity"
             android:exported="false" />

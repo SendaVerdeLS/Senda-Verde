@@ -159,5 +159,12 @@
     <string name="text_carnivorous">Carnívoro</string>
     <string name="text_herbivorous">Herbívoro</string>
     <string name="text_omnivore">Omnívoro</string>
-    <string name="text_folivores">Folívoros</string>
+    <string name="text_folivores">Folívoro</string>
+    <string name="specie_updated">Especie actualizado</string>
+    <string name="title_activity_info_specie">InfoSpecieActivity</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="detail_specie">Detalles especie</string>
+    <string name="menu_image">Imagen</string>
 </resources>

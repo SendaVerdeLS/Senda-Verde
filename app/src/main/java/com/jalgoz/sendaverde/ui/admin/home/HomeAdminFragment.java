@@ -41,6 +41,7 @@ public class HomeAdminFragment extends Fragment {
     private List<Species> speciesList;
     private DatabaseReference databaseReference;
     private GridLayoutManager gridLayoutManager;
+    private FloatingActionButton fab;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -68,12 +69,12 @@ public class HomeAdminFragment extends Fragment {
     }
 
     private void init () {
-        FloatingActionButton fab;
         fab = binding.fab;
 
         // Inicializamos el adapter y le damos un layout
         rvSpecies = binding.rvSpecies;
         rvSpecies.setLayoutManager(gridLayoutManager);
+        rvSpecies.setHasFixedSize(true);
 
         // Referenciamos a la base de datos specie
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
@@ -184,5 +185,11 @@ public class HomeAdminFragment extends Fragment {
         });
 
         super.onCreateOptionsMenu(menu, inflater);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

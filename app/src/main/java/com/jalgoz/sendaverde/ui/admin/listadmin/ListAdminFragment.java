@@ -191,5 +191,11 @@ public class ListAdminFragment extends Fragment {
 
         super.onCreateOptionsMenu(menu, inflater);
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }
 

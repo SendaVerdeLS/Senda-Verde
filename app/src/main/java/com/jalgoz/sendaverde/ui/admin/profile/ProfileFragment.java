@@ -393,4 +393,10 @@ public class ProfileFragment extends Fragment {
 
         return message;
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

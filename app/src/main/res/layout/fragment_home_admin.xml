@@ -29,5 +29,4 @@
         android:layout_marginBottom="@dimen/margin_normal"
         app:srcCompat="@drawable/ic_add_32"
         android:contentDescription="@string/add_species" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

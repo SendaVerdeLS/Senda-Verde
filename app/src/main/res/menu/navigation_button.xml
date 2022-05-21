@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_nb_home"
+        android:icon="@drawable/ic_home_24"
+        android:title="@string/menu_home"/>
+
+    <item
+        android:id="@+id/menu_nb_info"
+        android:icon="@drawable/ic_info_24"
+        android:title="@string/menu_information"/>
+
+    <item
+        android:id="@+id/menu_nb_image"
+        android:icon="@drawable/ic_image_collections_24"
+        android:title="@string/menu_image"/>
+
+    <item
+        android:id="@+id/menu_nb_location"
+        android:icon="@drawable/ic_location_24"
+        android:title="@string/menu_location"/>
+</menu>

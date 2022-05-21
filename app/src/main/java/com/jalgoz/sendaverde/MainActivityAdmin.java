@@ -9,18 +9,12 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -30,12 +24,11 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.jalgoz.sendaverde.databinding.ActivityMainAdminBinding;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
 
-public class MainActivityAdmin extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+public class MainActivityAdmin extends AppCompatActivity  {
 
     private ActivityMainAdminBinding binding;
     private AppBarConfiguration appBarConfiguration;
@@ -69,17 +62,14 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
 
         // Configuramos que mostrará al hacer click en una opcion del Navigation Drawer
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_admin);
-
         // Configuramos la navegación del actionBar y el navigation drawer
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
+        // Implementar para crear otro tipo de evento en el navigationDrawer
         navigationView.setNavigationItemSelectedListener(item -> {
-
             if (item.getItemId() == R.id.nav_logout) logout();
-            if (item.getItemId() == R.id.nav_share_admin) {
-
-            }
+            if (item.getItemId() == R.id.nav_share_admin) shareApp();
 
             NavigationUI.onNavDestinationSelected(item, navController);
             //This is for closing the drawer after acting on it
@@ -139,21 +129,6 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
         }
     }
 
-    @SuppressLint("NonConstantResourceId")
-    @Override
-    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.nav_logout:
-                logout(); // Cerramos sesión
-                break;
-
-            case R.id.nav_share_user:
-                break;
-        }
-
-        return true;
-    }
-
     private void authLogin () {
         if (user == null) {
             sendActivityMain();
@@ -165,6 +140,10 @@ public class MainActivityAdmin extends AppCompatActivity implements NavigationVi
 
         Toast.makeText(this, getString(R.string.successful_logout), Toast.LENGTH_SHORT).show();
         sendActivityMain();
+    }
+
+    private void shareApp() {
+        Toast.makeText(MainActivityAdmin.this, "Compartir", Toast.LENGTH_SHORT).show();
     }
 
     private void sendActivityMain() {
