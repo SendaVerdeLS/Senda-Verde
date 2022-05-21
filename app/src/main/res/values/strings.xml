@@ -111,7 +111,7 @@
     <string name="successful_updated">Actualización exitosa</string>
     <string name="no">No</string>
     <string name="si">Si</string>
-    <string name="message_delete">Si elimina su cuenta y se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
+    <string name="message_delete">Si elimina su cuenta se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
     <string name="question_delete">Desea eliminar su cuenta?</string>
     <string name="successful_deleted">Usuario eliminado exitosamente</string>
     <string name="admin_updated">Administrador actualizado</string>
@@ -131,11 +131,13 @@
     <string name="text_history">Historia</string>
     <string name="text_fun_facts">Datos curiosos</string>
     <string name="text_age">Edad (Años)</string>
-    <string name="text_life_expectancy">Expectatica de vida (Años)</string>
+    <string name="text_age_wa">Edad</string>
+    <string name="text_life_expectancy">Expectatica de vida</string>
     <string name="text_add_animal">Registrar animal</string>
     <string name="text_add_specie">Registrar especie</string>
     <string name="image_selectable">Imagen seleccionable</string>
     <string name="enabled_to_way">Habilitado para el recorrido? (No/Si)</string>
+    <string name="enabled_to_way_w">Habilitado para el recorrido?</string>
     <string name="value_min">El valor no debe ser menor a</string>
     <string name="value_max">El valor no debe ser mayor a</string>
     <string name="please_check_out_data">Por favor, verifique que todos los datos sean correctos</string>
@@ -167,4 +169,7 @@
     <string name="title_notifications">Notifications</string>
     <string name="detail_specie">Detalles especie</string>
     <string name="menu_image">Imagen</string>
+    <string name="text_years">Años</string>
+    <string name="without_information">Sin información</string>
+    <string name="text_times_visited">veces visitado</string>
 </resources>

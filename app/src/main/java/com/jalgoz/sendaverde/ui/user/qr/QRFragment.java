@@ -64,6 +64,7 @@ public class QRFragment extends Fragment {
                 if (result.getContents() == null) {
                     Toast.makeText(getActivity(), getString(R.string.cancel_user), Toast.LENGTH_SHORT).show();
                 } else {
+                    // Iniciamos el singleton para que todas las clases tengan la info
                     singletonSpecies = SingletonSpecies.getInstance();
                     singletonSpecies.setCodeQR(result.getContents());
                     setData(result.getContents());
@@ -118,13 +119,20 @@ public class QRFragment extends Fragment {
                     species.setTipoDato(ds.child(Constants.SPECIE_TYPE_DATA).getValue().toString());
                     species.setVistas(Integer.parseInt(ds.child(Constants.SPECIE_VIEWS).getValue().toString()));
                     species.setIdEspecie(ds.child(Constants.SPECIE_ID).getValue().toString());
+                    
+                    // Si está habilitado para mostrar lo añadimos
+                    if (species.isHabilitado()) {
+                        // Agregos un objeto especie a nuestra lista de tipo especie
+                        speciesList.add(species);
 
-                    // Agregos un objeto especie a nuestra lista de tipo especie
-                    speciesList.add(species);
+                        // Seteamos en el singleton un List<Species> para que se pueda ver en todas las demas pantallas
+                        singletonSpecies.setSpeciesList(speciesList);
+                        singletonSpecies.setEnabled(true);
 
-                    // Seteamos en el singleton un Lis<Species> para que se pueda ver en todas las demas pantallas
-                    singletonSpecies.setSpeciesList(speciesList);
-                    singletonSpecies.setEnabled(true);
+                        Toast.makeText(getActivity(), "Habilitado", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(getActivity(), "inhabilitado", Toast.LENGTH_SHORT).show();
+                    }
                 }
                 
                 if (speciesList.size() == Constants.ZERO) {

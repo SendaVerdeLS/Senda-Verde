@@ -15,6 +15,7 @@
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/drawable/side_nav_bar.xml" value="0.3728205128205128" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/font/montserrat.xml" value="0.23333333333333334" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout-v28/activity_loading.xml" value="0.3625" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout-v28/fragment_info_specie.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_add_especies.xml" value="0.33" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_admin_detail.xml" value="0.54375" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/activity_info_specie.xml" value="0.52265625" />
@@ -38,7 +39,7 @@
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_gallery.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_home.xml" value="0.3625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_home_admin.xml" value="0.3484375" />
-        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_home_specie.xml" value="0.54375" />
+        <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_home_specie.xml" value="0.46547314578005117" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_image_specie.xml" value="0.52265625" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_info_specie.xml" value="0.54375" />
         <entry key="..\:/Academic Stuff/Android Studio/Android Studio Proyects/SendaVerde/app/src/main/res/layout/fragment_information.xml" value="0.3625" />

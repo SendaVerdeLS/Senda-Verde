@@ -11,9 +11,9 @@
         android:id="@+id/iv_specie"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="1dp"
+        android:padding="@dimen/stroke_width_small"
         app:shapeAppearanceOverlay="@style/RoundedCornersSmall"
-        app:strokeWidth="2dp"
+        app:strokeWidth="@dimen/stroke_width_image"
         app:strokeColor="@color/primary_dark"
         android:src="@drawable/img"/>
 

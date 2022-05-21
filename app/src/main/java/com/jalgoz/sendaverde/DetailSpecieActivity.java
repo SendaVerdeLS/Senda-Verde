@@ -1,6 +1,5 @@
 package com.jalgoz.sendaverde;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -8,11 +7,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.jalgoz.sendaverde.databinding.ActivityDetailSpecieBinding;
@@ -20,7 +15,6 @@ import com.jalgoz.sendaverde.ui.fragments.HomeSpecieFragment;
 import com.jalgoz.sendaverde.ui.fragments.ImageSpecieFragment;
 import com.jalgoz.sendaverde.ui.fragments.InfoSpecieFragment;
 import com.jalgoz.sendaverde.ui.fragments.LocationSpecieFragment;
-import com.jalgoz.sendaverde.utils.Constants;
 
 public class DetailSpecieActivity extends AppCompatActivity {
 
@@ -59,14 +53,11 @@ public class DetailSpecieActivity extends AppCompatActivity {
         infoSpecieFragment = new InfoSpecieFragment();
         locationSpecieFragment = new LocationSpecieFragment();
 
-        setFragment(homeSpecieFragment);
         bundle = getIntent().getExtras();
+        homeSpecieFragment.setArguments(bundle);
+        setFragment(homeSpecieFragment);
 
         bnvDetails.setOnItemSelectedListener(item -> {
-            String code, name, specie, nameSci, size, feeding, order, gestationPeriod, threat,
-                    stateConservation, sex, lifeExpectancy, history, funFacts, image, type;
-            int age, location;
-            boolean enabled;
 
             switch (item.getItemId()) {
                 case R.id.menu_nb_home:

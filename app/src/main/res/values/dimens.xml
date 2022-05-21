@@ -49,6 +49,12 @@
     <dimen name="width_image_specie">250dp</dimen>
     <dimen name="height_image_specie">300dp</dimen>
     <dimen name="height_view">2dp</dimen>
+    <dimen name="height_view_big">3dp</dimen>
     <dimen name="height_image_card_specie">210dp</dimen>
     <dimen name="height_bottom_navigation_view">56dp</dimen>
+    <dimen name="line_height_19">19dp</dimen>
+    <dimen name="max_label_width">90dp</dimen>
+    <dimen name="max_text_info_width">180dp</dimen>
+    <dimen name="image_height_info_specie">150dp</dimen>
+    <dimen name="stroke_width_image">2dp</dimen>
 </resources>

@@ -1,15 +1,422 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".ui.fragments.InfoSpecieFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:id="@+id/text_info"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/menu_information" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/padding_normal"
+            android:paddingTop="@dimen/padding_big"
+            android:paddingBottom="@dimen/padding_normal"
+            android:background="@color/black">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintGuide_percent="0.35"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_label_specie"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_semibold"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_label_width"
+                android:text="@string/text_specie"
+                android:textColor="@color/primary"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_specie"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_specie"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_specie"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_specie"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:lineHeight="@dimen/line_height_19"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_label_name_sci"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:fontFamily="@font/montserrat_semibold"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_label_width"
+                android:text="@string/text_name_sci"
+                android:textAlignment="textEnd"
+                android:textColor="@color/primary"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/tv_specie"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_name_sci"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_name_sci"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_label_name_sci"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_label_name_sci"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_label_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:fontFamily="@font/montserrat_semibold"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_label_width"
+                android:text="@string/text_order"
+                android:textColor="@color/primary"
+                android:textAlignment="textEnd"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/tv_label_name_sci"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_order"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+
+                app:layout_constraintBottom_toBottomOf="@+id/tv_label_order"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_label_order"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_label_threat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_semibold"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_label_width"
+                android:text="@string/text_threat"
+                android:textColor="@color/primary"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_threat"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_threat"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_threat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_threat"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/tv_label_order"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_label_state_conservation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:maxWidth="95dp"
+                android:text="@string/text_state_conservation"
+                android:textAlignment="textEnd"
+                android:textColor="@color/primary"
+                android:lineHeight="@dimen/line_height_19"
+                android:fontFamily="@font/montserrat_semibold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/tv_threat"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_state_conservation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_state_conservation"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_label_state_conservation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_label_state_conservation"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_label_life_expectancy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:maxWidth="95dp"
+                android:text="@string/text_life_expectancy"
+                android:textAlignment="textEnd"
+                android:textColor="@color/primary"
+                android:lineHeight="@dimen/line_height_19"
+                android:fontFamily="@font/montserrat_semibold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@+id/tv_label_state_conservation"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/tv_life_expectancy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/line_height_19"
+                android:maxWidth="@dimen/max_text_info_width"
+                android:text="@string/text_life_expectancy"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_label_life_expectancy"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="@+id/tv_label_life_expectancy"
+                tools:targetApi="p" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_only_animal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_label_life_expectancy">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintGuide_percent="0.35"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_label_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_label_width"
+                    android:text="@string/text_name"
+                    android:textColor="@color/primary"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_name"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toTopOf="@+id/tv_name"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/tv_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_text_info_width"
+                    android:text="@string/text_name"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/tv_label_age"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_label_width"
+                    android:text="@string/text_age_wa"
+                    android:textColor="@color/primary"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_age"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toTopOf="@+id/tv_age"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/tv_age"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_text_info_width"
+                    android:text="@string/text_age"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toBottomOf="@id/tv_name"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/tv_label_sex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_label_width"
+                    android:text="@string/text_sex"
+                    android:textColor="@color/primary"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_sex"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toTopOf="@+id/tv_sex"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/tv_sex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:lineHeight="@dimen/line_height_19"
+                    android:maxWidth="@dimen/max_text_info_width"
+                    android:text="@string/text_sex"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toBottomOf="@id/tv_age"
+                    tools:targetApi="p" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_view_big"
+            android:background="@color/primary"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_normal"
+            android:paddingBottom="@dimen/padding_big"
+            android:paddingHorizontal="@dimen/padding_normal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_label_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/text_history"
+                android:textAlignment="center"
+                android:textColor="@color/secondary_variant"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/tv_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/message_delete"
+                android:textAlignment="center"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/text_size"
+                android:textAlignment="center"
+                android:textColor="@color/secondary_variant"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/tv_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:text="@string/message_delete"
+                android:textAlignment="center"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:text="@string/text_feeding"
+                android:textAlignment="center"
+                android:textColor="@color/secondary_variant"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/tv_feeding"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:text="@string/message_delete"
+                android:textAlignment="center"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:text="@string/text_gestation_period"
+                android:textAlignment="center"
+                android:textColor="@color/secondary_variant"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/tv_gestation_period"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:text="@string/message_delete"
+                android:textAlignment="center"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:text="@string/text_fun_facts"
+                android:textAlignment="center"
+                android:textColor="@color/secondary_variant"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/tv_fun_facts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:text="@string/message_delete"
+                android:textAlignment="center"
+                android:textColor="@color/black" />
+        </LinearLayout>
+    </LinearLayout>
+
+</ScrollView>
