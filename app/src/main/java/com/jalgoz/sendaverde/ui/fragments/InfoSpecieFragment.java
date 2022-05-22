@@ -9,11 +9,16 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentInfoSpecieBinding;
+import com.jalgoz.sendaverde.models.SingletonSpecies;
+import com.jalgoz.sendaverde.models.Species;
 import com.jalgoz.sendaverde.utils.Constants;
+
+import java.util.List;
 
 public class InfoSpecieFragment extends Fragment {
 
@@ -88,6 +93,34 @@ public class InfoSpecieFragment extends Fragment {
     }
 
     private void showUser() {
+        List<Species> speciesList;
+        SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
+        LinearLayout llContainInfo = binding.llContainInfo;
+
+        if (singletonSpecies.isEnabled()) {
+            speciesList = singletonSpecies.getSpeciesList();
+
+            type = speciesList.get(Constants.ZERO).getTipoDato();
+            specie = speciesList.get(Constants.ZERO).getEspecie();
+            nameSci = speciesList.get(Constants.ZERO).getNombreCientifico();
+            order = speciesList.get(Constants.ZERO).getOrdenAlimenticio();
+            threat = speciesList.get(Constants.ZERO).getAmezana();
+            stateConservation = speciesList.get(Constants.ZERO).getEstadoConservacion();
+            lifeExpectancy = speciesList.get(Constants.ZERO).getExpectativaVida();
+            size = speciesList.get(Constants.ZERO).getTamanio();
+            feeding = speciesList.get(Constants.ZERO).getComida();
+            gestationPeriod = speciesList.get(Constants.ZERO).getPeriodoGestacion();
+            funFacts = speciesList.get(Constants.ZERO).getDatosCuriosos();
+
+            if (type.equals(getString(R.string.text_animal))) {
+                name = speciesList.get(Constants.ZERO).getNombre();
+                age = speciesList.get(Constants.ZERO).getEdad();
+                sex = speciesList.get(Constants.ZERO).getSexo();
+                history = speciesList.get(Constants.ZERO).getHistoria();
+            }
+
+            setData();
+        }
     }
 
     @SuppressLint("SetTextI18n")

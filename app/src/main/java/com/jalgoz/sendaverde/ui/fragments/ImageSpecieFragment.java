@@ -1,23 +1,38 @@
 package com.jalgoz.sendaverde.ui.fragments;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.imageview.ShapeableImageView;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentImageSpecieBinding;
+import com.jalgoz.sendaverde.models.SingletonSpecies;
+import com.jalgoz.sendaverde.models.Species;
+import com.jalgoz.sendaverde.ui.user.qr.QRFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
+
+import java.util.List;
 
 public class ImageSpecieFragment extends Fragment {
 
     private FragmentImageSpecieBinding binding;
+    private TextView tvSpecie, tvNameSci, tvName, tvLabelName;
+    private ShapeableImageView ivSpecie;
+    private String image, nameSci, specie, name, type;
+    private ConstraintLayout clContainImage;
+    private SingletonSpecies singletonSpecies;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -32,43 +47,77 @@ public class ImageSpecieFragment extends Fragment {
     }
 
     private void init() {
-        ShapeableImageView ivSpecie = binding.ivSpecie;
-        TextView tvSpecie = binding.tvSpecie;
-        TextView tvNameSci = binding.tvNameSci;
-        TextView tvName = binding.tvName;
-        TextView tvLabelName = binding.tvLabelName;
+        ivSpecie = binding.ivSpecie;
+
+        tvSpecie = binding.tvSpecie;
+        tvNameSci = binding.tvNameSci;
+        tvName = binding.tvName;
+        tvLabelName = binding.tvLabelName;
+
+        if (getArguments() == null) showUser();
+        else showAdmin();
+    }
+
+    private void showAdmin() {
+        assert getArguments() != null;
+        image = getArguments().getString(Constants.SPECIE_IMAGE);
+        specie = getArguments().getString(Constants.SPECIE);
+        nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
+        type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+
+        if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
+
+        setData();
+    }
+
+    private void showUser() {
+        List<Species> speciesList;
+        singletonSpecies = SingletonSpecies.getInstance();
+        clContainImage = binding.clContainImage;
+
+        if (singletonSpecies.isEnabled()) {
+            clContainImage.setVisibility(View.VISIBLE);
+            speciesList = singletonSpecies.getSpeciesList();
+
+            image = speciesList.get(Constants.ZERO).getImagen();
+            specie = speciesList.get(Constants.ZERO).getEspecie();
+            nameSci = speciesList.get(Constants.ZERO).getNombreCientifico();
+            type = speciesList.get(Constants.ZERO).getTipoDato();
+
+            if (type.equals(getString(R.string.text_animal))) name = speciesList.get(Constants.ZERO).getNombre();
+
+            setData();
+        } else {
+            clContainImage.setVisibility(View.GONE);
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private void setData() {
         TextView tvLabelNameSci = binding.tvLabelNameSci;
         TextView tvLabelSpecie = binding.tvLabelSpecie;
 
-        String image, nameSci, specie;
+        tvLabelSpecie.setText(getString(R.string.text_specie)+ ": ");
+        tvSpecie.setText(specie);
 
-        if (getArguments() != null) {
-            image = getArguments().getString(Constants.SPECIE_IMAGE);
-            specie = getArguments().getString(Constants.SPECIE);
-            nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
+        tvLabelNameSci.setText(getString(R.string.text_name_sci) + ": ");
+        tvNameSci.setText(nameSci);
 
-            tvLabelSpecie.setText(getString(R.string.text_specie)+ ": ");
-            tvSpecie.setText(specie);
+        if (type.equals(getString(R.string.text_animal))) {
+            tvName.setVisibility(View.VISIBLE);
+            tvLabelName.setVisibility(View.VISIBLE);
 
-            tvLabelNameSci.setText(getString(R.string.text_name_sci) + ": ");
-            tvNameSci.setText(nameSci);
+            tvLabelName.setText(getString(R.string.text_name)+ ": ");
+            tvName.setText(name);
+        } else {
+            tvName.setVisibility(View.GONE);
+            tvLabelName.setVisibility(View.GONE);
+        }
 
-            if (getArguments().getString(Constants.SPECIE_TYPE_DATA).equals(getString(R.string.text_animal))) {
-                tvName.setVisibility(View.VISIBLE);
-                tvLabelName.setVisibility(View.VISIBLE);
-                String name = getArguments().getString(Constants.SPECIE_NAME);
-                tvLabelName.setText(getString(R.string.text_name)+ ": ");
-                tvName.setText(name);
-            } else {
-                tvName.setVisibility(View.GONE);
-                tvLabelName.setVisibility(View.GONE);
-            }
-
-            try {
-                Picasso.get().load(image).placeholder(R.drawable.img).fit().into(ivSpecie);
-            } catch (Exception e) {
-                Picasso.get().load(R.drawable.img).into(ivSpecie);
-            }
+        try {
+            Picasso.get().load(image).placeholder(R.drawable.img).fit().into(ivSpecie);
+        } catch (Exception e) {
+            Picasso.get().load(R.drawable.img).into(ivSpecie);
         }
     }
 

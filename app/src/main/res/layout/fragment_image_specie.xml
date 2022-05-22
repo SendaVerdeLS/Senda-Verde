@@ -1,118 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/fl_image"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:padding="@dimen/padding_normal"
     tools:context=".ui.fragments.ImageSpecieFragment">
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/iv_specie"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="@dimen/stroke_width_small"
-        app:shapeAppearanceOverlay="@style/RoundedCornersSmall"
-        app:strokeWidth="@dimen/stroke_width_image"
-        app:strokeColor="@color/primary_dark"
-        android:src="@drawable/img"/>
+   <androidx.constraintlayout.widget.ConstraintLayout
+       android:id="@+id/cl_contain_image"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent"
+       android:padding="@dimen/padding_normal">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="@+id/iv_specie">
+       <com.google.android.material.imageview.ShapeableImageView
+           android:id="@+id/iv_specie"
+           android:layout_width="match_parent"
+           android:layout_height="match_parent"
+           android:padding="@dimen/stroke_width_small"
+           app:shapeAppearanceOverlay="@style/RoundedCornersSmall"
+           app:strokeWidth="@dimen/stroke_width_image"
+           app:strokeColor="@color/primary_dark"
+           android:src="@drawable/img"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center">
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:orientation="vertical"
+           app:layout_constraintBottom_toBottomOf="@+id/iv_specie">
 
-            <TextView
-                android:id="@+id/tv_label_specie"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/black_transparent"
-                android:paddingVertical="@dimen/padding_small"
-                android:paddingStart="@dimen/padding_normal"
-                android:text="@string/text_specie"
-                android:fontFamily="@font/montserrat_semibold"
-                android:textColor="@color/white"/>
+           <LinearLayout
+               android:layout_width="match_parent"
+               android:layout_height="match_parent"
+               android:orientation="horizontal"
+               android:gravity="center">
 
-            <TextView
-                android:id="@+id/tv_specie"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/black_transparent"
-                android:paddingVertical="@dimen/padding_small"
-                android:paddingEnd="@dimen/padding_normal"
-                app:layout_constraintBottom_toTopOf="@+id/tv_name_sci"
-                app:layout_constraintEnd_toEndOf="@+id/iv_specie"
-                app:layout_constraintStart_toStartOf="@+id/iv_specie"
-                android:textColor="@color/white"/>
-        </LinearLayout>
+               <TextView
+                   android:id="@+id/tv_label_specie"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:background="@color/black_transparent"
+                   android:paddingVertical="@dimen/padding_small"
+                   android:paddingStart="@dimen/padding_normal"
+                   android:text="@string/text_specie"
+                   android:fontFamily="@font/montserrat_semibold"
+                   android:textColor="@color/white"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center">
+               <TextView
+                   android:id="@+id/tv_specie"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:background="@color/black_transparent"
+                   android:paddingVertical="@dimen/padding_small"
+                   android:paddingEnd="@dimen/padding_normal"
+                   app:layout_constraintBottom_toTopOf="@+id/tv_name_sci"
+                   app:layout_constraintEnd_toEndOf="@+id/iv_specie"
+                   app:layout_constraintStart_toStartOf="@+id/iv_specie"
+                   android:textColor="@color/white"/>
+           </LinearLayout>
 
-            <TextView
-                android:id="@+id/tv_label_name_sci"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/black_transparent"
-                android:paddingBottom="@dimen/padding_small"
-                android:paddingStart="@dimen/padding_normal"
-                android:text="@string/text_name_sci"
-                android:fontFamily="@font/montserrat_semibold"
-                android:textColor="@color/white"/>
+           <LinearLayout
+               android:layout_width="match_parent"
+               android:layout_height="match_parent"
+               android:orientation="horizontal"
+               android:gravity="center">
 
-            <TextView
-                android:id="@+id/tv_name_sci"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/black_transparent"
-                android:paddingBottom="@dimen/padding_small"
-                android:paddingEnd="@dimen/padding_normal"
-                android:textColor="@color/white"/>
-        </LinearLayout>
-    </LinearLayout>
+               <TextView
+                   android:id="@+id/tv_label_name_sci"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:background="@color/black_transparent"
+                   android:layout_marginBottom="@dimen/stroke_width_small"
+                   android:paddingBottom="@dimen/padding_small"
+                   android:paddingStart="@dimen/padding_normal"
+                   android:text="@string/text_name_sci"
+                   android:fontFamily="@font/montserrat_semibold"
+                   android:textColor="@color/white"/>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/iv_specie"
-        app:layout_constraintStart_toStartOf="@+id/iv_specie"
-        app:layout_constraintTop_toTopOf="@+id/iv_specie"
-        android:orientation="horizontal"
-        android:gravity="center">
+               <TextView
+                   android:id="@+id/tv_name_sci"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:background="@color/black_transparent"
+                   android:layout_marginBottom="@dimen/stroke_width_small"
+                   android:paddingBottom="@dimen/padding_small"
+                   android:paddingEnd="@dimen/padding_normal"
+                   android:textColor="@color/white"/>
+           </LinearLayout>
+       </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_label_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/black_transparent"
-            android:paddingStart="@dimen/padding_normal"
-            android:paddingTop="@dimen/padding_small"
-            android:paddingBottom="@dimen/padding_smaller"
-            android:text="@string/text_name"
-            android:fontFamily="@font/montserrat_semibold"
-            android:textColor="@color/white" />
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           app:layout_constraintEnd_toEndOf="@+id/iv_specie"
+           app:layout_constraintStart_toStartOf="@+id/iv_specie"
+           app:layout_constraintTop_toTopOf="@+id/iv_specie"
+           android:orientation="horizontal"
+           android:gravity="center">
 
-        <TextView
-            android:id="@+id/tv_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/black_transparent"
-            android:paddingEnd="@dimen/padding_normal"
-            android:paddingTop="@dimen/padding_small"
-            android:paddingBottom="@dimen/padding_smaller"
-            android:textColor="@color/white" />
+           <TextView
+               android:id="@+id/tv_label_name"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:background="@color/black_transparent"
+               android:paddingStart="@dimen/padding_normal"
+               android:paddingTop="@dimen/padding_small"
+               android:paddingBottom="@dimen/padding_smaller"
+               android:text="@string/text_name"
+               android:fontFamily="@font/montserrat_semibold"
+               android:textColor="@color/white" />
 
-    </LinearLayout>
+           <TextView
+               android:id="@+id/tv_name"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:background="@color/black_transparent"
+               android:paddingEnd="@dimen/padding_normal"
+               android:paddingTop="@dimen/padding_small"
+               android:paddingBottom="@dimen/padding_smaller"
+               android:textColor="@color/white" />
+
+       </LinearLayout>
+   </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
