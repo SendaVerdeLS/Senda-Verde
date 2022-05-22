@@ -15,8 +15,13 @@ import android.widget.Toast;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentHomeSpecieBinding;
+import com.jalgoz.sendaverde.models.SingletonSpecies;
+import com.jalgoz.sendaverde.models.Species;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.squareup.picasso.Picasso;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class HomeSpecieFragment extends Fragment {
 
@@ -82,6 +87,26 @@ public class HomeSpecieFragment extends Fragment {
 
     private void showUser() {
         llOnlyAdmin.setVisibility(View.GONE);
+
+        List<Species> speciesList;
+        SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
+
+        if (singletonSpecies.isEnabled()) {
+            speciesList = singletonSpecies.getSpeciesList();
+
+            image = speciesList.get(Constants.ZERO).getImagen();
+            nameSci = speciesList.get(Constants.ZERO).getNombreCientifico();
+            specie = speciesList.get(Constants.ZERO).getEspecie();
+            stateConservation = speciesList.get(Constants.ZERO).getEstadoConservacion();
+            feeding = speciesList.get(Constants.ZERO).getComida();
+            funFacts = speciesList.get(Constants.ZERO).getDatosCuriosos();
+            views = speciesList.get(Constants.ZERO).getVistas();
+            type = speciesList.get(Constants.ZERO).getTipoDato();
+
+            if (type.equals(getString(R.string.text_animal))) name = speciesList.get(Constants.ZERO).getNombre();
+
+            setData();
+        }
     }
 
     @SuppressLint("SetTextI18n")
@@ -92,10 +117,12 @@ public class HomeSpecieFragment extends Fragment {
         tvFeeding.setText(feeding);
         tvFunFacts.setText(funFacts);
         tvViews.setText(views + " " + getString(R.string.text_times_visited));
-        tvCode.setText(code);
 
-        if (enabled) tvEnabled.setText(getString(R.string.si));
-        else tvEnabled.setText(getString(R.string.no));
+        if (getArguments() != null) {
+            tvCode.setText(code);
+            if (enabled) tvEnabled.setText(getString(R.string.si));
+            else tvEnabled.setText(getString(R.string.no));
+        }
 
         if (type.equals(getString(R.string.text_animal))) {
             tvName.setVisibility(View.VISIBLE);

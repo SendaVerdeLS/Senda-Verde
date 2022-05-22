@@ -28,23 +28,24 @@ public class InformationFragment extends Fragment {
         binding = FragmentInformationBinding.inflate(inflater, container, false);
         View view = binding.getRoot();
 
-        TextView test = binding.test;
-
         SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
 
         if (singletonSpecies.isEnabled()) {
             List<Species> speciesList = singletonSpecies.getSpeciesList();
 
-            test.setText(speciesList.get(Constants.ZERO).getAmezana());
         }
 
         // Inflate the layout for this fragment
         return view;
     }
 
+    private void init () {
+
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        onDestroyView();
+        binding = null;
     }
 }

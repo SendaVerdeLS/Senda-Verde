@@ -107,7 +107,7 @@ public class QRFragment extends Fragment {
                     species.setEspecie(ds.child(Constants.SPECIE).getValue().toString());
                     species.setEstadoConservacion(ds.child(Constants.SPECIE_STATE_CONSERVATION).getValue().toString());
                     species.setExpectativaVida(ds.child(Constants.SPECIE_LIFE_EXPECTANCY).getValue().toString());
-                    species.setHabilitado(Boolean.getBoolean(ds.child(Constants.SPECIE_ENABLED).getValue().toString()));
+                    species.setHabilitado((Boolean) ds.child(Constants.SPECIE_ENABLED).getValue());
                     species.setHistoria(ds.child(Constants.SPECIE_HISTORY).getValue().toString());
                     species.setNombre(ds.child(Constants.SPECIE_NAME).getValue().toString());
                     species.setNombreCientifico(ds.child(Constants.SPECIE_NAME_SCI).getValue().toString());
@@ -128,10 +128,6 @@ public class QRFragment extends Fragment {
                         // Seteamos en el singleton un List<Species> para que se pueda ver en todas las demas pantallas
                         singletonSpecies.setSpeciesList(speciesList);
                         singletonSpecies.setEnabled(true);
-
-                        Toast.makeText(getActivity(), "Habilitado", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(getActivity(), "inhabilitado", Toast.LENGTH_SHORT).show();
                     }
                 }
                 

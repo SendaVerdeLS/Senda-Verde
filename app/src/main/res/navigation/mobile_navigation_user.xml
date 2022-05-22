@@ -3,25 +3,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation_user"
-    app:startDestination="@+id/nav_home_user">
+    app:startDestination="@+id/nav_qr">
 
     <fragment
         android:id="@+id/nav_home_user"
-        android:name="com.jalgoz.sendaverde.ui.user.home.HomeFragment"
+        android:name="com.jalgoz.sendaverde.ui.fragments.HomeSpecieFragment"
         android:label="@string/menu_home"
-        tools:layout="@layout/fragment_home"/>
+        tools:layout="@layout/fragment_home_specie"/>
 
     <fragment
         android:id="@+id/nav_information_user"
-        android:name="com.jalgoz.sendaverde.ui.user.information.InformationFragment"
+        android:name="com.jalgoz.sendaverde.ui.fragments.InfoSpecieFragment"
         android:label="@string/menu_information"
-        tools:layout="@layout/fragment_information"/>
+        tools:layout="@layout/fragment_info_specie"/>
 
     <fragment
         android:id="@+id/nav_gallery_user"
-        android:name="com.jalgoz.sendaverde.ui.user.gallery.GalleryFragment"
+        android:name="com.jalgoz.sendaverde.ui.fragments.ImageSpecieFragment"
         android:label="@string/menu_gallery"
-        tools:layout="@layout/fragment_gallery"/>
+        tools:layout="@layout/fragment_image_specie"/>
 
     <fragment
         android:id="@+id/nav_ar_user"
@@ -31,9 +31,9 @@
 
     <fragment
         android:id="@+id/nav_location_user"
-        android:name="com.jalgoz.sendaverde.ui.user.location.LocationFragment"
+        android:name="com.jalgoz.sendaverde.ui.fragments.LocationSpecieFragment"
         android:label="@string/menu_location"
-        tools:layout="@layout/fragment_location"/>
+        tools:layout="@layout/fragment_location_specie"/>
 
     <fragment
         android:id="@+id/nav_qr"
