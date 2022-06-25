@@ -57,4 +57,7 @@
     <dimen name="max_text_info_width">180dp</dimen>
     <dimen name="image_height_info_specie">150dp</dimen>
     <dimen name="stroke_width_image">2dp</dimen>
+    <dimen name="height_image_scan_code_qr">280dp</dimen>
+    <dimen name="width_image_scan_code_qr">280dp</dimen>
+    <dimen name="height_info_map">280dp</dimen>
 </resources>

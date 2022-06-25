@@ -7,13 +7,29 @@
     android:orientation="vertical"
     tools:context=".ui.fragments.InfoSpecieFragment">
 
-    <FrameLayout
-        android:id="@+id/fl_info"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/content_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/margin_huge"
+            android:paddingHorizontal="@dimen/padding_normal"
+            android:paddingTop="@dimen/padding_huge"
+            android:paddingBottom="@dimen/padding_huge"
+            android:visibility="gone">
+
+            <include
+                layout="@layout/content_empty"
+                android:layout_height="match_parent"
+                android:layout_width="match_parent"/>
+        </RelativeLayout>
 
         <LinearLayout
-            android:id="@+id/ll_contain_info"
+            android:id="@+id/content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -329,7 +345,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_normal"
-                android:paddingBottom="@dimen/padding_big"
+                android:paddingBottom="@dimen/padding_normal"
                 android:paddingHorizontal="@dimen/padding_normal"
                 android:orientation="vertical">
 
@@ -424,6 +440,5 @@
                     android:textColor="@color/black" />
             </LinearLayout>
         </LinearLayout>
-    </FrameLayout>
-
+    </LinearLayout>
 </ScrollView>

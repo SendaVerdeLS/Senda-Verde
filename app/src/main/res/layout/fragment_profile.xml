@@ -158,7 +158,7 @@
                 app:icon="@drawable/ic_edit_24"
                 android:text="@string/text_update_password" />
 
-            <com.google.android.material.button.MaterialButton
+            <!--<com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_delete"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -167,7 +167,7 @@
                 android:backgroundTint="@color/design_default_color_error"
                 style="@style/Widget.MaterialComponents.Button"
                 app:icon="@drawable/ic_delete_forever_24"
-                android:text="@string/delete" />
+                android:text="@string/delete" />-->
         </LinearLayout>
     </LinearLayout>
 

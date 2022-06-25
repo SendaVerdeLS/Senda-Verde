@@ -1,5 +1,6 @@
 package com.jalgoz.sendaverde.ui.user.qr;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -24,6 +25,7 @@ import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentQRBinding;
 import com.jalgoz.sendaverde.models.SingletonSpecies;
 import com.jalgoz.sendaverde.models.Species;
+import com.jalgoz.sendaverde.ui.fragments.HomeSpecieFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
@@ -34,7 +36,6 @@ import java.util.List;
 public class QRFragment extends Fragment {
 
     private FragmentQRBinding binding;
-    private TextView tvInfoQr;
     private SingletonSpecies singletonSpecies;
 
     @Override
@@ -53,7 +54,6 @@ public class QRFragment extends Fragment {
         MaterialButton btnScan;
 
         btnScan = binding.btnScan;
-        tvInfoQr = binding.tvInfoQr;
 
         btnScan.setOnClickListener(btnScanListener);
     }
@@ -68,7 +68,6 @@ public class QRFragment extends Fragment {
                     singletonSpecies = SingletonSpecies.getInstance();
                     singletonSpecies.setCodeQR(result.getContents());
                     setData(result.getContents());
-                    tvInfoQr.setText(singletonSpecies.getCodeQR());
                 }
             });
 
@@ -135,6 +134,12 @@ public class QRFragment extends Fragment {
                     Snackbar snackbar = Snackbar.make(binding.getRoot(), getString(R.string.code_qr_wrong).toUpperCase(), Snackbar.LENGTH_LONG);
                     snackbar.show();
                     singletonSpecies.setEnabled(false);
+                } else {
+                    Fragment fragment = new HomeSpecieFragment();
+                    getActivity().getSupportFragmentManager().beginTransaction()
+                            .replace(R.id.nav_host_fragment_content_main, fragment)
+                            .addToBackStack(null)
+                            .commit();
                 }
             }
 

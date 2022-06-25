@@ -6,6 +6,7 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
@@ -58,7 +59,8 @@ public class MainActivityAdmin extends AppCompatActivity  {
         // Configuramos el appBar con el Navigation Drawer y la opcion de nav_home_admin
         appBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_home_admin, R.id.nav_profile, R.id.nav_add_admin, R.id.nav_list_admin, R.id.nav_about_admin)
-                .setOpenableLayout(drawerLayout).build();
+                .setOpenableLayout(drawerLayout)
+                .build();
 
         // Configuramos que mostrará al hacer click en una opcion del Navigation Drawer
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_admin);
@@ -90,17 +92,7 @@ public class MainActivityAdmin extends AppCompatActivity  {
         ivUserPhoto = headerLayout.findViewById(R.id.iv_user_photo);
 
         if (user != null) {
-
             DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_ADMIN);
-
-            /*databaseReference.child(user.getUid()).get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-               @Override
-               public void onComplete(@NonNull Task<DataSnapshot> task) {
-                   if (task.isSuccessful()) {
-                       Log.d("Firebase2", String.valueOf(task.getResult().getValue()));
-                   }
-               }
-            });*/
 
             databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
                 @Override

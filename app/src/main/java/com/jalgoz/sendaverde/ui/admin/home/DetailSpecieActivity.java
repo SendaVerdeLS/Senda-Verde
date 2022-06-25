@@ -1,4 +1,4 @@
-package com.jalgoz.sendaverde;
+package com.jalgoz.sendaverde.ui.admin.home;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.ActivityDetailSpecieBinding;
 import com.jalgoz.sendaverde.ui.fragments.HomeSpecieFragment;
 import com.jalgoz.sendaverde.ui.fragments.ImageSpecieFragment;

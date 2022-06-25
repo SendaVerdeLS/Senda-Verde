@@ -11,10 +11,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.imageview.ShapeableImageView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentImageSpecieBinding;
 import com.jalgoz.sendaverde.models.SingletonSpecies;
@@ -31,8 +34,8 @@ public class ImageSpecieFragment extends Fragment {
     private TextView tvSpecie, tvNameSci, tvName, tvLabelName;
     private ShapeableImageView ivSpecie;
     private String image, nameSci, specie, name, type;
-    private ConstraintLayout clContainImage;
-    private SingletonSpecies singletonSpecies;
+    private RelativeLayout contentEmpty;
+    private ConstraintLayout content;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -47,6 +50,11 @@ public class ImageSpecieFragment extends Fragment {
     }
 
     private void init() {
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser user = auth.getCurrentUser();
+
+        contentEmpty = binding.contentEmpty;
+        content = binding.content;
         ivSpecie = binding.ivSpecie;
 
         tvSpecie = binding.tvSpecie;
@@ -54,29 +62,32 @@ public class ImageSpecieFragment extends Fragment {
         tvName = binding.tvName;
         tvLabelName = binding.tvLabelName;
 
-        if (getArguments() == null) showUser();
-        else showAdmin();
+        contentEmpty.setVisibility(View.GONE);
+        content.setVisibility(View.VISIBLE);
+
+        // Si inicio sesión mostramos el contenido de admin
+        if (user != null) showAdmin();
+        else showUser();
     }
 
     private void showAdmin() {
-        assert getArguments() != null;
-        image = getArguments().getString(Constants.SPECIE_IMAGE);
-        specie = getArguments().getString(Constants.SPECIE);
-        nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-        type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+        if (getArguments() != null) {
+            image = getArguments().getString(Constants.SPECIE_IMAGE);
+            specie = getArguments().getString(Constants.SPECIE);
+            nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
+            type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
 
-        if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
+            if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
 
-        setData();
+            setData();
+        }
     }
 
     private void showUser() {
         List<Species> speciesList;
-        singletonSpecies = SingletonSpecies.getInstance();
-        clContainImage = binding.clContainImage;
+        SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
 
         if (singletonSpecies.isEnabled()) {
-            clContainImage.setVisibility(View.VISIBLE);
             speciesList = singletonSpecies.getSpeciesList();
 
             image = speciesList.get(Constants.ZERO).getImagen();
@@ -88,7 +99,8 @@ public class ImageSpecieFragment extends Fragment {
 
             setData();
         } else {
-            clContainImage.setVisibility(View.GONE);
+            content.setVisibility(View.GONE);
+            contentEmpty.setVisibility(View.VISIBLE);
         }
     }
 

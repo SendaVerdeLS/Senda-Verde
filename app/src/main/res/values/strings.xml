@@ -31,6 +31,7 @@
     <!-- Descripciones texto -->
     <string name="desc_login_image">Inicio de sesión</string>
     <string name="desc_logo">Logo Senda Verde</string>
+    <string name="desc_image">Imagen</string>
 
     <!-- Textos personalizados -->
     <string name="text_ubicacion_lsv">Carretera Yungas, Yolosa, Bolivia</string>
@@ -85,6 +86,7 @@
     <string name="info_admin">Info del administrador</string>
     <string name="dont_have">No tiene</string>
     <string name="dots">:</string>
+    <string name="game_view_content_description">RA</string>
 
     <!-- Actualizar perfil -->
     <string name="change_image">Si desea cambie de imagen</string>
@@ -172,4 +174,12 @@
     <string name="text_years">Años</string>
     <string name="without_information">Sin información</string>
     <string name="text_times_visited">veces visitado</string>
+    <string name="please_scan_code_qr">Por favor escanear el código QR, en el recorrido de La Senda Verde</string>
+    <string name="expanded_image">imagen expandible</string>
+    <string name="description_module_ar">Image módulo realidad aumentada</string>
+    <string name="module_ar">Módulo de realidad aumentada</string>
+    <string name="desc_map">Descripción del mapa</string>
+    <string name="close">Cerrar</string>
+    <string name="your_location_is">Usted se encuentra en el área</string>
+    <string name="habitat_of">. Habitat de los</string>
 </resources>

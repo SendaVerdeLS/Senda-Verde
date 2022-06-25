@@ -10,8 +10,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentInfoSpecieBinding;
 import com.jalgoz.sendaverde.models.SingletonSpecies;
@@ -32,6 +35,9 @@ public class InfoSpecieFragment extends Fragment {
             stateConservation, sex, lifeExpectancy, history, funFacts, type;
     private int age;
 
+    private RelativeLayout contentEmpty;
+    private LinearLayout content;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -45,6 +51,15 @@ public class InfoSpecieFragment extends Fragment {
     }
 
     private void init() {
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser user = auth.getCurrentUser();
+
+        content = binding.content;
+        contentEmpty = binding.contentEmpty;
+
+        contentEmpty.setVisibility(View.GONE);
+        content.setVisibility(View.VISIBLE);
+
         clOnlyAnimal = binding.clOnlyAnimal;
         tvLabelHistory = binding.tvLabelHistory;
         tvSpecie = binding.tvSpecie;
@@ -62,42 +77,45 @@ public class InfoSpecieFragment extends Fragment {
         tvGestationPeriod = binding.tvGestationPeriod;
         tvFunFacts = binding.tvFunFacts;
 
-        // Comprobamos si se mandaron datos a este framento
-        if (getArguments() == null) showUser();
-        else showAdmin();
+        // Si inicio sesión mostramos el contenido de admin
+        if (user != null) showAdmin();
+        else showUser();
     }
 
     private void showAdmin() {
-        assert getArguments() != null;
-        type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+       if (getArguments() != null) {
+           type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
 
-        specie = getArguments().getString(Constants.SPECIE);
-        nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-        order = getArguments().getString(Constants.SPECIE_ORDER);
-        threat = getArguments().getString(Constants.SPECIE_THREAT);
-        stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
-        lifeExpectancy = getArguments().getString(Constants.SPECIE_LIFE_EXPECTANCY);
-        size = getArguments().getString(Constants.SPECIE_SIZE);
-        feeding = getArguments().getString(Constants.SPECIE_FEEDING);
-        gestationPeriod = getArguments().getString(Constants.SPECIE_GESTATION_PERIOD);
-        funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
+           specie = getArguments().getString(Constants.SPECIE);
+           nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
+           order = getArguments().getString(Constants.SPECIE_ORDER);
+           threat = getArguments().getString(Constants.SPECIE_THREAT);
+           stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
+           lifeExpectancy = getArguments().getString(Constants.SPECIE_LIFE_EXPECTANCY);
+           size = getArguments().getString(Constants.SPECIE_SIZE);
+           feeding = getArguments().getString(Constants.SPECIE_FEEDING);
+           gestationPeriod = getArguments().getString(Constants.SPECIE_GESTATION_PERIOD);
+           funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
 
-        if (type.equals(getString(R.string.text_animal))) {
-            name = getArguments().getString(Constants.SPECIE_NAME);
-            age = getArguments().getInt(Constants.SPECIE_AGE);
-            sex = getArguments().getString(Constants.SPECIE_SEX);
-            history = getArguments().getString(Constants.SPECIE_HISTORY);
-        }
+           if (type.equals(getString(R.string.text_animal))) {
+               name = getArguments().getString(Constants.SPECIE_NAME);
+               age = getArguments().getInt(Constants.SPECIE_AGE);
+               sex = getArguments().getString(Constants.SPECIE_SEX);
+               history = getArguments().getString(Constants.SPECIE_HISTORY);
+           }
 
-        setData();
+           setData();
+       }
     }
 
     private void showUser() {
         List<Species> speciesList;
         SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
-        LinearLayout llContainInfo = binding.llContainInfo;
 
         if (singletonSpecies.isEnabled()) {
+            contentEmpty.setVisibility(View.GONE);
+            content.setVisibility(View.VISIBLE);
+
             speciesList = singletonSpecies.getSpeciesList();
 
             type = speciesList.get(Constants.ZERO).getTipoDato();
@@ -120,6 +138,9 @@ public class InfoSpecieFragment extends Fragment {
             }
 
             setData();
+        } else {
+            content.setVisibility(View.GONE);
+            contentEmpty.setVisibility(View.VISIBLE);
         }
     }
 

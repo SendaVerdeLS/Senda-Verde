@@ -69,6 +69,7 @@ public class HomeAdminFragment extends Fragment {
     }
 
     private void init () {
+        // Inicializamos el fab button
         fab = binding.fab;
 
         // Inicializamos el adapter y le damos un layout
@@ -79,8 +80,8 @@ public class HomeAdminFragment extends Fragment {
         // Referenciamos a la base de datos specie
         databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
 
+        // Listamos las especies
         listSpecies();
-
         fab.setOnClickListener(fabListener);
     }
 
