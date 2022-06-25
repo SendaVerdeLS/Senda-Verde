@@ -15,22 +15,34 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:hardwareAccelerated="true"
+        android:extractNativeLibs="true"
         android:theme="@style/Theme.SendaVerde">
         <activity
-            android:name=".DetailSpecieActivity"
-            android:exported="false" />
+            android:name=".ui.admin.home.DetailSpecieActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".ui.admin.home.AddSpeciesActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".ui.admin.profile.UpdatePasswordActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".ui.admin.listadmin.AdminDetailActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".LoadingActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -41,16 +53,20 @@
             android:name=".MainActivityAdmin"
             android:exported="false"
             android:label="@string/app_name"
-            android:theme="@style/Theme.SendaVerde.NoActionBar" /> <!-- Importante al crear un navigation drawer -->
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SendaVerde.NoActionBar"
+            tools:ignore="LockedOrientationActivity" /> <!-- Importante al crear un navigation drawer -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name"
-            android:theme="@style/Theme.SendaVerde.NoActionBar" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SendaVerde.NoActionBar"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name="com.journeyapps.barcodescanner.CaptureActivity"
             android:screenOrientation="fullSensor"
+            android:exported="false"
             tools:replace="screenOrientation" />
     </application>
-
 </manifest>

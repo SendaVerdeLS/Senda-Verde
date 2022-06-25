@@ -1,18 +1,35 @@
 package com.jalgoz.sendaverde.ui.fragments;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBar;
 import androidx.fragment.app.Fragment;
 
+import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.imageview.ShapeableImageView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.ChildEventListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
+import com.jalgoz.sendaverde.LoadingActivity;
+import com.jalgoz.sendaverde.MainActivityAdmin;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.FragmentHomeSpecieBinding;
 import com.jalgoz.sendaverde.models.SingletonSpecies;
@@ -30,10 +47,13 @@ public class HomeSpecieFragment extends Fragment {
     private TextView tvSpecie, tvNameSci, tvStateConservation, tvName, tvFeeding, tvFunFacts,
             tvViews, tvCode, tvEnabled;
     private ShapeableImageView ivSpecie;
+    private RelativeLayout contentEmpty;
+    private LinearLayout content;
     private LinearLayout llOnlyAdmin;
+
+
     private int views;
     private boolean enabled;
-
     private String name, specie, nameSci, feeding, stateConservation, funFacts, type, image, code;
 
     @Override
@@ -49,6 +69,15 @@ public class HomeSpecieFragment extends Fragment {
     }
 
     private void init() {
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser user = auth.getCurrentUser();
+
+        content = binding.content;
+        contentEmpty = binding.contentEmpty;
+
+        contentEmpty.setVisibility(View.GONE);
+        content.setVisibility(View.VISIBLE);
+
         llOnlyAdmin = binding.llOnlyAdmin;
         ivSpecie = binding.ivSpecie;
         tvSpecie = binding.tvSpecie;
@@ -61,37 +90,41 @@ public class HomeSpecieFragment extends Fragment {
         tvStateConservation = binding.tvStateConservation;
         tvFunFacts = binding.tvFunFacts;
 
-        if (getArguments() == null) showUser();
-        else showAdmin();
+        // Si inicio sesión mostramos el contenido de admin
+        if (user != null) showAdmin();
+        else showUser();
     }
 
     private void showAdmin() {
-        llOnlyAdmin.setVisibility(View.VISIBLE);
+        if (getArguments() != null) {
+            llOnlyAdmin.setVisibility(View.VISIBLE);
 
-        assert getArguments() != null;
-        image = getArguments().getString(Constants.SPECIE_IMAGE);
-        nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-        specie = getArguments().getString(Constants.SPECIE);
-        stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
-        feeding = getArguments().getString(Constants.SPECIE_FEEDING);
-        funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
-        views = getArguments().getInt(Constants.SPECIE_VIEWS);
-        code = getArguments().getString(Constants.SPECIE_CODE_QR);
-        enabled = getArguments().getBoolean(Constants.SPECIE_ENABLED);
-        type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+            image = getArguments().getString(Constants.SPECIE_IMAGE);
+            nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
+            specie = getArguments().getString(Constants.SPECIE);
+            stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
+            feeding = getArguments().getString(Constants.SPECIE_FEEDING);
+            funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
+            views = getArguments().getInt(Constants.SPECIE_VIEWS);
+            code = getArguments().getString(Constants.SPECIE_CODE_QR);
+            enabled = getArguments().getBoolean(Constants.SPECIE_ENABLED);
+            type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
 
-        if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
+            if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
 
-        setData();
+            setData();
+        }
     }
 
     private void showUser() {
-        llOnlyAdmin.setVisibility(View.GONE);
-
         List<Species> speciesList;
         SingletonSpecies singletonSpecies = SingletonSpecies.getInstance();
 
+        llOnlyAdmin.setVisibility(View.GONE);
+
         if (singletonSpecies.isEnabled()) {
+            contentEmpty.setVisibility(View.GONE);
+            content.setVisibility(View.VISIBLE);
             speciesList = singletonSpecies.getSpeciesList();
 
             image = speciesList.get(Constants.ZERO).getImagen();
@@ -106,6 +139,9 @@ public class HomeSpecieFragment extends Fragment {
             if (type.equals(getString(R.string.text_animal))) name = speciesList.get(Constants.ZERO).getNombre();
 
             setData();
+        } else {
+            content.setVisibility(View.GONE);
+            contentEmpty.setVisibility(View.VISIBLE);
         }
     }
 

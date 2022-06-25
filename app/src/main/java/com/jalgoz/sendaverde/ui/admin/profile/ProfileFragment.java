@@ -117,7 +117,7 @@ public class ProfileFragment extends Fragment {
 
         btnUpdate = binding.btnUpdate;
         btnUpdatePassword = binding.btnUpdatePassword;
-        btnDelete = binding.btnDelete;
+        //btnDelete = binding.btnDelete;
 
         assert user != null;
         databaseReference.child(user.getUid()).addValueEventListener(new ValueEventListener() {
@@ -161,7 +161,7 @@ public class ProfileFragment extends Fragment {
 
         btnUpdate.setOnClickListener(btnUpdateListener);
         btnUpdatePassword.setOnClickListener(btnUpdatePasswordListener);
-        btnDelete.setOnClickListener(btnDeleteListener);
+        //btnDelete.setOnClickListener(btnDeleteListener);
     }
 
     // Obtenemos los permisos para usar la cámara

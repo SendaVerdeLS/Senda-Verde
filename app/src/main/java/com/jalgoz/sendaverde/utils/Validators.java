@@ -28,7 +28,8 @@ public class Validators {
         return validLenght(editText, maxLenght, minLenght, context);
     }
 
-    public static void textChangeListener(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText, boolean isRequired) {
+    public static void textChangeListener(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText,
+                                          int minLenghtText, boolean isRequired) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -47,7 +48,8 @@ public class Validators {
         });
     }
 
-    public static String validTextCustom(TextInputEditText editText, int maxLenght, int minLenght, boolean isRequired, Context context, boolean haveNumber, boolean haveSpecialC) {
+    public static String validTextCustom(TextInputEditText editText, int maxLenght, int minLenght, boolean isRequired, Context context,
+                                         boolean haveNumber, boolean haveSpecialC) {
         String text = editText.getText().toString().trim();
 
         if (text.isEmpty() && isRequired) {
@@ -65,7 +67,8 @@ public class Validators {
         return validLenght(editText, maxLenght, minLenght, context);
     }
 
-    public static void textChangeListener2(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText, int minLenghtText, boolean isRequired,
+    public static void textChangeListener2(TextInputEditText editText, TextInputLayout inputLayout, Context context, int maxLenghtText,
+                                           int minLenghtText, boolean isRequired,
                                            boolean haveNumber, boolean haveSpecialC) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -205,7 +208,8 @@ public class Validators {
         return null;
     }
 
-    public static void numberTextChangeListener(TextInputLayout inputLayout, TextInputEditText editText, Context context, int max, int min, boolean isRequired) {
+    public static void numberTextChangeListener(TextInputLayout inputLayout, TextInputEditText editText, Context context,
+                                                int max, int min, boolean isRequired) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {

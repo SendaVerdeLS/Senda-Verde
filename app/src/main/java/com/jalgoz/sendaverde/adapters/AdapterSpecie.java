@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.imageview.ShapeableImageView;
-import com.jalgoz.sendaverde.DetailSpecieActivity;
+import com.jalgoz.sendaverde.ui.admin.home.DetailSpecieActivity;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.models.Species;
 import com.jalgoz.sendaverde.ui.admin.home.AddSpeciesActivity;

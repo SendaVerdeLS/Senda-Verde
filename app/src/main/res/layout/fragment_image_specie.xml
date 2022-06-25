@@ -8,11 +8,24 @@
     android:padding="@dimen/padding_normal"
     tools:context=".ui.fragments.ImageSpecieFragment">
 
+    <RelativeLayout
+        android:id="@+id/content_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <include
+            layout="@layout/content_empty"
+            android:layout_height="match_parent"
+            android:layout_width="match_parent"/>
+    </RelativeLayout>
+
    <androidx.constraintlayout.widget.ConstraintLayout
-       android:id="@+id/cl_contain_image"
+       android:id="@+id/content"
        android:layout_width="match_parent"
        android:layout_height="match_parent"
-       android:padding="@dimen/padding_normal">
+       android:visibility="visible"
+       android:padding="@dimen/padding_smaller">
 
        <com.google.android.material.imageview.ShapeableImageView
            android:id="@+id/iv_specie"
@@ -124,5 +137,10 @@
        </LinearLayout>
    </androidx.constraintlayout.widget.ConstraintLayout>
 
-
+    <ImageView
+        android:id="@+id/expanded_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible"
+        android:contentDescription="@string/expanded_image"/>
 </FrameLayout>

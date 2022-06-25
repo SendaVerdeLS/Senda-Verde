@@ -51,6 +51,9 @@ import com.jalgoz.sendaverde.databinding.FragmentAddAdminBinding;
 
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
 import com.jalgoz.sendaverde.models.Admin;
+import com.jalgoz.sendaverde.ui.admin.home.HomeAdminFragment;
+import com.jalgoz.sendaverde.ui.admin.listadmin.ListAdminFragment;
+import com.jalgoz.sendaverde.ui.fragments.HomeSpecieFragment;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 import com.google.android.gms.tasks.*;

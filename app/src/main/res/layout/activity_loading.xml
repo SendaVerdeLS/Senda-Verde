@@ -36,6 +36,4 @@
         app:lottie_fileName="green-loading.json"
         app:lottie_loop="true"
         app:lottie_autoPlay="true"/>
-
-
 </LinearLayout>
