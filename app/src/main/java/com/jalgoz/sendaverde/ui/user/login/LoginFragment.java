@@ -67,8 +67,8 @@ public class LoginFragment extends Fragment {
 
     private final View.OnClickListener btnLoginListener = view -> {
         if (!etEmail.getText().toString().isEmpty() && !etPassword.getText().toString().isEmpty()) {
-            String email = etEmail.getText().toString();
-            String pass = etPassword.getText().toString();
+            String email = etEmail.getText().toString().trim();
+            String pass = etPassword.getText().toString().trim();
 
             login(email, pass);
         } else {

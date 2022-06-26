@@ -9,7 +9,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class Methods {
-
     // Obtener fecha actual
     public static String currentDate () {
         Date date = new Date(); // Obtenemos la fecha actual

@@ -43,13 +43,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:background="@color/surface"
         android:padding="@dimen/padding_normal">
+        
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_small">
 
-        <ImageView
-            android:layout_width="match_parent"
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--<ImageView
+            android:layout_width="141dp"
             android:layout_height="@dimen/height_info_map"
-            android:src="@drawable/info_mapa"
-            android:contentDescription="@string/desc_map"/>
+            android:background="@color/white"
+            android:layout_gravity="center"
+
+            android:contentDescription="@string/desc_map"
+            android:src="@drawable/info_mapa" />-->
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/mb_possitive_button_invalid_form"

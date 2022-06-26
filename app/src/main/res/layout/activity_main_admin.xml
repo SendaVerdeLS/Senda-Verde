@@ -22,5 +22,6 @@
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header_admin"
         app:itemTextAppearance="@style/FontFamilyMonstserratRegular"
+        android:background="@color/background_nav_view"
         app:menu="@menu/activity_admin_drawer"/>
 </androidx.drawerlayout.widget.DrawerLayout>

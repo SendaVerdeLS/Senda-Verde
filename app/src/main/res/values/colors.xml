@@ -10,14 +10,22 @@
 
     <!-- Colores de la aplicación -->
     <color name="primary">#6F8C4A</color>
+    <color name="primary_theme_dark">#533757</color>
     <color name="primary_variant">#B6DA8A</color>
     <color name="primary_dark">#30401B</color>
 
     <color name="secondary">#814A8C</color>
+    <color name="secondary_dark">#485738</color>
     <color name="secondary_variant">#391540</color>
-
+    <color name="secondary_variant_dark">#73885D</color>
+    
+    <color name="background">#F8F8F8</color>
+    <color name="surface">#F3F3F3</color>
     <color name="on_background">#383838</color>
-    <color name="on_surface">#636363</color>
+    <color name="on_surface">#232323</color>
     <color name="item_on_background">#ECECEC</color>
     <color name="black_transparent">#79000000</color>
+
+    <color name="color_info_map_button">#814A8C</color>
+    <color name="background_nav_view">@color/white</color>
 </resources>
