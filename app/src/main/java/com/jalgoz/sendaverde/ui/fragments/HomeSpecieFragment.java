@@ -1,7 +1,13 @@
 package com.jalgoz.sendaverde.ui.fragments;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -13,8 +19,11 @@ import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -48,9 +57,12 @@ public class HomeSpecieFragment extends Fragment {
             tvViews, tvCode, tvEnabled;
     private ShapeableImageView ivSpecie;
     private RelativeLayout contentEmpty;
-    private LinearLayout content;
-    private LinearLayout llOnlyAdmin;
+    private LinearLayout content, llOnlyAdmin, container;
 
+    // Todo: eliminar todo lo relacionado a zoom
+    private ImageView expandedImage;
+    private Animator currentAnimator;
+    private int shortAnimationDuration;
 
     private int views;
     private boolean enabled;
@@ -79,6 +91,7 @@ public class HomeSpecieFragment extends Fragment {
         content.setVisibility(View.VISIBLE);
 
         llOnlyAdmin = binding.llOnlyAdmin;
+
         ivSpecie = binding.ivSpecie;
         tvSpecie = binding.tvSpecie;
         tvNameSci = binding.tvNameSci;
@@ -89,6 +102,16 @@ public class HomeSpecieFragment extends Fragment {
         tvEnabled = binding.tvEnabled;
         tvStateConservation = binding.tvStateConservation;
         tvFunFacts = binding.tvFunFacts;
+
+        // Todo: Eliminar todo lo relacionado al zoom
+        /*expandedImage = binding.expandedImage;
+        container = binding.container;
+
+        ivSpecie.setOnClickListener(view -> {
+            zoomImageFromThumb(ivSpecie, image);
+        });
+
+        shortAnimationDuration = getResources().getInteger(android.R.integer.config_shortAnimTime);*/
 
         // Si inicio sesión mostramos el contenido de admin
         if (user != null) showAdmin();
@@ -172,6 +195,120 @@ public class HomeSpecieFragment extends Fragment {
         } catch (Exception e){
             Picasso.get().load(R.drawable.img).into(ivSpecie);
         }
+    }
+
+    private void zoomImageFromThumb(final View thumbView, String imageUrl) {
+        if (currentAnimator != null) {
+            currentAnimator.cancel();
+        }
+
+        final ImageView expandedImageView = (ImageView) expandedImage;
+        expandedImageView.setImageResource(R.drawable.codigoqr);
+
+        /*try {
+            Picasso.get().load(R.drawable.codigoqr).fit().into(expandedImageView);
+        } catch (Exception e) {
+            Picasso.get().load(R.drawable.codigoqr).fit().into(expandedImageView);
+        }*/
+
+        final Rect startBounds = new Rect();
+        final Rect finalBounds = new Rect();
+        final Point globalOffset = new Point();
+
+        thumbView.getGlobalVisibleRect(startBounds);
+        container.getGlobalVisibleRect(finalBounds, globalOffset);
+        startBounds.offset(-globalOffset.x, -globalOffset.y);
+        finalBounds.offset(-globalOffset.x, -globalOffset.y);
+
+        float startScale;
+        if ((float) finalBounds.width() / finalBounds.height()
+                > (float) startBounds.width() / startBounds.height()) {
+            startScale = (float) startBounds.height() / finalBounds.height();
+            float startWidth = startScale * finalBounds.width();
+            float deltaWidth = (startWidth - startBounds.width()) / 2;
+            startBounds.left -= deltaWidth;
+            startBounds.right += deltaWidth;
+        } else {
+            startScale = (float) startBounds.width() / finalBounds.width();
+            float startHeight = startScale * finalBounds.height();
+            float deltaHeight = (startHeight - startBounds.height()) / 2;
+            startBounds.top -= deltaHeight;
+            startBounds.bottom += deltaHeight;
+        }
+
+        thumbView.setAlpha(0f);
+        expandedImageView.setVisibility(View.VISIBLE);
+
+        expandedImageView.setPivotX(0f);
+        expandedImageView.setPivotY(0f);
+
+        AnimatorSet set = new AnimatorSet();
+        set
+                .play(ObjectAnimator.ofFloat(expandedImageView, View.X,
+                        startBounds.left, finalBounds.left))
+                .with(ObjectAnimator.ofFloat(expandedImageView, View.Y,
+                        startBounds.top, finalBounds.top))
+                .with(ObjectAnimator.ofFloat(expandedImageView, View.SCALE_X,
+                        startScale, 1f))
+                .with(ObjectAnimator.ofFloat(expandedImageView,
+                        View.SCALE_Y, startScale, 1f));
+        set.setDuration(shortAnimationDuration);
+        set.setInterpolator(new DecelerateInterpolator());
+        set.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                currentAnimator = null;
+            }
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                currentAnimator = null;
+            }
+        });
+        set.start();
+        currentAnimator = set;
+
+        final float startScaleFinal = startScale;
+        expandedImageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (currentAnimator != null) {
+                    currentAnimator.cancel();
+                }
+
+                AnimatorSet set = new AnimatorSet();
+                set.play(ObjectAnimator
+                        .ofFloat(expandedImageView, View.X, startBounds.left))
+                        .with(ObjectAnimator
+                                .ofFloat(expandedImageView,
+                                        View.Y,startBounds.top))
+                        .with(ObjectAnimator
+                                .ofFloat(expandedImageView,
+                                        View.SCALE_X, startScaleFinal))
+                        .with(ObjectAnimator
+                                .ofFloat(expandedImageView,
+                                        View.SCALE_Y, startScaleFinal));
+                set.setDuration(shortAnimationDuration);
+                set.setInterpolator(new DecelerateInterpolator());
+                set.addListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        thumbView.setAlpha(1f);
+                        expandedImageView.setVisibility(View.GONE);
+                        currentAnimator = null;
+                    }
+
+                    @Override
+                    public void onAnimationCancel(Animator animation) {
+                        thumbView.setAlpha(1f);
+                        expandedImageView.setVisibility(View.GONE);
+                        currentAnimator = null;
+                    }
+                });
+                set.start();
+                currentAnimator = set;
+            }
+        });
     }
 
     @Override

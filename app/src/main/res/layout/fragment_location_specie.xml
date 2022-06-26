@@ -4,13 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/padding_normal"
+    android:id="@+id/fl_location"
     tools:context=".ui.fragments.LocationSpecieFragment">
 
     <RelativeLayout
         android:id="@+id/content_empty"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:padding="@dimen/padding_normal"
         android:visibility="gone">
 
         <include
@@ -23,7 +24,7 @@
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingVertical="@dimen/padding_small"
+        android:padding="@dimen/padding_normal"
         android:orientation="vertical">
 
         <TextView
@@ -31,15 +32,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/text_location"
+            android:textColor="@color/on_background"
+            android:layout_marginTop="@dimen/margin_small"
             android:minLines="2"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/margin_small"
             android:layout_marginTop="@dimen/margin_normal">
 
             <ImageView
-                android:id="@+id/img_map"
+                android:id="@+id/iv_map"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/margin_small"
@@ -53,10 +57,18 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:srcCompat="@drawable/ic_question_mark"
+                app:backgroundTint="@color/color_info_map_button"
                 android:layout_marginBottom="@dimen/margin_normal"
                 android:layout_marginEnd="@dimen/margin_small"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/expanded_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible"
+        android:scaleType="fitXY"
+        android:contentDescription="@string/expanded_image"/>
 </FrameLayout>

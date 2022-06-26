@@ -11,11 +11,11 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/height_bottom_navigation_view"
         android:layout_alignParentBottom="true"
-        android:background="?android:attr/windowBackground"
+        android:background="@color/surface"
         app:itemIconTint="@color/nav_btn_color"
-        app:labelVisibilityMode="labeled"
         app:itemTextColor="@color/nav_btn_color"
-        app:menu="@menu/navigation_button"/>
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/navigation_button" />
 
     <FrameLayout
         android:id="@+id/fl_contain_detail"

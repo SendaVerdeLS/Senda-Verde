@@ -5,13 +5,13 @@
     android:layout_height="match_parent"
     android:id="@+id/fl_image"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:padding="@dimen/padding_normal"
     tools:context=".ui.fragments.ImageSpecieFragment">
 
     <RelativeLayout
         android:id="@+id/content_empty"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:padding="@dimen/padding_normal"
         android:visibility="gone">
 
         <include
@@ -25,7 +25,7 @@
        android:layout_width="match_parent"
        android:layout_height="match_parent"
        android:visibility="visible"
-       android:padding="@dimen/padding_smaller">
+       android:padding="@dimen/padding_normal">
 
        <com.google.android.material.imageview.ShapeableImageView
            android:id="@+id/iv_specie"

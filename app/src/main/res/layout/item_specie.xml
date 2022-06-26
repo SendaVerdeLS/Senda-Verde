@@ -10,7 +10,7 @@
 
     android:foreground="?android:attr/selectableItemBackground"
     app:cardElevation="@dimen/card_elevation"
-    app:cardBackgroundColor="@color/item_on_background">
+    app:cardBackgroundColor="@color/surface">
 
     <LinearLayout
         android:layout_width="match_parent"
