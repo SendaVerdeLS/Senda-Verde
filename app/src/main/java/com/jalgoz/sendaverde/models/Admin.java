@@ -1,17 +1,6 @@
 package com.jalgoz.sendaverde.models;
 
 public class Admin {
-    /*private String date;
-    private String email;
-    private String lastName;
-    private int level;
-    private String name;
-    private String pass;
-    private int phone;
-    private String photo;
-    private String role;
-    private String UID;*/
-
     private String nombre;
     private String apellido;
     private String email;

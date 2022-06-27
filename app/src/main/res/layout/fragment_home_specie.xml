@@ -55,8 +55,8 @@
                         android:id="@+id/iv_specie"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/image_height_info_specie"
-                        android:padding="@dimen/stroke_width_small"
-                        app:strokeWidth="@dimen/stroke_width_image"
+                        android:padding="@dimen/line_thin"
+                        app:strokeWidth="@dimen/line_normal"
                         app:strokeColor="@color/white"
                         android:src="@drawable/img"
                         app:shapeAppearanceOverlay="@style/Circular"/>
@@ -104,7 +104,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/height_view_big"
+                android:layout_height="@dimen/line_wide"
                 android:background="@color/secondary"/>
 
             <LinearLayout
@@ -127,7 +127,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_smaller"
-                    android:lineHeight="@dimen/line_height_19"
+                    android:lineHeight="@dimen/line_height_small"
                     android:text="@string/text_state_conservation"
                     android:textColor="@color/on_surface"
                     android:textSize="@dimen/size_text_body_2"
@@ -146,7 +146,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_smaller"
-                    android:lineHeight="@dimen/line_height_19"
+                    android:lineHeight="@dimen/line_height_small"
                     android:text="@string/message_delete"
                     android:textColor="@color/on_surface"
                     android:textSize="@dimen/size_text_body_2"
@@ -165,7 +165,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_smaller"
-                    android:lineHeight="@dimen/line_height_19"
+                    android:lineHeight="@dimen/line_height_small"
                     android:text="@string/message_delete"
                     android:textColor="@color/on_surface"
                     android:textSize="@dimen/size_text_body_2"
@@ -177,7 +177,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_big"
                     android:textAlignment="center"
-                    android:text="@string/text_times_visited"/>
+                    android:text="@string/times_visited"/>
 
                 <LinearLayout
                     android:id="@+id/ll_only_admin"
@@ -199,7 +199,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/margin_smaller"
-                        android:lineHeight="@dimen/line_height_19"
+                        android:lineHeight="@dimen/line_height_small"
                         android:textAlignment="center"
                         android:text="@string/text_code"
                         android:textColor="@color/on_surface"
@@ -220,7 +220,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/margin_smaller"
-                        android:lineHeight="@dimen/line_height_19"
+                        android:lineHeight="@dimen/line_height_small"
                         android:textAlignment="center"
                         android:text="@string/si"
                         android:textColor="@color/on_surface"

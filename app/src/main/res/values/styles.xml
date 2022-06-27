@@ -24,19 +24,19 @@
         <item name="fontFamily">@font/montserrat_semibold</item>
     </style>
 
-    <style name="title">
+    <style name="Title">
         <item name="fontFamily">@font/montserrat_regular</item>
         <item name="android:textSize">@dimen/size_text_title_2</item>
         <item name="android:textColor">@color/black</item>
     </style>
 
-    <style name="titleBold">
+    <style name="TitleBold">
         <item name="fontFamily">@font/montserrat_semibold</item>
         <item name="android:textSize">@dimen/size_text_title_2</item>
         <item name="android:textColor">@color/black</item>
     </style>
 
-    <style name="subtitle">
+    <style name="Subtitle">
         <item name="fontFamily">@font/montserrat_regular</item>
         <item name="android:textSize">@dimen/size_text_subtitle</item>
     </style>

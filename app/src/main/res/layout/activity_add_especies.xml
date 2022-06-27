@@ -38,11 +38,11 @@
             android:layout_height="wrap_content"
             android:textAlignment="center"
             android:layout_marginTop="@dimen/margin_smaller"
-            android:text="@string/text_select_image_gallery_or_camera"/>
+            android:text="@string/select_image_gallery_or_camera"/>
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="@dimen/height_view"
+            android:layout_height="@dimen/line_normal"
             android:layout_marginTop="@dimen/margin_big"
             android:layout_marginBottom="@dimen/margin_small"
             android:background="@color/on_surface"/>

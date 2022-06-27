@@ -1,11 +1,13 @@
 <resources>
+    <!-- Aplicación -->
     <string name="app_name">Senda Verde Guía</string>
-    <string name="navigation_drawer_open">Abrir cajón de navegación</string>
-    <string name="navigation_drawer_close">Cerrar cajón de navegación</string>
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Cabeza de navegación</string>
     <string name="action_settings">Ajustes</string>
+    <string name="location_lsv">Carretera Yungas, Yolosa, Bolivia</string>
+    <string name="phone_lsv">(+591) 74722825</string>
+    <string name="name_test">Nombre completo</string>
+    <string name="email_test">\email@email.com</string>
+    <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
 
     <!-- Menú usuario y administrador -->
     <string name="menu_home">Inicio</string>
@@ -22,20 +24,21 @@
     <string name="menu_add_admin">Añadir administrador</string>
     <string name="menu_list_admin">Listar administrador</string>
     <string name="menu_logout">Cerrar sesión</string>
+    <string name="menu_image">Imagen</string>
 
     <!-- Iniciar sesión -->
     <string name="text_email">Email</string>
     <string name="text_password">Contraseña</string>
     <string name="text_login">Iniciar Sesión</string>
+    <string name="successful_logout">Se cerró sesión exitosamente !</string>
+    <string name="logging_in">Iniciando sesión, espero por favor</string>
 
     <!-- Descripciones texto -->
     <string name="desc_login_image">Inicio de sesión</string>
     <string name="desc_logo">Logo Senda Verde</string>
     <string name="desc_image">Imagen</string>
-
-    <!-- Textos personalizados -->
-    <string name="text_ubicacion_lsv">Carretera Yungas, Yolosa, Bolivia</string>
-    <string name="text_telefono_lsv">(+591) 74722825</string>
+    <string name="desc_icon">icono</string>
+    <string name="desc_map">Descripción del mapa</string>
 
     <!-- Validaciones -->
     <string name="invalid_email">Email invalido</string>
@@ -49,44 +52,67 @@
     <string name="phone_number">Debe tener 8 dígitos (730-97-387)</string>
     <string name="min">Mínimo</string>
     <string name="verify_form">Verificar datos</string>
+    <string name="value_min">El valor no debe ser menor a</string>
+    <string name="value_max">El valor no debe ser mayor a</string>
+    <string name="please_check_out_data">Por favor, verifique que todos los datos sean correctos</string>
+    <string name="fill_fields">Llené todos los campos</string>
 
-    <!-- Registro administrador -->
+    <!-- Administrador -->
     <string name="text_date">Fecha</string>
-    <string name="text_select_image_gallery">Seleccione una imagen de galería</string>
+    <string name="select_image_gallery">Seleccione una imagen de galería</string>
     <string name="text_name">Nombre</string>
     <string name="text_last_name">Apellidos</string>
     <string name="text_phone">Celular</string>
     <string name="text_role">Oficio</string>
     <string name="text_add_admin">Registrar Administrador</string>
     <string name="text_create">Creado</string>
+    <string name="level_admin">Nivel de administrador</string>
     <string name="wrong_email_or_password">Incorrecto email o contraseña</string>
     <string name="enrolling_admin">Registrando administrador</string>
+    <string name="admin">Administrador</string>
+    <string name="super_admin">Super Administrador</string>
+    <string name="info_admin">Info del administrador</string>
+    <string name="successful_deleted">Usuario eliminado exitosamente</string>
+    <string name="admin_updated">Administrador actualizado</string>
+    <string name="question_delete">Desea eliminar su cuenta?</string>
+    <string name="message_delete">Si elimina su cuenta se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
+
+    <!-- General -->
+    <string name="hello_blank_fragment">Hola desde fragmento</string>
+    <string name="ok">OK</string>
+    <string name="welcome">Bienvenido</string>
+    <string name="dialog_tag">Diálogo</string>
+    <string name="dont_have">No tiene</string>
+    <string name="game_view_content_description">RA</string>
+    <string name="expanded_image">Imagen expandible</string>
+    <string name="text_info">Información</string>
+    <string name="detail_specie">Detalles especie</string>
+    <string name="no">No</string>
+    <string name="si">Si</string>
+    <string name="temporal_image">Imagen temporal</string>
+    <string name="temporal_description">Descripción temporal</string>
+
+    <!-- Informativas -->
+    <string name="wait_please">Espere por favor</string>
     <string name="enroll_successful">Registro exitoso !!</string>
+    <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
     <string name="choose_image">Elige una imagen</string>
     <string name="open_gallery">Abrir galeria</string>
     <string name="try_again">Volver a intentar</string>
     <string name="error_upload_image">No se pudo subir la imagen</string>
-
-    <!-- General -->
-    <string name="hello_blank_fragment">Hola desde fragmento</string>
-    <string name="name_test">Nombre completo</string>
-    <string name="email_test">\email@email.com</string>
-    <string name="app_name_loading">Guía móvil para el recorrido de la Senda Verde</string>
-    <string name="ok">OK</string>
-    <string name="something_wrong_try_again">Algo salio mal, vuelva a intentar</string>
-    <string name="logging_in">Iniciando sesión, espero por favor</string>
-    <string name="welcome">Bienvenido</string>
+    <string name="image_selectable">Imagen seleccionable</string>
+    <string name="select_image_gallery_or_camera">Seleccione una imagen de galería o cámara</string>
+    <string name="uploading_info">Subiendo información a la base de datos!</string>
+    <string name="info_upload_successful">Información subida exitosamente!</string>
+    <string name="without_information">Sin información</string>
+    <string name="times_visited">veces visitado</string>
+    <string name="close">Cerrar</string>
     <string name="error">Error</string>
-    <string name="dialog_tag">Diálogo</string>
-    <string name="successful_logout">Se cerró sesión exitosamente !</string>
-    <string name="fill_fields">Llené todos los campos</string>
+    <string name="text_updating">Actualizando</string>
     <string name="selected_anything">No selecciono nada</string>
-    <string name="wait_please">Espere por favor</string>
     <string name="without_phone">Sin telefono</string>
-    <string name="info_admin">Info del administrador</string>
-    <string name="dont_have">No tiene</string>
-    <string name="dots">:</string>
-    <string name="game_view_content_description">RA</string>
+    <string name="permission_denied">Permiso denegado</string>
+    <string name="image_updated">Imagen actualizada correctamente</string>
 
     <!-- Actualizar perfil -->
     <string name="change_image">Si desea cambie de imagen</string>
@@ -95,28 +121,16 @@
     <string name="text_camera">Cámara</string>
     <string name="text_gallery">Galeria</string>
     <string name="delete">Eliminar</string>
-    <string name="update">Actualizar</string>
 
     <!-- Buscar -->
     <string name="search">Buscar</string>
 
-    <string name="permission_denied">Permiso denegado</string>
-    <string name="temporal_image">Imagen temporal</string>
-    <string name="temporal_description">Descripción temporal</string>
-    <string name="cancel_user">Cancelado por el usuario</string>
-    <string name="text_updating">Actualizando</string>
-    <string name="image_updated">Imagen actualizada correctamente</string>
+    <!-- Actualizar contraseña -->
     <string name="current_password">Contraseña actual</string>
     <string name="new_password">Nueva contraseña</string>
     <string name="current_password_wrong">No coincide con la actual contraseña</string>
     <string name="new_password_equal_old_one">La nueva contraseña no debe ser igual a la actual</string>
     <string name="successful_updated">Actualización exitosa</string>
-    <string name="no">No</string>
-    <string name="si">Si</string>
-    <string name="message_delete">Si elimina su cuenta se borrará todos los datos de manera permanente sin opción para recuperarlos</string>
-    <string name="question_delete">Desea eliminar su cuenta?</string>
-    <string name="successful_deleted">Usuario eliminado exitosamente</string>
-    <string name="admin_updated">Administrador actualizado</string>
 
     <!-- Agregar especio o animal -->
     <string name="add_species">Agregar especie</string>
@@ -137,49 +151,40 @@
     <string name="text_life_expectancy">Expectatica de vida</string>
     <string name="text_add_animal">Registrar animal</string>
     <string name="text_add_specie">Registrar especie</string>
-    <string name="image_selectable">Imagen seleccionable</string>
-    <string name="enabled_to_way">Habilitado para el recorrido? (No/Si)</string>
-    <string name="enabled_to_way_w">Habilitado para el recorrido?</string>
-    <string name="value_min">El valor no debe ser menor a</string>
-    <string name="value_max">El valor no debe ser mayor a</string>
-    <string name="please_check_out_data">Por favor, verifique que todos los datos sean correctos</string>
-    <string name="please_upload_image">Por favor, eliga una imagen</string>
-    <string name="text_select_image_gallery_or_camera">Seleccione una imagen de galería o cámara</string>
-    <string name="level_admin">Nivel de administrador</string>
-    <string name="admin">Administrador</string>
-    <string name="super_admin">Super Administrador</string>
-    <string name="uploading_info">Subiendo información a la base de datos!</string>
-    <string name="text_info">Información</string>
-    <string name="info_upload_successful">Información subidad exitosamente!</string>
-    <string name="text_views">Vistas</string>
-    <string name="scan_qr">Escanear código QR</string>
-    <string name="text_empty">Vacio</string>
-    <string name="code_qr_wrong">Código QR erróneo !</string>
-    <string name="text_sex">Sexo</string>
-    <string name="text_order">Orden alimenticio</string>
-    <string name="text_location">Ubicación</string>
     <string name="text_male">Macho</string>
     <string name="text_female">Hembra</string>
     <string name="text_carnivorous">Carnívoro</string>
     <string name="text_herbivorous">Herbívoro</string>
     <string name="text_omnivore">Omnívoro</string>
     <string name="text_folivores">Folívoro</string>
+    <string name="enabled_to_way">Habilitado para el recorrido? (No/Si)</string>
+    <string name="enabled_to_way_w">Habilitado para el recorrido?</string>
+    <string name="text_views">Vistas</string>
+    <string name="text_location">Ubicación</string>
     <string name="specie_updated">Especie actualizado</string>
-    <string name="title_activity_info_specie">InfoSpecieActivity</string>
-    <string name="title_home">Home</string>
-    <string name="title_dashboard">Dashboard</string>
-    <string name="title_notifications">Notifications</string>
-    <string name="detail_specie">Detalles especie</string>
-    <string name="menu_image">Imagen</string>
     <string name="text_years">Años</string>
-    <string name="without_information">Sin información</string>
-    <string name="text_times_visited">veces visitado</string>
+    <string name="text_sex">Sexo</string>
+    <string name="text_order">Orden alimenticio</string>
+
+    <!-- QR -->
+    <string name="scan_qr">Escanear código QR</string>
+    <string name="code_qr_wrong">Código QR erróneo !</string>
+    <string name="cancel_user">Cancelado por el usuario</string>
     <string name="please_scan_code_qr">Por favor escanear el código QR, en el recorrido de La Senda Verde</string>
-    <string name="expanded_image">imagen expandible</string>
+
+    <!-- AR -->
     <string name="description_module_ar">Image módulo realidad aumentada</string>
     <string name="module_ar">Módulo de realidad aumentada</string>
-    <string name="desc_map">Descripción del mapa</string>
-    <string name="close">Cerrar</string>
+
+    <!-- Mapa ubicaciones -->
     <string name="your_location_is">Usted se encuentra en el área</string>
     <string name="habitat_of">. Habitat de los</string>
+    <string name="text_entry">Entrada</string>
+    <string name="text_river">Río</string>
+    <string name="text_route">Ruta del recorrido</string>
+    <string name="text_habitat">Habitat de los animales</string>
+    <string name="text_vet">Veterinaria</string>
+    <string name="text_hut">Cabañas turísticas</string>
+    <string name="text_diner">Comedor</string>
+    <string name="text_toilet">Baños</string>
 </resources>

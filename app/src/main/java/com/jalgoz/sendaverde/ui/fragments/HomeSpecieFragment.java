@@ -175,7 +175,7 @@ public class HomeSpecieFragment extends Fragment {
         tvStateConservation.setText(stateConservation);
         tvFeeding.setText(feeding);
         tvFunFacts.setText(funFacts);
-        tvViews.setText(views + " " + getString(R.string.text_times_visited));
+        tvViews.setText(views + " " + getString(R.string.times_visited));
 
         if (getArguments() != null) {
             tvCode.setText(code);

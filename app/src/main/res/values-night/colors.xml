@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colores de prueba -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -20,9 +21,16 @@
     <color name="on_background">#EBEBEB</color>
     <color name="on_surface">#DFDFDF</color>
 
-    <color name="item_on_background">@color/surface</color>
     <color name="black_transparent">#79000000</color>
 
     <color name="color_info_map_button">#814A8C</color>
     <color name="background_nav_view">@color/black</color>
+
+    <!-- Mapa colores -->
+    <color name="water">#00B4F0</color>
+    <color name="route">#9B9B9B</color>
+    <color name="habitat">#B60717</color>
+    <color name="vet">#B3A2C8</color>
+    <color name="diner">#FFEC00</color>
+    <color name="hut">#FAC9A5</color>
 </resources>

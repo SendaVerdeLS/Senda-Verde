@@ -1,23 +1,17 @@
 <resources>
     <!-- Default screen margins, per the Android Design guidelines. -->
-    <dimen name="activity_horizontal_margin">16dp</dimen>
-    <dimen name="activity_vertical_margin">16dp</dimen>
-    <dimen name="nav_header_vertical_spacing">8dp</dimen>
     <dimen name="nav_header_height">180dp</dimen>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="size_logo_nd">80dp</dimen>
+    <dimen name="size_logo">80dp</dimen>
     <dimen name="size_10">10dp</dimen>
     <dimen name="size_16">16dp</dimen>
     <dimen name="size_20">20dp</dimen>
     <dimen name="size_50">50dp</dimen>
-    <dimen name="elevation_big">8dp</dimen>
-    <dimen name="size_image_login">95dp</dimen>
-    <dimen name="card_login_width">290dp</dimen>
-    <dimen name="card_login_height">410dp</dimen>
-    <dimen name="size_logo_loading">200dp</dimen>
-    <dimen name="size_animation_loading">100dp</dimen>
 
-    <!-- Text size and line height -->
+    <!-- Elevaciones -->
+    <dimen name="elevation_big">8dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+
+    <!-- Tamaño de texto y line height -->
     <dimen name="text_size_toolbar">18sp</dimen>
     <dimen name="text_size_title_loading">20sp</dimen>
     <dimen name="size_text_title_1">24sp</dimen>
@@ -28,36 +22,61 @@
     <dimen name="size_text_body_3">12sp</dimen>
     <dimen name="text_size_header_nd">12sp</dimen>
     <dimen name="line_height">32dp</dimen>
+    <dimen name="line_height_small">19dp</dimen>
 
-    <!-- Padding -->
+    <!-- Rellenos -->
     <dimen name="padding_smaller">4dp</dimen>
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_normal">16dp</dimen>
     <dimen name="padding_big">24dp</dimen>
     <dimen name="padding_huge">36dp</dimen>
 
-    <!-- Margin -->
+    <!-- Margenes -->
     <dimen name="margin_smaller">4dp</dimen>
     <dimen name="margin_small">8dp</dimen>
     <dimen name="margin_normal">16dp</dimen>
     <dimen name="margin_big">24dp</dimen>
     <dimen name="margin_huge">36dp</dimen>
+
+    <!-- items (cards) -->
     <dimen name="image_size_item">100dp</dimen>
-    <dimen name="card_elevation">4dp</dimen>
-    <dimen name="stroke_width_small">1dp</dimen>
+    <dimen name="height_image_specie">300dp</dimen>
+    <dimen name="height_image_card_specie">210dp</dimen>
+
+    <!-- Anchos, altos y demás -->
     <dimen name="max_width_tv_detail_admin">220dp</dimen>
     <dimen name="width_image_specie">250dp</dimen>
-    <dimen name="height_image_specie">300dp</dimen>
-    <dimen name="height_view">2dp</dimen>
-    <dimen name="height_view_big">3dp</dimen>
-    <dimen name="height_image_card_specie">210dp</dimen>
     <dimen name="height_bottom_navigation_view">56dp</dimen>
-    <dimen name="line_height_19">19dp</dimen>
     <dimen name="max_label_width">90dp</dimen>
     <dimen name="max_text_info_width">180dp</dimen>
     <dimen name="image_height_info_specie">150dp</dimen>
-    <dimen name="stroke_width_image">2dp</dimen>
+    <dimen name="guideline_space_begin">88dp</dimen>
+
+    <!-- Linea -->
+    <dimen name="line_thin">1dp</dimen>
+    <dimen name="line_normal">2dp</dimen>
+    <dimen name="line_wide">3dp</dimen>
+
+    <!-- Esquinas -->
+    <dimen name="corner_smaller">2dp</dimen>
+    <dimen name="corner_small">6dp</dimen>
+    <dimen name="corner_normal">10dp</dimen>
+    <dimen name="corner_big">14dp</dimen>
+    <dimen name="corner_bigger">18dp</dimen>
+    <dimen name="corner_huge">25dp</dimen>
+    <dimen name="width_desc_map">50dp</dimen>
+    <dimen name="height_half_desc_map">25dp</dimen>
+
+    <!-- Pantalla de carga -->
+    <dimen name="size_image_login">95dp</dimen>
+    <dimen name="size_logo_loading">200dp</dimen>
+    <dimen name="size_animation_loading">100dp</dimen>
+
+    <!-- Pantalla de login -->
+    <dimen name="card_login_height">410dp</dimen>
+    <dimen name="card_login_width">290dp</dimen>
+
+    <!-- Imagen qr -->
     <dimen name="height_image_scan_code_qr">280dp</dimen>
     <dimen name="width_image_scan_code_qr">280dp</dimen>
-    <dimen name="height_info_map">280dp</dimen>
 </resources>

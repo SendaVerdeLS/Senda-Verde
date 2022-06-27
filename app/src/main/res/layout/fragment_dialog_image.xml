@@ -36,6 +36,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/desc_icon"
             app:tint="@color/white" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -49,19 +50,178 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:padding="@dimen/padding_small">
 
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintGuide_percent="0.35"
+                app:layout_constraintTop_toTopOf="parent" />
 
+            <ImageView
+                android:id="@+id/iv_entry"
+                android:contentDescription="@string/desc_map"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:src="@drawable/entrada"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/v_water"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_water"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/iv_entry" />
+
+            <View
+                android:id="@+id/v_route"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_route"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_water" />
+
+            <View
+                android:id="@+id/v_habitat"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_habitat"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_route" />
+
+            <View
+                android:id="@+id/v_vet"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_vet"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_habitat" />
+
+            <View
+                android:id="@+id/v_hut"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_hut"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_vet" />
+
+            <View
+                android:id="@+id/v_diner"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_diner"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_hut" />
+
+            <View
+                android:id="@+id/v_toilet"
+                android:layout_width="@dimen/width_desc_map"
+                android:layout_height="@dimen/height_half_desc_map"
+                android:background="@drawable/map_toilet"
+                android:layout_marginTop="@dimen/margin_small"
+                app:layout_constraintEnd_toStartOf="@+id/guideline"
+                app:layout_constraintTop_toBottomOf="@id/v_diner" />
+
+            <TextView
+                android:id="@+id/tv_entry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_entry"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_entry"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/iv_entry"
+                android:textColor="@color/on_background"/>
+
+            <TextView
+                android:id="@+id/tv_river"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_river"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_water"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_water" />
+
+            <TextView
+                android:id="@+id/tv_route"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_route"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_route"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_route" />
+
+            <TextView
+                android:id="@+id/tv_habitat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_habitat"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_habitat"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_habitat" />
+
+            <TextView
+                android:id="@+id/tv_vet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_vet"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_vet"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_vet" />
+
+            <TextView
+                android:id="@+id/tv_hut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_hut"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_hut"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_hut" />
+
+            <TextView
+                android:id="@+id/tv_diner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_diner"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_diner"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_diner" />
+
+            <TextView
+                android:id="@+id/tv_toilet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_small"
+                android:text="@string/text_toilet"
+                android:textColor="@color/on_background"
+                app:layout_constraintBottom_toBottomOf="@+id/v_toilet"
+                app:layout_constraintStart_toEndOf="@+id/iv_entry"
+                app:layout_constraintTop_toTopOf="@+id/v_toilet" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!--<ImageView
-            android:layout_width="141dp"
-            android:layout_height="@dimen/height_info_map"
-            android:background="@color/white"
-            android:layout_gravity="center"
-
-            android:contentDescription="@string/desc_map"
-            android:src="@drawable/info_mapa" />-->
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/mb_possitive_button_invalid_form"

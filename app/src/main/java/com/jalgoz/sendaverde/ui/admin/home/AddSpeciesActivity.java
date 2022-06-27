@@ -284,7 +284,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
                 progressDialog.dismiss();
             });
         } else {
-            DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_upload_image), this);
+            DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.choose_image), this);
             dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
         }
     }
@@ -564,7 +564,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
         String type = isSpecie ? getString(R.string.text_specie) : getString(R.string.text_animal);
         String dateCreation = tvDate.getText().toString().trim();
 
-        String ID = getString(R.string.text_info) + " " +codeNro;
+        String ID = getString(R.string.text_info) + " " + codeNro;
         String codeQR = etCode.getText().toString().trim();
 
         return new Species(ID, codeQR, name, specie, nameSci, size, feeding, gestationPeriod, threat, stateConservation,

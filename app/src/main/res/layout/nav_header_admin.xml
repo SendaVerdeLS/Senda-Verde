@@ -11,8 +11,8 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/iv_user_photo"
-        android:layout_width="@dimen/size_logo_nd"
-        android:layout_height="@dimen/size_logo_nd"
+        android:layout_width="@dimen/size_logo"
+        android:layout_height="@dimen/size_logo"
         android:contentDescription="@string/nav_header_desc"
         android:layout_marginTop="@dimen/size_20"
         app:shapeAppearanceOverlay="@style/Circular"

@@ -110,7 +110,7 @@ public class AdapterSpecie extends RecyclerView.Adapter<AdapterSpecie.MyHolder> 
         });
 
         holder.itemView.setOnLongClickListener(view -> {
-            String[] options = {context.getString(R.string.update)};
+            String[] options = {context.getString(R.string.text_update)};
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
             builder.setItems(options, (dialogInterface, i) -> {
                 if (i == 0) {
