@@ -4,6 +4,6 @@
     android:layout_height="match_parent"
     android:padding="@dimen/padding_normal"
     android:textSize="@dimen/size_text_body_1"
-    android:textColor="@color/black"
+    android:textColor="@color/on_surface"
     android:text="@string/admin"/>
 

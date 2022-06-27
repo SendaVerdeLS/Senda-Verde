@@ -174,7 +174,7 @@
                 android:id="@+id/til_order"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/AutoCompleteText"
                 android:layout_marginTop="@dimen/margin_small"
                 android:orientation="horizontal"
                 android:hint="@string/text_order">
@@ -185,7 +185,8 @@
                     android:layout_height="wrap_content"
                     android:text="@string/text_carnivorous"
                     android:paddingStart="@dimen/padding_normal"
-                    android:inputType="none"/>
+                    android:inputType="none"
+                    tools:ignore="RtlSymmetry" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -266,7 +267,7 @@
                 android:id="@+id/til_sex"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/AutoCompleteText"
                 android:layout_marginTop="@dimen/margin_small"
                 android:orientation="horizontal"
                 android:hint="@string/text_sex">

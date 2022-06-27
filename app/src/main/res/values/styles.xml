@@ -46,6 +46,10 @@
         <item name="android:textSize">@dimen/text_size_toolbar</item>
     </style>
 
+    <style name="AutoCompleteText" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu" >
+        <item name="boxBackgroundColor">@color/surface</item>
+    </style>
+
     <style name="StyleTextInputLayoutWhite" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

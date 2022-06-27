@@ -50,7 +50,7 @@
                 android:id="@+id/til_level"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/AutoCompleteText"
                 android:orientation="horizontal"
                 android:hint="@string/level_admin">
 
