@@ -1,6 +1,7 @@
 package com.jalgoz.sendaverde;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -169,6 +170,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void shareApp() {
-        Toast.makeText(MainActivity.this, "Compartir", Toast.LENGTH_SHORT).show();
+        try {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_SUBJECT, getResources().getString(R.string.app_name));
+
+            String message = getString(R.string.share_message) + "\n" + getString(R.string.link_app);
+            intent.putExtra(Intent.EXTRA_TEXT, message);
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(MainActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 }

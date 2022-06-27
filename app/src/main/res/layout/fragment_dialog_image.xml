@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:src="@drawable/ic_question_mark"
+            android:src="@drawable/ic_map_32"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -67,72 +67,88 @@
                 android:contentDescription="@string/desc_map"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:src="@drawable/entrada"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_water"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_water"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/iv_entry" />
+                app:layout_constraintTop_toBottomOf="@id/iv_entry"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_route"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_route"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_water" />
+                app:layout_constraintTop_toBottomOf="@id/v_water"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_habitat"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_habitat"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_route" />
+                app:layout_constraintTop_toBottomOf="@id/v_route"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_vet"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_vet"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_habitat" />
+                app:layout_constraintTop_toBottomOf="@id/v_habitat"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_hut"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_hut"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_vet" />
+                app:layout_constraintTop_toBottomOf="@id/v_vet"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_diner"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_diner"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_hut" />
+                app:layout_constraintTop_toBottomOf="@id/v_hut"
+                tools:targetApi="q" />
 
             <View
                 android:id="@+id/v_toilet"
                 android:layout_width="@dimen/width_desc_map"
                 android:layout_height="@dimen/height_half_desc_map"
+                android:forceDarkAllowed="false"
                 android:background="@drawable/map_toilet"
                 android:layout_marginTop="@dimen/margin_small"
                 app:layout_constraintEnd_toStartOf="@+id/guideline"
-                app:layout_constraintTop_toBottomOf="@id/v_diner" />
+                app:layout_constraintTop_toBottomOf="@id/v_diner"
+                tools:targetApi="q" />
 
             <TextView
                 android:id="@+id/tv_entry"
@@ -229,7 +245,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/montserrat_semibold"
-            android:layout_marginTop="@dimen/margin_big"
+            android:layout_marginTop="@dimen/margin_normal"
             android:text="@string/close"/>
     </LinearLayout>
 </LinearLayout>

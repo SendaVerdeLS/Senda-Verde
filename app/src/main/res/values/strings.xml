@@ -188,5 +188,7 @@
     <string name="text_diner">Comedor</string>
     <string name="text_toilet">Baños</string>
 
-    <!-- -->
+    <!-- Compartir -->
+    <string name="share_message">Holaaaa 👋, te invito que descargues la aplicación \"Senda Verde Guía\" 📱  para los recorridos en el refugio. 😁</string>
+    <string name="link_app">https://github.com/SendaVerdeLS/Senda-Verde</string>
 </resources>

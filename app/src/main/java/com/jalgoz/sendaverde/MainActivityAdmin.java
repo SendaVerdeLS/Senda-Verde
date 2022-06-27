@@ -135,7 +135,17 @@ public class MainActivityAdmin extends AppCompatActivity  {
     }
 
     private void shareApp() {
-        Toast.makeText(MainActivityAdmin.this, "Compartir", Toast.LENGTH_SHORT).show();
+        try {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_SUBJECT, getResources().getString(R.string.app_name));
+
+            String message = getString(R.string.share_message) + "\n" + getString(R.string.link_app);
+            intent.putExtra(Intent.EXTRA_TEXT, message);
+            startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(MainActivityAdmin.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void sendActivityMain() {

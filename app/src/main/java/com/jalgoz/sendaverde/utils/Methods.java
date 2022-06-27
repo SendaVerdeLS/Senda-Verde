@@ -2,8 +2,13 @@ package com.jalgoz.sendaverde.utils;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.webkit.MimeTypeMap;
+import android.widget.Toast;
+
+import com.jalgoz.sendaverde.MainActivity;
+import com.jalgoz.sendaverde.R;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
