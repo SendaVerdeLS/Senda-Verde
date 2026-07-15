@@ -45,6 +45,7 @@ import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.ActivityAddEspeciesBinding;
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
 import com.jalgoz.sendaverde.models.Species;
+import com.jalgoz.sendaverde.repositories.SpeciesRepository;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 import com.jalgoz.sendaverde.utils.Validators;
@@ -77,7 +78,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
     private int codeNro;
     private String urlImage;
 
-    private DatabaseReference databaseReference;
+    private SpeciesRepository speciesRepository;
     private Bundle bundle;
 
     @Override
@@ -93,7 +94,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
 
     private void init() {
         // Inicialiamos la databaseReference
-        databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
+        speciesRepository = new SpeciesRepository();
 
         // Enlazamos los items de la vista
         btnAddSpecie = binding.btnAddSpecie;
@@ -256,33 +257,17 @@ public class AddSpeciesActivity extends AppCompatActivity {
 
             Species species = getData();
 
-            // Referenciamos el almacenamiento de firebase
-            StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(Constants.STORAGE_SPECIE +
-                    System.currentTimeMillis() + "." + Methods.getExtensionFile(pathUriImage, this));
-
-            // Subimos la imagen y de paso los datos
-            storageReference.putFile(pathUriImage).addOnSuccessListener(taskSnapshot -> {
-                // Tratamos de obtener la direccion donde se guardo la imagen
-                Task<Uri> uriTask = taskSnapshot.getStorage().getDownloadUrl();
-
-                // Esperamos hasta que se obtenga la dirección
-                while (!uriTask.isSuccessful());
-
-                // Se obtine la dirección de la imagen para luego guardarla en la db
-                Uri pathImage = uriTask.getResult();
-
-                species.setImagen(pathImage.toString());
-
-                databaseReference.child(species.getIdEspecie()).setValue(species);
-                progressDialog.dismiss();
-
-                startActivity(new Intent(AddSpeciesActivity.this, MainActivityAdmin.class));
-                Toast.makeText(AddSpeciesActivity.this, getString(R.string.info_upload_successful), Toast.LENGTH_SHORT).show();
-                finish();
-            }).addOnFailureListener(e -> {
-                Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                progressDialog.dismiss();
-            });
+            speciesRepository.addSpecies(species, pathUriImage, this)
+                .addOnSuccessListener(unused -> {
+                    progressDialog.dismiss();
+                    startActivity(new Intent(AddSpeciesActivity.this, MainActivityAdmin.class));
+                    Toast.makeText(AddSpeciesActivity.this, getString(R.string.info_upload_successful), Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                    progressDialog.dismiss();
+                });
         } else {
             DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.choose_image), this);
             dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
@@ -295,10 +280,31 @@ public class AddSpeciesActivity extends AppCompatActivity {
         progressDialog.setMessage(getString(R.string.text_updating));
         progressDialog.setCancelable(false);
 
+        Species species = getData();
+        species.setIdEspecie(bundle.getString(Constants.SPECIE_ID));
+
         if (pathUriImage != null) {
-            deleteImage(urlImage);
+            speciesRepository.updateSpeciesWithNewImage(species, pathUriImage, urlImage, this)
+                .addOnSuccessListener(unused -> {
+                    progressDialog.dismiss();
+                    Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                    progressDialog.dismiss();
+                });
         } else {
-            update(urlImage);
+            speciesRepository.updateSpeciesData(species, urlImage)
+                .addOnSuccessListener(unused -> {
+                    progressDialog.dismiss();
+                    Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                    progressDialog.dismiss();
+                });
         }
     }
 
@@ -383,7 +389,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
             btnAddSpecie.setVisibility(View.VISIBLE);
 
             // Obtemos el nro de especies creados
-            databaseReference.orderByChild(Constants.SPECIE_CODE_QR).addValueEventListener(new ValueEventListener() {
+            speciesRepository.listenForSpeciesCount(new ValueEventListener() {
                 @SuppressLint("SetTextI18n")
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -594,64 +600,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
         }
     }
 
-    private void deleteImage(String imageUrl) {
-        StorageReference imageToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(imageUrl);
 
-        imageToDelete.delete().addOnSuccessListener(unused -> {
-            String newImage = Constants.STORAGE_SPECIE + System.currentTimeMillis() + "." + Methods.getExtensionFile(pathUriImage, this);
-            StorageReference storageReference = FirebaseStorage.getInstance().getReference().child(newImage);
-
-            storageReference.putFile(pathUriImage).addOnSuccessListener(taskSnapshot -> {
-                Task<Uri> taskUri = taskSnapshot.getStorage().getDownloadUrl();
-
-                while (!taskUri.isSuccessful());
-
-                Uri newImageUrl = taskUri.getResult();
-                update(newImageUrl.toString());
-            }).addOnFailureListener(e -> {
-                Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                progressDialog.dismiss();
-            });
-        });
-    }
-
-    private void update(String urlImage) {
-        Species species = getData();
-        species.setIdEspecie(bundle.getString(Constants.SPECIE_ID));
-
-        HashMap<String, Object> hashMap = new HashMap<>();
-        hashMap.put(Constants.SPECIE_ID, species.getIdEspecie());
-        hashMap.put(Constants.SPECIE_CODE_QR, species.getCodigoQR());
-        hashMap.put(Constants.SPECIE_NAME, species.getNombre());
-        hashMap.put(Constants.SPECIE_NAME_SCI, species.getNombreCientifico());
-        hashMap.put(Constants.SPECIE, species.getEspecie());
-        hashMap.put(Constants.SPECIE_SIZE, species.getTamanio());
-        hashMap.put(Constants.SPECIE_ORDER, species.getOrdenAlimenticio());
-        hashMap.put(Constants.SPECIE_FEEDING, species.getComida());
-        hashMap.put(Constants.SPECIE_GESTATION_PERIOD, species.getPeriodoGestacion());
-        hashMap.put(Constants.SPECIE_THREAT, species.getAmezana());
-        hashMap.put(Constants.SPECIE_STATE_CONSERVATION, species.getEstadoConservacion());
-        hashMap.put(Constants.SPECIE_SEX, species.getSexo());
-        hashMap.put(Constants.SPECIE_AGE, species.getEdad());
-        hashMap.put(Constants.SPECIE_LIFE_EXPECTANCY, species.getExpectativaVida());
-        hashMap.put(Constants.SPECIE_LOCATION, species.getUbicacion());
-        hashMap.put(Constants.SPECIE_HISTORY, species.getHistoria());
-        hashMap.put(Constants.SPECIE_FUN_FACTS, species.getDatosCuriosos());
-        hashMap.put(Constants.SPECIE_ENABLED, species.isHabilitado());
-        hashMap.put(Constants.SPECIE_TYPE_DATA, species.getTipoDato());
-        hashMap.put(Constants.SPECIE_IMAGE, urlImage);
-
-        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
-
-        databaseReference.child(species.getIdEspecie()).updateChildren(hashMap).addOnSuccessListener(unused -> {
-            progressDialog.dismiss();
-            Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
-            snackbar.show();
-        }).addOnFailureListener(e -> {
-            Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-            progressDialog.dismiss();
-        });
-    }
 
     private boolean validatorsSpecie() {
         boolean isValidSpecie, isValidNameSci, isValidSize, isValidFeeding, isValidGestationPeriod, isValidLocation,
