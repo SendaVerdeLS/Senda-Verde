@@ -32,12 +32,6 @@ public class LoadingActivity extends AppCompatActivity {
 
         final int DURATION = 2000;
 
-        // Para tener los datos sin conexión
-        FirebaseDatabase.getInstance().setPersistenceEnabled(true);
-
-        // Para mantener siempre actualizados los datos
-        DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_SPECIE);
-        databaseReference.keepSynced(true);
 
         new Handler().postDelayed(() -> {
             // Codigo que se ejecutará

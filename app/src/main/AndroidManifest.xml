@@ -8,6 +8,7 @@
         tools:ignore="ScopedStorage" />
 
     <application
+        android:name=".SendaVerdeApp"
         android:allowBackup="true"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
