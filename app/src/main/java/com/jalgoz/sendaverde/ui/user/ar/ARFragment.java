@@ -14,7 +14,6 @@ import android.widget.RelativeLayout;
 import com.google.android.material.button.MaterialButton;
 import com.jalgoz.sendaverde.databinding.FragmentARBinding;
 import com.jalgoz.sendaverde.models.SingletonSpecies;
-// import com.unity3d.player.UnityPlayerActivity;
 
 public class ARFragment extends Fragment {
 
@@ -34,7 +33,6 @@ public class ARFragment extends Fragment {
 
     private void init() {
         MaterialButton btnAR = binding.btnAR;
-        /*btnAR.setOnClickListener(btnARListener);*/
 
         RelativeLayout contentEmpty = binding.contentEmpty;
         LinearLayout content = binding.content;
@@ -50,10 +48,6 @@ public class ARFragment extends Fragment {
         }
     }
 
-    /*private final View.OnClickListener btnARListener = view -> {
-        Intent intent = new Intent(getActivity(), UnityPlayerActivity.class);
-        startActivity(intent);
-    };*/
 
     @Override
     public void onDestroyView() {

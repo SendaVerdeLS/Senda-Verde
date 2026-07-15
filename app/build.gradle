@@ -15,18 +15,10 @@ android {
         versionCode 1
         versionName "1.0"
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner" // Unity
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // Unity
-    /*splits {
-        abi {
-            enable true
-            reset()
-            include 'armeabi', 'armeabi-v7a', 'x86', 'x86_64', 'mips', 'mips64', 'arm64-v8a'
-            universalApk false
-        }
-    }*/
+
 
     buildTypes {
         release {
@@ -87,9 +79,7 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
     implementation "androidx.multidex:multidex:2.0.1"
 
-    // Integración con Unity
-    // implementation project(':unityLibrary')
-    // implementation fileTree(dir: project(':unityLibrary').getProjectDir().toString() + ('\\libs'), include: ['*.jar'])
+
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'

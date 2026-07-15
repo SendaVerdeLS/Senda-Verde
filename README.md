@@ -11,7 +11,7 @@ La aplicación ofrece dos experiencias distintas según el tipo de usuario:
 - **Información Detallada:** Acceso a descripciones profundas, taxonomía y curiosidades de cada especie.
 - **Ubicación:** Mapa o referencia de dónde encontrar a la especie dentro de la reserva.
 - **Escaneo QR:** Escanea códigos físicos en la reserva para obtener información instantánea de la especie frente a ti.
-- **Realidad Aumentada (AR):** Visualización interactiva de especies (Soporte técnico integrado mediante Unity).
+
 
 ### Para Administradores:
 - **Gestión de Contenido:** Crear, actualizar y eliminar registros de especies.

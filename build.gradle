@@ -4,10 +4,7 @@ buildscript {
         google()
         mavenCentral()
 
-        // Integración con Unity
-        /*flatDir {
-            dirs "${project(':unityLibrary').projectDir}/libs"
-        } */
+
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.4.2'
