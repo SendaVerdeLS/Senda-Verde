@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -35,17 +36,13 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 import com.jalgoz.sendaverde.MainActivityAdmin;
 import com.jalgoz.sendaverde.R;
 import com.jalgoz.sendaverde.databinding.ActivityAddEspeciesBinding;
 import com.jalgoz.sendaverde.dialogs.DialogInvalidFormFragment;
 import com.jalgoz.sendaverde.models.Species;
-import com.jalgoz.sendaverde.repositories.SpeciesRepository;
+import com.jalgoz.sendaverde.viewmodels.AddSpeciesViewModel;
 import com.jalgoz.sendaverde.utils.Constants;
 import com.jalgoz.sendaverde.utils.Methods;
 import com.jalgoz.sendaverde.utils.Validators;
@@ -78,7 +75,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
     private int codeNro;
     private String urlImage;
 
-    private SpeciesRepository speciesRepository;
+    private AddSpeciesViewModel viewModel;
     private Bundle bundle;
 
     @Override
@@ -94,7 +91,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
 
     private void init() {
         // Inicialiamos la databaseReference
-        speciesRepository = new SpeciesRepository();
+        viewModel = new ViewModelProvider(this).get(AddSpeciesViewModel.class);
 
         // Enlazamos los items de la vista
         btnAddSpecie = binding.btnAddSpecie;
@@ -156,7 +153,45 @@ public class AddSpeciesActivity extends AppCompatActivity {
         btnUpdate.setOnClickListener(btnUpdateListener);
         ivSpecie.setOnClickListener(ivSpecieListener);
 
-       validatorsFields();
+        validatorsFields();
+        setupObservers();
+    }
+
+    private void setupObservers() {
+        viewModel.getIsSaving().observe(this, isSaving -> {
+            if (isSaving) {
+                progressDialog.setTitle(R.string.wait_please);
+                progressDialog.setMessage(getString(bundle == null ? R.string.uploading_info : R.string.text_updating));
+                progressDialog.setCancelable(false);
+                progressDialog.show();
+            } else {
+                progressDialog.dismiss();
+            }
+        });
+
+        viewModel.getSaveSuccess().observe(this, success -> {
+            if (success) {
+                if (bundle == null) {
+                    Toast.makeText(AddSpeciesActivity.this, getString(R.string.info_upload_successful), Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(AddSpeciesActivity.this, MainActivityAdmin.class));
+                    finish();
+                } else {
+                    Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
+                    snackbar.show();
+                }
+            }
+        });
+
+        viewModel.getSaveError().observe(this, error -> {
+            if (error != null) {
+                if (error.equals(getString(R.string.choose_image)) || error.equals(getString(R.string.please_check_out_data))) {
+                    DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, error, this);
+                    dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
+                } else {
+                    Toast.makeText(AddSpeciesActivity.this, error, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     // Obtenemos los permisos para usar la cámara
@@ -249,63 +284,11 @@ public class AddSpeciesActivity extends AppCompatActivity {
     };
 
     private void createSpecie() {
-        if (pathUriImage != null) {
-            progressDialog.show();
-            progressDialog.setTitle(R.string.wait_please);
-            progressDialog.setMessage(getString(R.string.uploading_info));
-            progressDialog.setCancelable(false);
-
-            Species species = getData();
-
-            speciesRepository.addSpecies(species, pathUriImage, this)
-                .addOnSuccessListener(unused -> {
-                    progressDialog.dismiss();
-                    startActivity(new Intent(AddSpeciesActivity.this, MainActivityAdmin.class));
-                    Toast.makeText(AddSpeciesActivity.this, getString(R.string.info_upload_successful), Toast.LENGTH_SHORT).show();
-                    finish();
-                })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    progressDialog.dismiss();
-                });
-        } else {
-            DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.choose_image), this);
-            dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
-        }
+        // Logica movida al viewmodel
     }
 
     private void updateSpecie() {
-        progressDialog.show();
-        progressDialog.setTitle(R.string.wait_please);
-        progressDialog.setMessage(getString(R.string.text_updating));
-        progressDialog.setCancelable(false);
-
-        Species species = getData();
-        species.setIdEspecie(bundle.getString(Constants.SPECIE_ID));
-
-        if (pathUriImage != null) {
-            speciesRepository.updateSpeciesWithNewImage(species, pathUriImage, urlImage, this)
-                .addOnSuccessListener(unused -> {
-                    progressDialog.dismiss();
-                    Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
-                    snackbar.show();
-                })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    progressDialog.dismiss();
-                });
-        } else {
-            speciesRepository.updateSpeciesData(species, urlImage)
-                .addOnSuccessListener(unused -> {
-                    progressDialog.dismiss();
-                    Snackbar snackbar = Snackbar.make(binding.getRoot(), R.string.specie_updated, Snackbar.LENGTH_LONG);
-                    snackbar.show();
-                })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(AddSpeciesActivity.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    progressDialog.dismiss();
-                });
-        }
+        // Logica movida al viewmodel
     }
 
     // Subimos la foto por la cámara
@@ -389,7 +372,7 @@ public class AddSpeciesActivity extends AppCompatActivity {
             btnAddSpecie.setVisibility(View.VISIBLE);
 
             // Obtemos el nro de especies creados
-            speciesRepository.listenForSpeciesCount(new ValueEventListener() {
+            viewModel.listenForSpeciesCount(new ValueEventListener() {
                 @SuppressLint("SetTextI18n")
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -581,26 +564,18 @@ public class AddSpeciesActivity extends AppCompatActivity {
     }
 
     private void actionButton() {
-        if (isSpecie) {
-            if (validatorsSpecie()) {
-                if (bundle == null) createSpecie();
-                else updateSpecie();
-            } else {
-                DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_check_out_data), this);
-                dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
-            }
+        boolean isValid = isSpecie ? validatorsSpecie() : validatorsAnimal();
+        
+        if (isValid) {
+            Species species = getData();
+            if (bundle != null) species.setIdEspecie(bundle.getString(Constants.SPECIE_ID));
+            
+            viewModel.validateAndSaveSpecies(species, pathUriImage, bundle != null, urlImage, this, isSpecie);
         } else {
-            if (validatorsAnimal()) {
-                if (bundle == null) createSpecie();
-                else updateSpecie();
-            } else {
-                DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_check_out_data), this);
-                dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
-            }
+            DialogInvalidFormFragment dialog = new DialogInvalidFormFragment(R.string.error, getString(R.string.please_check_out_data), this);
+            dialog.show(getSupportFragmentManager(), getString(R.string.dialog_tag));
         }
     }
-
-
 
     private boolean validatorsSpecie() {
         boolean isValidSpecie, isValidNameSci, isValidSize, isValidFeeding, isValidGestationPeriod, isValidLocation,
