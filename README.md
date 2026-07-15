@@ -89,7 +89,7 @@ Para ejecutar SendaVerde localmente, sigue estos pasos:
 ## 🛠️ Requisitos del Sistema
 
 - **Android Studio** Arctic Fox (2020.3.1) o superior.
-- **Java Development Kit (JDK):** 8 o superior.
+- **Java Development Kit (JDK):** 17.
 - **Min SDK:** 23 (Android 6.0 Marshmallow).
 - **Target SDK:** 31 (Android 12).
 
