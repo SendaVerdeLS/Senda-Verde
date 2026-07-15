@@ -1,6 +1,8 @@
 package com.jalgoz.sendaverde.models;
 
-public class Species {
+import java.io.Serializable;
+
+public class Species implements Serializable {
     private String idEspecie;
     private String codigoQR;
     private String nombre;

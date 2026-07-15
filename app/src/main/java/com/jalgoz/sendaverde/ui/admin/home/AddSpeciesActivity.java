@@ -412,25 +412,28 @@ public class AddSpeciesActivity extends AppCompatActivity {
         btnAddSpecie.setVisibility(View.GONE);
         tvDate.setVisibility(View.GONE);
 
-        urlImage = bundle.getString(Constants.SPECIE_IMAGE);
-        String code = bundle.getString(Constants.SPECIE_CODE_QR);
-        String specie = bundle.getString(Constants.SPECIE);
-        String name = bundle.getString(Constants.SPECIE_NAME);
-        String nameSci = bundle.getString(Constants.SPECIE_NAME_SCI);
-        String size = bundle.getString(Constants.SPECIE_SIZE);
-        String order = bundle.getString(Constants.SPECIE_ORDER);
-        String feeding = bundle.getString(Constants.SPECIE_FEEDING);
-        String gestationPeriod = bundle.getString(Constants.SPECIE_GESTATION_PERIOD);
-        String threat = bundle.getString(Constants.SPECIE_THREAT);
-        String stateConservation = bundle.getString(Constants.SPECIE_STATE_CONSERVATION);
-        String sex = bundle.getString(Constants.SPECIE_SEX);
-        int age = bundle.getInt(Constants.SPECIE_AGE);
-        String lifeExpectancy = bundle.getString(Constants.SPECIE_LIFE_EXPECTANCY);
-        int location = bundle.getInt(Constants.SPECIE_LOCATION);
-        String history = bundle.getString(Constants.SPECIE_HISTORY);
-        String funFacts = bundle.getString(Constants.SPECIE_FUN_FACTS);
-        boolean enabled = bundle.getBoolean(Constants.SPECIE_ENABLED);
-        String type = bundle.getString(Constants.SPECIE_TYPE_DATA);
+        Species currentSpecies = (Species) bundle.getSerializable(Constants.SPECIE_DATA);
+        bundle.putString(Constants.SPECIE_ID, currentSpecies.getIdEspecie());
+
+        urlImage = currentSpecies.getImagen();
+        String code = currentSpecies.getCodigoQR();
+        String specie = currentSpecies.getEspecie();
+        String name = currentSpecies.getNombre();
+        String nameSci = currentSpecies.getNombreCientifico();
+        String size = currentSpecies.getTamanio();
+        String order = currentSpecies.getOrdenAlimenticio();
+        String feeding = currentSpecies.getComida();
+        String gestationPeriod = currentSpecies.getPeriodoGestacion();
+        String threat = currentSpecies.getAmezana();
+        String stateConservation = currentSpecies.getEstadoConservacion();
+        String sex = currentSpecies.getSexo();
+        int age = currentSpecies.getEdad();
+        String lifeExpectancy = currentSpecies.getExpectativaVida();
+        int location = currentSpecies.getUbicacion();
+        String history = currentSpecies.getHistoria();
+        String funFacts = currentSpecies.getDatosCuriosos();
+        boolean enabled = currentSpecies.isHabilitado();
+        String type = currentSpecies.getTipoDato();
 
         etCode.setText(code);
         etSpecie.setText(specie);

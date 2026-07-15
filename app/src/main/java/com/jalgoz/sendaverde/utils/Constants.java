@@ -52,6 +52,7 @@ public class Constants {
     public static final String SPECIE_LIFE_EXPECTANCY = "expectativaVida";
     public static final String SPECIE_ENABLED = "habilitado";
     public static final String SPECIE_TYPE_DATA = "tipoDato";
+    public static final String SPECIE_DATA = "specie_data";
 
     // Variables para controlar el máximo o mínimo de un texto
     public static final int MAX_AGE = 99;

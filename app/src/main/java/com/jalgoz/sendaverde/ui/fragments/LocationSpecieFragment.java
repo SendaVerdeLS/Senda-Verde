@@ -100,8 +100,9 @@ public class LocationSpecieFragment extends Fragment {
     @SuppressLint("SetTextI18n")
     private void showAdmin() {
        if (getArguments() != null) {
-           tvLocation.setText(getString(R.string.your_location_is) + " " + getArguments().getInt(Constants.SPECIE_LOCATION)
-                   + getString(R.string.habitat_of) + " " + getArguments().getString(Constants.SPECIE));
+           Species currentSpecies = (Species) getArguments().getSerializable(Constants.SPECIE_DATA);
+           tvLocation.setText(getString(R.string.your_location_is) + " " + currentSpecies.getUbicacion()
+                   + getString(R.string.habitat_of) + " " + currentSpecies.getEspecie());
        }
     }
 

@@ -84,24 +84,25 @@ public class InfoSpecieFragment extends Fragment {
 
     private void showAdmin() {
        if (getArguments() != null) {
-           type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+           Species currentSpecies = (Species) getArguments().getSerializable(Constants.SPECIE_DATA);
+           type = currentSpecies.getTipoDato();
 
-           specie = getArguments().getString(Constants.SPECIE);
-           nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-           order = getArguments().getString(Constants.SPECIE_ORDER);
-           threat = getArguments().getString(Constants.SPECIE_THREAT);
-           stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
-           lifeExpectancy = getArguments().getString(Constants.SPECIE_LIFE_EXPECTANCY);
-           size = getArguments().getString(Constants.SPECIE_SIZE);
-           feeding = getArguments().getString(Constants.SPECIE_FEEDING);
-           gestationPeriod = getArguments().getString(Constants.SPECIE_GESTATION_PERIOD);
-           funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
+           specie = currentSpecies.getEspecie();
+           nameSci = currentSpecies.getNombreCientifico();
+           order = currentSpecies.getOrdenAlimenticio();
+           threat = currentSpecies.getAmezana();
+           stateConservation = currentSpecies.getEstadoConservacion();
+           lifeExpectancy = currentSpecies.getExpectativaVida();
+           size = currentSpecies.getTamanio();
+           feeding = currentSpecies.getComida();
+           gestationPeriod = currentSpecies.getPeriodoGestacion();
+           funFacts = currentSpecies.getDatosCuriosos();
 
            if (type.equals(getString(R.string.text_animal))) {
-               name = getArguments().getString(Constants.SPECIE_NAME);
-               age = getArguments().getInt(Constants.SPECIE_AGE);
-               sex = getArguments().getString(Constants.SPECIE_SEX);
-               history = getArguments().getString(Constants.SPECIE_HISTORY);
+               name = currentSpecies.getNombre();
+               age = currentSpecies.getEdad();
+               sex = currentSpecies.getSexo();
+               history = currentSpecies.getHistoria();
            }
 
            setData();

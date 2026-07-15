@@ -95,12 +95,13 @@ public class ImageSpecieFragment extends Fragment {
 
     private void showAdmin() {
         if (getArguments() != null) {
-            image = getArguments().getString(Constants.SPECIE_IMAGE);
-            specie = getArguments().getString(Constants.SPECIE);
-            nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-            type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+            Species currentSpecies = (Species) getArguments().getSerializable(Constants.SPECIE_DATA);
+            image = currentSpecies.getImagen();
+            specie = currentSpecies.getEspecie();
+            nameSci = currentSpecies.getNombreCientifico();
+            type = currentSpecies.getTipoDato();
 
-            if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
+            if (type.equals(getString(R.string.text_animal))) name = currentSpecies.getNombre();
 
             setData();
         }

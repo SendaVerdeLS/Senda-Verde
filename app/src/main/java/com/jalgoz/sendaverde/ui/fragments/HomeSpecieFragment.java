@@ -122,18 +122,19 @@ public class HomeSpecieFragment extends Fragment {
         if (getArguments() != null) {
             llOnlyAdmin.setVisibility(View.VISIBLE);
 
-            image = getArguments().getString(Constants.SPECIE_IMAGE);
-            nameSci = getArguments().getString(Constants.SPECIE_NAME_SCI);
-            specie = getArguments().getString(Constants.SPECIE);
-            stateConservation = getArguments().getString(Constants.SPECIE_STATE_CONSERVATION);
-            feeding = getArguments().getString(Constants.SPECIE_FEEDING);
-            funFacts = getArguments().getString(Constants.SPECIE_FUN_FACTS);
-            views = getArguments().getInt(Constants.SPECIE_VIEWS);
-            code = getArguments().getString(Constants.SPECIE_CODE_QR);
-            enabled = getArguments().getBoolean(Constants.SPECIE_ENABLED);
-            type = getArguments().getString(Constants.SPECIE_TYPE_DATA);
+            Species currentSpecies = (Species) getArguments().getSerializable(Constants.SPECIE_DATA);
+            image = currentSpecies.getImagen();
+            nameSci = currentSpecies.getNombreCientifico();
+            specie = currentSpecies.getEspecie();
+            stateConservation = currentSpecies.getEstadoConservacion();
+            feeding = currentSpecies.getComida();
+            funFacts = currentSpecies.getDatosCuriosos();
+            views = currentSpecies.getVistas();
+            code = currentSpecies.getCodigoQR();
+            enabled = currentSpecies.isHabilitado();
+            type = currentSpecies.getTipoDato();
 
-            if (type.equals(getString(R.string.text_animal))) name = getArguments().getString(Constants.SPECIE_NAME);
+            if (type.equals(getString(R.string.text_animal))) name = currentSpecies.getNombre();
 
             setData();
         }
