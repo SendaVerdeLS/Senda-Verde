@@ -83,6 +83,7 @@
            android:layout_height="wrap_content"
            android:layout_marginVertical="@dimen/margin_smaller"
            android:text="@string/text_views"
+           android:visibility="invisible"
            android:textAlignment="center" />
     </LinearLayout>
 

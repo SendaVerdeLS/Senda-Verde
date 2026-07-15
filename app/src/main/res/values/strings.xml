@@ -191,4 +191,44 @@
     <!-- Compartir -->
     <string name="share_message">Holaaaa 👋, te invito que descargues la aplicación \"Senda Verde Guía\" 📱  para los recorridos en el refugio. 😁</string>
     <string name="link_app">https://github.com/SendaVerdeLS/Senda-Verde</string>
+
+    <!-- Acerca de la aplicación -->
+    <string name="about">Manual de usuario</string>
+    <string name="about_introduction">Qué es la aplicación "La Senda Verde"?</string>
+    <string name="about_introduction_text">La aplicación "La Senda Verde" es tu guía personalizada para explorar el santuario de vida silvestre. A través de la tecnología de escaneo de códigos QR ubicados en diferentes puntos del recorrido, podrás acceder a información detallada sobre los animales que habitan el refugio, como su especie, hábitat natural, historia y curiosidades. Además, la app te ofrece un mapa que te ayudará a orientarte y planificar tu visita.</string>
+    <string name="about_nav">Navegación | Menú lateral</string>
+    <string name="about_qr">Escáner QR: Permite escánear los códigos QR ubicados en los paneles informativos a lo largo del recorrido.</string>
+    <string name="about_main">Inicio: Al escanear un código QR, esta pantalla te muestra un breve resumen del animal o especie ligado al código QR escáneado.</string>
+    <string name="about_info">Información: Al escanear un código QR, esta pantalla te muestra una ficha completa sobre el animal o especie ligado al código QR escáneado.</string>
+    <string name="about_image">Imagen: Al escanear un código QR, esta panatalla te muestra una imagen sobre el animal o especie ligado al código QR escáneado.</string>
+    <string name="about_location">Ubicación: Al escanear un código QR, esta panatalla te muestra tu ubicación en una mapa estático.</string>
+    <string name="about_share">Compartir: Esta opción te permite compartir la aplicación con conocidos.</string>
+    <string name="about_log_in">Iniciar sesión(Administradores): Esta opción está reservada para los administradores de la aplicación.</string>
+    <string name="about_scanning_qr">Escaneando el Código QR</string>
+    <string name="about_step_one">Paso 1:</string>
+    <string name="about_step_one_text">Busca y selecciona el botón que dice Escánear Código QR. Este botón suele estar ubicado en la pantalla principal o dentro del menú lateral (Escánear QR).</string>
+    <string name="about_step_two">Paso 2:</string>
+    <string name="about_step_two_text">Centra el código QR dentro del recuadro que aparece en la pantalla de tu dispositivo. El recuadro suele ser un cuadrado o rectángulo que se ajusta automáticamente al tamaño del código.</string>
+    <string name="about_step_tree">Paso 3:</string>
+    <string name="about_step_tree_text">Mantén el dispositivo lo más quieto posible mientras la aplicación procesa la información del código QR. Una vez que el código haya sido leído correctamente, se mostrará la información del animal o especie asociado.</string>
+    <string name="about_step_four">Paso 4:</string>
+    <string name="about_step_four_text">Ya puede navegar por las opciones de Inicio, Información, Imagen y Ubicación que aparecen en el menú lateral.</string>
+    <string name="about_step_five">Paso 5:</string>
+
+    <string name="about_admin">Manual de usuario administrador</string>
+    <string name="about_introduction_admin">Introducción</string>
+    <string name="about_introduction_admin_text">Este manual tiene como objetivo guiarte en el uso de la plataforma de administración de la aplicación "La Senda Verde". A través de esta interfaz, podrás gestionar la información de los animales, los usuarios y los permisos de acceso.</string>
+    <string name="about_main_admin">Inicio: Aquí encontrarás un listado completo de todos los animales registrados en la plataforma, podras navegar por su información, ubicación y imagen como se le mostrará al usuario(Visitante). Además podrás editar la información de cualquier animal, agregar nuevos registros o eliminar aquellos que ya no estén disponibles. Si haces click en un item podras ver la información. Si haces mantienes presionado un item te saldran más opciones. Se puede listar los animales por su nombre o por su código QR.</string>
+    <string name="about_profile_admin">Perfil: Edita tu perfil, incluyendo tu nombre de usuario, correo electrónico y contraseña. Sube una nueva imagen de perfil para personalizar tu cuenta.</string>
+    <string name="about_add_admin">Agregar administrador: Crea nuevas cuentas de administrador, asignando roles y permisos específicos.</string>
+    <string name="about_list_admin">Listar adminsitrador: Encuentra rápidamente a cualquier administrador utilizando su nombre o correo electrónico. Visualiza la información detallada de cada administrador, incluyendo su rol y fecha de creación.</string>
+    <string name="about_log_out">Cerrar sesión: Cierra tu sesión de administrador y vuelve a la sesión de usuario.</string>
+    <string name="about_add_animal">Agregar un nuevo animal o especie</string>
+    <string name="about_step_one_add_animal">Navega a la pantalla de inicio y haz click en el siguiente boton.</string>
+    <string name="about_step_two_add_animal">Elige si deseas crear un animal o especie. Llena todos los campos requeridos y sube una imagen que no pese más de 2MB y elige si quieres que se muestre en el recorrido o no.</string>
+    <string name="about_step_three_add_animal">Haz click en guardar, espera a que se guarde toda la información. Una vez guardado exitosamente la información se verá en la pantalla de inicio y estará visible para los usuario si se habilito la opcion de Habilitado para el Recorrido.</string>
+    <string name="about_step_four_add_animal">Para generar el código QR ir al siguiente link y como información del código QR poner el que se genera automáticamente al crear un animal, se puede ver en la pantalla de inicio el código QR de cada animal o especie. En el texto copiar el código QR del animal.</string>
+    <string name="about_link_qr">Link QR</string>
+    <string name="about_step_five_add_animal">Luego hacer click en download para poder imprimirlo y agregarlo al recorrido.</string>
+
 </resources>

@@ -56,7 +56,7 @@ public class MainActivityAdmin extends AppCompatActivity  {
         DrawerLayout drawerLayout = binding.drawerLayoutAdmin;
         NavigationView navigationView = binding.navViewAdmin;
 
-        // Configuramos el appBar con el Navigation Drawer y la opcion de nav_home_admin
+        // Configuramos el appBar con el Navigation Drawer y la opción de nav_home_admin
         appBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_home_admin, R.id.nav_profile, R.id.nav_add_admin, R.id.nav_list_admin, R.id.nav_about_admin)
                 .setOpenableLayout(drawerLayout)
@@ -75,6 +75,7 @@ public class MainActivityAdmin extends AppCompatActivity  {
 
             NavigationUI.onNavDestinationSelected(item, navController);
             //This is for closing the drawer after acting on it
+            // Esto es para cerrar el drawer despues
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });

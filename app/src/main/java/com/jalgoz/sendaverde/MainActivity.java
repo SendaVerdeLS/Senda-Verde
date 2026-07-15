@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home_user, R.id.nav_information_user, R.id.nav_gallery_user, R.id.nav_ar_user, R.id.nav_location_user,
+                R.id.nav_home_user, R.id.nav_information_user, R.id.nav_gallery_user, R.id.nav_location_user, /* R.id.nav_ar_user, */
                 R.id.nav_qr, R.id.nav_about_user, R.id.nav_login)
                 .setOpenableLayout(drawer)
                 .build();
@@ -109,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
                     actionBar.setTitle(R.string.menu_gallery);
                     break;
 
-                case R.id.nav_ar_user:
+                /* case R.id.nav_ar_user:
                     fragment = new ARFragment();
                     getSupportFragmentManager().beginTransaction()
                             .replace(R.id.nav_host_fragment_content_main, fragment)
@@ -117,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
                             .commit();
 
                     actionBar.setTitle(R.string.menu_augmented_reality);
-                    break;
+                    break; */
 
                 case R.id.nav_location_user:
                     fragment = new LocationSpecieFragment();

@@ -26,8 +26,6 @@ public class AdminDetailActivity extends AppCompatActivity {
 
     private ActivityAdminDetailBinding binding;
     private FirebaseUser user;
-    private TextView tvUID;
-    private String UID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,7 +49,6 @@ public class AdminDetailActivity extends AppCompatActivity {
         tvPhone = binding.tvPhone;
         tvRole = binding.tvRole;
         tvDate = binding.tvDate;
-        tvUID = binding.tvUID;
         ivAdmin = binding.ivAdmin;
 
         FirebaseAuth auth = FirebaseAuth.getInstance();
@@ -75,7 +72,6 @@ public class AdminDetailActivity extends AppCompatActivity {
             role = intent.getStringExtra(Constants.ADMIN_ROLE);
             phone = intent.getStringExtra(Constants.ADMIN_PHONE);
             date = intent.getStringExtra(Constants.ADMIN_DATE_CREATION);
-            UID = intent.getStringExtra(Constants.ADMIN_UID);
 
             authorization();
 
@@ -113,13 +109,6 @@ public class AdminDetailActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
                     int level = Integer.parseInt(snapshot.child(Constants.ADMIN_LEVEL).getValue().toString());
-
-                    if (level == Constants.SUPER_ADMIN) {
-                        tvUID.setVisibility(View.VISIBLE);
-                        tvUID.setText(UID);
-                    } else {
-                        tvUID.setVisibility(View.GONE);
-                    }
                 }
             }
 

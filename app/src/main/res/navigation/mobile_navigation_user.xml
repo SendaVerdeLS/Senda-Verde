@@ -23,11 +23,11 @@
         android:label="@string/menu_gallery"
         tools:layout="@layout/fragment_image_specie"/>
 
-    <fragment
+    <!--<fragment
         android:id="@+id/nav_ar_user"
         android:name="com.jalgoz.sendaverde.ui.user.ar.ARFragment"
         android:label="@string/menu_augmented_reality"
-        tools:layout="@layout/fragment_a_r"/>
+        tools:layout="@layout/fragment_a_r"/>-->
 
     <fragment
         android:id="@+id/nav_location_user"

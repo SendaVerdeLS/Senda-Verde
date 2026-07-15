@@ -22,14 +22,6 @@
             android:src="@drawable/user"
             app:shapeAppearanceOverlay="@style/Circular"/>
 
-        <TextView
-            android:id="@+id/tv_UID"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_marginTop="@dimen/margin_smaller"
-            android:textAlignment="center"/>
-
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"

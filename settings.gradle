@@ -3,12 +3,12 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter() // Warning: this repository is going to shut down soon
+        // Warning: this repository is going to shut down soon
     }
 }
 rootProject.name = "SendaVerde"
 include ':app'
 
 // Integración de unity
-include ':unityLibrary'
-project(':unityLibrary').projectDir=new File('D:\\Academic Stuff\\Android Studio\\Android Studio Proyects\\SendaVerde\\unityLibrary')
+/*include ':unityLibrary'
+project(':unityLibrary').projectDir=new File('D:\\Academic Stuff\\Android Studio\\Android Studio Proyects\\SendaVerde\\unityLibrary')*/

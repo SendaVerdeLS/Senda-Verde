@@ -79,4 +79,5 @@
     <!-- Imagen qr -->
     <dimen name="height_image_scan_code_qr">280dp</dimen>
     <dimen name="width_image_scan_code_qr">280dp</dimen>
+    <dimen name="max_width_tv_large">105dp</dimen>
 </resources>

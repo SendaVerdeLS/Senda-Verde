@@ -1,14 +1,255 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".ui.user.about.AboutFragment">
 
     <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/menu_about" />
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/padding_big"
+        android:paddingHorizontal="@dimen/padding_normal"
+        android:orientation="vertical"
+        tools:ignore="UselessParent">
 
-</FrameLayout>
+        <TextView
+            android:id="@+id/tv_about"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/size_text_subtitle"
+            android:text="@string/about"
+            android:textAlignment="center"
+            android:textColor="@color/secondary_variant"
+
+            android:fontFamily="@font/montserrat_semibold" />
+
+        <TextView
+            android:id="@+id/tv_about_introduction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_introduction"
+            android:textAlignment="textStart"
+            android:textColor="@color/secondary_variant"
+            android:layout_marginTop="@dimen/margin_normal"
+            android:fontFamily="@font/montserrat_semibold" />
+
+        <TextView
+            android:id="@+id/tv_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_smaller"
+            android:layout_marginBottom="@dimen/margin_normal"
+            android:text="@string/about_introduction_text"
+            android:textAlignment="textStart"
+            android:textColor="@color/black" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_about_nav"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_nav"
+                android:textAlignment="textStart"
+                android:textColor="@color/secondary_variant"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/about_nav_qr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_qr"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_main"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_info"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_image"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_image"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_location"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_location"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_share"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_share"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/about_nav_log_in"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_smaller"
+                android:layout_marginBottom="@dimen/margin_normal"
+                android:text="@string/about_log_in"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/about_scanning_qr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_scanning_qr"
+                android:textAlignment="textStart"
+                android:textColor="@color/secondary_variant"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:fontFamily="@font/montserrat_semibold" />
+
+            <TextView
+                android:id="@+id/about_step_one"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/montserrat_semibold"
+                android:layout_marginTop="@dimen/margin_small"
+                android:text="@string/about_step_one"
+                android:textAlignment="textStart"
+                android:textColor="@color/secondary_variant" />
+
+            <TextView
+                android:id="@+id/about_step_one_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_step_one_text"
+                android:textAlignment="textStart"
+                android:textColor="@color/black" />
+
+            <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="center">
+
+            <!--
+            <ImageView
+                android:layout_width="@dimen/width_image_scan_code_qr"
+                android:layout_height="@dimen/height_image_scan_code_qr"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:src="@drawable/pantallaqr" />
+            -->
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/about_step_two"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_semibold"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text="@string/about_step_two"
+            android:textAlignment="textStart"
+            android:textColor="@color/secondary_variant" />
+
+        <TextView
+            android:id="@+id/about_step_two_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_step_two_text"
+            android:textAlignment="textStart"
+            android:textColor="@color/black" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:layout_width="@dimen/width_image_scan_code_qr"
+                android:layout_height="@dimen/height_image_scan_code_qr"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:src="@drawable/escaneandoqr" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/about_step_tree"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_semibold"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text="@string/about_step_tree"
+            android:textAlignment="textStart"
+            android:textColor="@color/secondary_variant" />
+
+        <TextView
+            android:id="@+id/about_step_tree_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_step_tree_text"
+            android:textAlignment="textStart"
+            android:textColor="@color/black" />
+
+        <TextView
+            android:id="@+id/about_step_four"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_semibold"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text="@string/about_step_four"
+            android:textAlignment="textStart"
+            android:textColor="@color/secondary_variant" />
+
+        <TextView
+            android:id="@+id/about_step_four_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_step_four_text"
+            android:textAlignment="textStart"
+            android:layout_marginBottom="@dimen/margin_normal"
+            android:textColor="@color/black" />
+
+    </LinearLayout>
+
+</ScrollView>

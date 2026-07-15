@@ -177,6 +177,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_big"
                     android:textAlignment="center"
+                    android:visibility="invisible"
                     android:text="@string/times_visited"/>
 
                 <LinearLayout

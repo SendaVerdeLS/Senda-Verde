@@ -1,6 +1,7 @@
 *.iml
 .gradle
 /local.properties
+local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -8,14 +9,23 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
+
+# Carpetas de compilación (Generadas automáticamente)
 /build
-/captures
+build/
+app/build/
+
+# Archivos de depuración y C++
+/captures/
 .externalNativeBuild
-.cxx
-local.properties
-/unityLibrary/*
-/unityLibrary
-unityLibrary/*
-unityLibrary/
-unityLibrary
+.cxx/
+
+# Archivos de firmas y secretos (¡NO SUBIR A GITHUB!)
+*.jks
+*.keystore
+google-services.json
+app/google-services.json
+.env
+
+# Notas locales
 todo.txt

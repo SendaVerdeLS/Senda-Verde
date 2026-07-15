@@ -119,11 +119,8 @@ public class LocationSpecieFragment extends Fragment {
                     + getString(R.string.habitat_of) + " " + speciesList.get(Constants.ZERO).getEspecie());
 
         } else {
-            tvLocation.setText(getString(R.string.your_location_is) + " " + "2"
-                    + getString(R.string.habitat_of) + " " + "Monos aulladores");
-
-            content.setVisibility(View.VISIBLE);
-            contentEmpty.setVisibility(View.GONE);
+            content.setVisibility(View.GONE);
+            contentEmpty.setVisibility(View.VISIBLE);
         }
     }
 
